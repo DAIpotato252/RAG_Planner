@@ -1,0 +1,229 @@
+{
+  "id": "case_03_single_gpu_private",
+  "version": "1.0.0",
+  "description": "禁止出域、已有单机 GPU 的私有化知识库场景（默认变体）。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "本文件为 RAG_Planner 标准案例库的合成输入，不含真实企业敏感数据或密钥。",
+    "案例输入已通过 CompanyProfile 契约校验；有效载荷中的未知值以显式 unknown 表达。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "default",
+      "scenario": "single_gpu_private",
+      "description": "默认变体：禁出域且已有单机 GPU，可本地推理。",
+      "input": {
+        "schema_version": "1.0.0",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source_versions": {
+          "case_library": "1.0.0",
+          "company_profile": "1.0.0"
+        },
+        "assumptions": [
+          "现有单机 GPU 服务器组可用于本地生成模型推理，数据不得出域。"
+        ],
+        "confidence": "high",
+        "trace_id": "case-03-default",
+        "project": {
+          "project_name": "已有单机 GPU 的私有化知识库",
+          "industry": "manufacturing",
+          "main_scenarios": [
+            "internal_knowledge_qa"
+          ],
+          "query_types": [
+            "static_doc_qa"
+          ],
+          "user_groups": [
+            "employees",
+            "r_and_d"
+          ]
+        },
+        "documents": {
+          "scale_basis": "total_size",
+          "document_total_size": {
+            "value_status": "known",
+            "preset": "1_to_10gb",
+            "unit": "GB"
+          },
+          "file_formats": [
+            "pdf",
+            "word"
+          ],
+          "languages": [
+            "chinese"
+          ],
+          "scan_ratio": {
+            "value_status": "known",
+            "preset": "few",
+            "unit": "percent"
+          },
+          "table_ratio": {
+            "value_status": "known",
+            "preset": "some",
+            "unit": "percent"
+          },
+          "update_frequency": "weekly",
+          "update_scale": {
+            "value_status": "known",
+            "preset": "1_to_5pct",
+            "unit": "percent"
+          },
+          "retention_period": "long_term"
+        },
+        "workload": {
+          "daily_active_users": {
+            "value_status": "known",
+            "preset": "11_to_50",
+            "unit": "people"
+          },
+          "questions_per_user_per_day": {
+            "value_status": "known",
+            "preset": "1_to_5",
+            "unit": "questions_per_person_per_day"
+          },
+          "main_usage_periods": "uniform_all_day",
+          "request_concentration": "moderate",
+          "acceptable_wait_time": {
+            "value_status": "known",
+            "preset": "2_to_5s",
+            "unit": "seconds"
+          },
+          "latency_metric": "first_token",
+          "answer_length": "standard",
+          "has_access_logs": true
+        },
+        "security": {
+          "data_sensitivity": "internal",
+          "raw_documents_egress_allowed": false,
+          "retrieval_chunks_egress_allowed": false,
+          "user_query_egress_allowed": false,
+          "model_output_egress_allowed": false,
+          "external_service_permission": "not_allowed",
+          "explicit_requirements": [
+            "personal_information_protection"
+          ],
+          "personal_data_involved": "not_involved",
+          "acl_granularity": "department",
+          "must_acl_prefilter": true,
+          "must_provide_citation": true,
+          "must_retain_audit": true,
+          "must_human_review": false,
+          "acceptable_error_risk": "medium",
+          "needs_realtime_business_systems": false
+        },
+        "deployment": {
+          "deployment_mode": "enterprise_local",
+          "device_path": "existing",
+          "servers": [
+            {
+              "server_type": "general_x86",
+              "server_alias": "gpu-workstation-a",
+              "count": 1,
+              "cpu": {
+                "source": "custom",
+                "brand": "AMD",
+                "model": "EPYC 7302",
+                "sockets": 1,
+                "core_count": 16,
+                "core_count_basis": "total"
+              },
+              "memory_total_gb": {
+                "value_status": "known",
+                "preset": "256gb",
+                "unit": "GB"
+              },
+              "memory_available_gb": {
+                "value_status": "known",
+                "value": 128,
+                "unit": "GB"
+              },
+              "gpu": {
+                "mode": "catalog",
+                "cards": [
+                  {
+                    "catalog_id": "nvidia-l40s-48g",
+                    "count": 1,
+                    "memory_per_card_gb": 48,
+                    "available_memory_gb": {
+                      "value_status": "known",
+                      "value": 40,
+                      "unit": "GB"
+                    }
+                  }
+                ]
+              },
+              "storage_groups": [
+                {
+                  "types": [
+                    "nvme"
+                  ],
+                  "total_capacity_tb": {
+                    "value_status": "known",
+                    "preset": "4_to_16tb",
+                    "unit": "TB"
+                  },
+                  "available_capacity_tb": {
+                    "value_status": "known",
+                    "lower": 2,
+                    "upper": 8,
+                    "lower_inclusive": true,
+                    "upper_inclusive": true,
+                    "unit": "TB"
+                  }
+                }
+              ],
+              "network_conditions": "intranet_only",
+              "utilization": "dedicated"
+            }
+          ]
+        },
+        "budget_preferences": {
+          "currency": "CNY",
+          "one_time_budget": {
+            "value_status": "known",
+            "preset": "50k_to_200k",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "monthly_budget": {
+            "value_status": "known",
+            "preset": "5k_to_20k",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "budget_is_hard_cap": true,
+          "ops_staff": "part_time",
+          "ops_capabilities": [
+            "linux",
+            "gpu"
+          ],
+          "preference_ranking": {
+            "value_status": "known",
+            "order": [
+              "quality",
+              "ops_simplicity",
+              "cost",
+              "latency"
+            ]
+          },
+          "acceptable_complexity": "moderate"
+        },
+        "sample": {
+          "external_analysis_authorized": false
+        }
+      }
+    }
+  ]
+}

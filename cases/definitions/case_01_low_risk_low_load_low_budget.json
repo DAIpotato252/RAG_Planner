@@ -1,0 +1,168 @@
+{
+  "id": "case_01_low_risk_low_load_low_budget",
+  "version": "1.0.0",
+  "description": "低敏、低并发、低预算的轻量知识库问答试点（默认变体）。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "本文件为 RAG_Planner 标准案例库的合成输入，不含真实企业敏感数据或密钥。",
+    "案例输入已通过 CompanyProfile 契约校验；有效载荷中的未知值以显式 unknown 表达。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "default",
+      "scenario": "low_risk_low_load_low_budget",
+      "description": "默认变体：低敏、低并发、低预算，允许公共模型 API。",
+      "input": {
+        "schema_version": "1.0.0",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source_versions": {
+          "case_library": "1.0.0",
+          "company_profile": "1.0.0"
+        },
+        "assumptions": [
+          "低敏、低并发、低预算的公开资料问答试点，允许使用公共模型 API。"
+        ],
+        "confidence": "high",
+        "trace_id": "case-01-default",
+        "project": {
+          "project_name": "零售企业制度问答轻量试点",
+          "industry": "retail",
+          "main_scenarios": [
+            "internal_knowledge_qa"
+          ],
+          "query_types": [
+            "static_doc_qa"
+          ],
+          "user_groups": [
+            "employees"
+          ]
+        },
+        "documents": {
+          "scale_basis": "total_size",
+          "document_total_size": {
+            "value_status": "known",
+            "preset": "lt_1gb",
+            "unit": "GB"
+          },
+          "file_formats": [
+            "pdf",
+            "word"
+          ],
+          "languages": [
+            "chinese"
+          ],
+          "scan_ratio": {
+            "value_status": "known",
+            "preset": "almost_none",
+            "unit": "percent"
+          },
+          "table_ratio": {
+            "value_status": "known",
+            "preset": "few",
+            "unit": "percent"
+          },
+          "update_frequency": "monthly",
+          "update_scale": {
+            "value_status": "known",
+            "preset": "lt_1pct",
+            "unit": "percent"
+          },
+          "retention_period": "one_to_three_years"
+        },
+        "workload": {
+          "daily_active_users": {
+            "value_status": "known",
+            "preset": "1_to_10",
+            "unit": "people"
+          },
+          "questions_per_user_per_day": {
+            "value_status": "known",
+            "preset": "1_to_5",
+            "unit": "questions_per_person_per_day"
+          },
+          "main_usage_periods": "uniform_all_day",
+          "request_concentration": "uniform",
+          "acceptable_wait_time": {
+            "value_status": "known",
+            "preset": "2_to_5s",
+            "unit": "seconds"
+          },
+          "latency_metric": "first_token",
+          "answer_length": "short",
+          "has_access_logs": false
+        },
+        "security": {
+          "data_sensitivity": "public",
+          "raw_documents_egress_allowed": true,
+          "retrieval_chunks_egress_allowed": true,
+          "user_query_egress_allowed": true,
+          "model_output_egress_allowed": true,
+          "external_service_permission": "allowed_specific",
+          "explicit_requirements": [
+            "personal_information_protection"
+          ],
+          "personal_data_involved": "not_involved",
+          "acl_granularity": "none",
+          "must_acl_prefilter": false,
+          "must_provide_citation": false,
+          "must_retain_audit": false,
+          "must_human_review": false,
+          "acceptable_error_risk": "medium",
+          "needs_realtime_business_systems": false,
+          "external_service_regions": [
+            "domestic_only"
+          ]
+        },
+        "deployment": {
+          "deployment_mode": "public_model_api",
+          "device_path": "unknown"
+        },
+        "budget_preferences": {
+          "currency": "CNY",
+          "one_time_budget": {
+            "value_status": "known",
+            "preset": "lt_50k",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "monthly_budget": {
+            "value_status": "known",
+            "preset": "lt_5k",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "budget_is_hard_cap": true,
+          "ops_staff": "part_time",
+          "ops_capabilities": [
+            "none_or_unknown"
+          ],
+          "preference_ranking": {
+            "value_status": "known",
+            "order": [
+              "cost",
+              "ops_simplicity",
+              "latency",
+              "quality"
+            ]
+          },
+          "acceptable_complexity": "as_simple_as_possible"
+        },
+        "sample": {
+          "external_analysis_authorized": false
+        }
+      }
+    }
+  ]
+}

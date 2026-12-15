@@ -1,0 +1,10 @@
+# RAG Planner runtime dependencies.
+# Target interpreter: Python 3.12 (tested with CPython 3.12.1).
+# Direct dependencies are pinned to exact versions; transitive pins live in
+# the local environment only. Do not add LLM SDKs, cloud SDKs or frontend
+# frameworks in this MVP.
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+PyYAML==6.0.2
+jsonschema==4.23.0

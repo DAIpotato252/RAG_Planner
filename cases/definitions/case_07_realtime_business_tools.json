@@ -1,0 +1,174 @@
+{
+  "id": "case_07_realtime_business_tools",
+  "version": "1.0.0",
+  "description": "实时业务查询（订单/库存）客服助手场景，必须接入实时业务工具（默认变体）。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "本文件为 RAG_Planner 标准案例库的合成输入，不含真实企业敏感数据或密钥。",
+    "案例输入已通过 CompanyProfile 契约校验；有效载荷中的未知值以显式 unknown 表达。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "default",
+      "scenario": "realtime_business_tools",
+      "description": "默认变体：实时业务查询，需要业务系统工具。",
+      "input": {
+        "schema_version": "1.0.0",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source_versions": {
+          "case_library": "1.0.0",
+          "company_profile": "1.0.0"
+        },
+        "assumptions": [
+          "实时业务查询需要接入订单与库存系统；允许使用境内云区域的外部服务。"
+        ],
+        "confidence": "high",
+        "trace_id": "case-07-default",
+        "project": {
+          "project_name": "订单与库存实时查询的客服助手",
+          "industry": "retail",
+          "main_scenarios": [
+            "customer_service_assist"
+          ],
+          "query_types": [
+            "realtime_business_query"
+          ],
+          "user_groups": [
+            "customer_service"
+          ]
+        },
+        "documents": {
+          "scale_basis": "total_size",
+          "document_total_size": {
+            "value_status": "known",
+            "preset": "1_to_10gb",
+            "unit": "GB"
+          },
+          "file_formats": [
+            "pdf",
+            "word",
+            "excel"
+          ],
+          "languages": [
+            "chinese"
+          ],
+          "scan_ratio": {
+            "value_status": "known",
+            "preset": "few",
+            "unit": "percent"
+          },
+          "table_ratio": {
+            "value_status": "known",
+            "preset": "some",
+            "unit": "percent"
+          },
+          "update_frequency": "weekly",
+          "update_scale": {
+            "value_status": "known",
+            "preset": "1_to_5pct",
+            "unit": "percent"
+          },
+          "retention_period": "long_term"
+        },
+        "workload": {
+          "daily_active_users": {
+            "value_status": "known",
+            "preset": "51_to_200",
+            "unit": "people"
+          },
+          "questions_per_user_per_day": {
+            "value_status": "known",
+            "preset": "6_to_20",
+            "unit": "questions_per_person_per_day"
+          },
+          "main_usage_periods": "uniform_all_day",
+          "request_concentration": "moderate",
+          "acceptable_wait_time": {
+            "value_status": "known",
+            "preset": "2_to_5s",
+            "unit": "seconds"
+          },
+          "latency_metric": "first_token",
+          "answer_length": "short",
+          "has_access_logs": true
+        },
+        "security": {
+          "data_sensitivity": "internal",
+          "raw_documents_egress_allowed": true,
+          "retrieval_chunks_egress_allowed": true,
+          "user_query_egress_allowed": true,
+          "model_output_egress_allowed": true,
+          "external_service_permission": "allowed_specific",
+          "explicit_requirements": [
+            "personal_information_protection"
+          ],
+          "personal_data_involved": "not_involved",
+          "acl_granularity": "none",
+          "must_acl_prefilter": false,
+          "must_provide_citation": false,
+          "must_retain_audit": false,
+          "must_human_review": false,
+          "acceptable_error_risk": "medium",
+          "needs_realtime_business_systems": true,
+          "external_service_regions": [
+            "domestic_only"
+          ],
+          "business_system_types": [
+            "order",
+            "inventory"
+          ]
+        },
+        "deployment": {
+          "deployment_mode": "public_cloud",
+          "device_path": "unknown"
+        },
+        "budget_preferences": {
+          "currency": "CNY",
+          "one_time_budget": {
+            "value_status": "known",
+            "preset": "200k_to_500k",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "monthly_budget": {
+            "value_status": "known",
+            "preset": "20k_to_50k",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "budget_is_hard_cap": true,
+          "ops_staff": "one_to_two",
+          "ops_capabilities": [
+            "linux",
+            "cloud_platform"
+          ],
+          "preference_ranking": {
+            "value_status": "known",
+            "order": [
+              "latency",
+              "quality",
+              "cost",
+              "ops_simplicity"
+            ]
+          },
+          "acceptable_complexity": "moderate"
+        },
+        "sample": {
+          "external_analysis_authorized": false
+        }
+      }
+    }
+  ]
+}

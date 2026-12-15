@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T02:30:00Z",
+  "source_versions": {
+    "contract": "1.0.0",
+    "field_specs": "1.0.0"
+  },
+  "assumptions": [
+    "本文件为契约测试用虚构样例，不含真实企业敏感信息。",
+    "设备当前可用内存与显存未知时不得按全空闲处理。"
+  ],
+  "confidence": "high",
+  "trace_id": "fixture-full-001",
+  "project": {
+    "project_name": "集团制度与技术文档智能问答（完整样例）",
+    "organization_alias": "示例集团",
+    "industry": "other",
+    "industry_other": "高端装备制造与工业软件",
+    "main_scenarios": ["internal_knowledge_qa", "contract_tender_search", "other"],
+    "main_scenarios_other": "售后工单辅助检索",
+    "query_types": ["static_doc_qa", "realtime_business_query", "high_risk_decision_support", "content_summary_generation"],
+    "user_groups": ["employees", "customer_service", "r_and_d", "management"],
+    "launch_goal": "existing_system_modernization",
+    "existing_rag_system": "keyword_search"
+  },
+  "documents": {
+    "scale_basis": "page_count",
+    "document_total_size": {
+      "value_status": "known",
+      "lower": 5,
+      "upper": 8,
+      "lower_inclusive": true,
+      "upper_inclusive": true,
+      "unit": "GB"
+    },
+    "file_count_range": {
+      "value_status": "known",
+      "preset": "1000_to_10000",
+      "unit": "files"
+    },
+    "page_count_range": {
+      "value_status": "known",
+      "preset": "10k_to_100k",
+      "unit": "pages"
+    },
+    "file_formats": ["pdf", "word", "ppt", "excel", "txt_markdown", "html", "image_scan", "email", "other"],
+    "file_formats_other": "OFD 版式文件",
+    "languages": ["chinese", "english", "other"],
+    "languages_other": "日文",
+    "scan_ratio": {
+      "value_status": "known",
+      "preset": "few",
+      "unit": "percent"
+    },
+    "table_ratio": {
+      "value_status": "known",
+      "preset": "some",
+      "unit": "percent"
+    },
+    "update_frequency": "mixed",
+    "update_frequency_details": ["制度文件按季度修订", "工单与产品知识按周更新"],
+    "update_scale": {
+      "value_status": "known",
+      "preset": "1_to_5pct",
+      "unit": "percent"
+    },
+    "retention_period": "custom",
+    "retention_custom_years": {
+      "value_status": "known",
+      "lower": 3,
+      "upper": 7,
+      "lower_inclusive": true,
+      "upper_inclusive": true,
+      "unit": "years"
+    }
+  },
+  "workload": {
+    "daily_active_users": {
+      "value_status": "known",
+      "preset": "201_to_1000",
+      "unit": "people"
+    },
+    "questions_per_user_per_day": {
+      "value_status": "known",
+      "preset": "6_to_20",
+      "unit": "questions_per_person_per_day"
+    },
+    "working_days": "custom_calendar",
+    "working_days_custom": "周一至周六，法定节假日按值班表轮换",
+    "main_usage_periods": "clear_peak",
+    "peak_hours": {
+      "start": "09:00",
+      "end": "11:00",
+      "duration_hours": 2
+    },
+    "request_concentration": "moderate",
+    "acceptable_wait_time": {
+      "value_status": "known",
+      "preset": "2_to_5s",
+      "unit": "seconds"
+    },
+    "latency_metric": "first_token",
+    "answer_length": "custom",
+    "custom_answer_length_chars": {
+      "value_status": "known",
+      "lower": 100,
+      "upper": 500,
+      "lower_inclusive": true,
+      "upper_inclusive": true,
+      "unit": "characters"
+    },
+    "has_access_logs": true
+  },
+  "security": {
+    "data_sensitivity": "sensitive",
+    "raw_documents_egress_allowed": false,
+    "retrieval_chunks_egress_allowed": false,
+    "user_query_egress_allowed": true,
+    "model_output_egress_allowed": true,
+    "external_service_permission": "allowed_specific",
+    "external_service_regions": ["specified_countries"],
+    "external_service_regions_details": "仅限中国大陆境内及新加坡的已批准云区域",
+    "explicit_requirements": ["mlps_internal_policy", "personal_information_protection", "trade_secret"],
+    "personal_data_involved": "definitely_involved",
+    "acl_granularity": "document_or_individual",
+    "must_acl_prefilter": true,
+    "must_provide_citation": true,
+    "must_retain_audit": true,
+    "must_human_review": true,
+    "acceptable_error_risk": "low",
+    "needs_realtime_business_systems": true,
+    "business_system_types": ["erp", "ticketing", "database"]
+  },
+  "deployment": {
+    "deployment_mode": "private_cloud",
+    "device_path": "existing",
+    "servers": [
+      {
+        "server_type": "general_x86",
+        "server_alias": "app-node-group-a",
+        "count": 3,
+        "cpu": {
+          "source": "custom",
+          "brand": "Intel",
+          "model": "Xeon Gold 6430",
+          "sockets": 2,
+          "core_count": 32,
+          "core_count_basis": "per_socket"
+        },
+        "memory_total_gb": {
+          "value_status": "known",
+          "preset": "512gb",
+          "unit": "GB"
+        },
+        "memory_available_gb": {
+          "value_status": "known",
+          "value": 300,
+          "unit": "GB"
+        },
+        "gpu": {
+          "mode": "catalog",
+          "cards": [
+            {
+              "catalog_id": "nvidia-l40s-48g",
+              "count": 2,
+              "memory_per_card_gb": 48,
+              "available_memory_gb": {
+                "value_status": "known",
+                "value": 70,
+                "unit": "GB"
+              }
+            }
+          ]
+        },
+        "storage_groups": [
+          {
+            "types": ["nvme", "nas_san"],
+            "total_capacity_tb": {
+              "value_status": "known",
+              "preset": "16_to_64tb",
+              "unit": "TB"
+            },
+            "available_capacity_tb": {
+              "value_status": "known",
+              "lower": 20,
+              "upper": 40,
+              "lower_inclusive": true,
+              "upper_inclusive": true,
+              "unit": "TB"
+            }
+          }
+        ],
+        "network_conditions": "intranet_only",
+        "utilization": "shared_ample"
+      },
+      {
+        "server_type": "arm",
+        "server_alias": "inference-node-group-b",
+        "count": 1,
+        "cpu": {
+          "source": "catalog",
+          "catalog_id": "arm-neoverse-v2-64c"
+        },
+        "memory_total_gb": {
+          "value_status": "known",
+          "preset": "1tb",
+          "unit": "GB"
+        },
+        "memory_available_gb": {
+          "value_status": "unknown",
+          "unit": "GB"
+        },
+        "gpu": {
+          "mode": "custom",
+          "cards": [
+            {
+              "vendor": "NVIDIA",
+              "model": "L40S",
+              "count": 2,
+              "memory_per_card_gb": 48,
+              "available_memory_gb": {
+                "value_status": "unknown",
+                "unit": "GB"
+              }
+            },
+            {
+              "vendor": "NVIDIA",
+              "model": "L4",
+              "count": 1,
+              "memory_per_card_gb": 24,
+              "available_memory_gb": {
+                "value_status": "known",
+                "value": 12,
+                "unit": "GB"
+              }
+            }
+          ]
+        },
+        "storage_groups": [
+          {
+            "types": ["local_ssd", "hdd", "other"],
+            "types_other": "分布式对象存储网关",
+            "total_capacity_tb": {
+              "value_status": "known",
+              "preset": "4_to_16tb",
+              "unit": "TB"
+            },
+            "available_capacity_tb": {
+              "value_status": "known",
+              "lower": 6,
+              "upper": 8,
+              "lower_inclusive": true,
+              "upper_inclusive": true,
+              "unit": "TB"
+            }
+          },
+          {
+            "types": ["object_storage"],
+            "total_capacity_tb": {
+              "value_status": "known",
+              "preset": "lt_1tb",
+              "unit": "TB"
+            },
+            "available_capacity_tb": {
+              "value_status": "known",
+              "lower": 0.2,
+              "upper": 0.5,
+              "lower_inclusive": true,
+              "upper_inclusive": true,
+              "unit": "TB"
+            }
+          }
+        ],
+        "network_conditions": "enterprise_proxy",
+        "utilization": "custom",
+        "custom_utilization_ratio": {
+          "value_status": "known",
+          "lower": 55,
+          "upper": 75,
+          "lower_inclusive": true,
+          "upper_inclusive": true,
+          "unit": "percent"
+        }
+      }
+    ],
+    "cloud_platform_region": {
+      "provider": "enterprise-private-cloud",
+      "region": "cn-mainland-datacenter-a",
+      "instance_family": "existing-server-cluster"
+    }
+  },
+  "budget_preferences": {
+    "currency": "CNY",
+    "one_time_budget": {
+      "value_status": "known",
+      "preset": "200k_to_500k",
+      "currency": {"code": "CNY"},
+      "unit": "major"
+    },
+    "monthly_budget": {
+      "value_status": "known",
+      "lower": 8000,
+      "upper": 25000,
+      "lower_inclusive": true,
+      "upper_inclusive": true,
+      "currency": {"code": "CNY"},
+      "unit": "major"
+    },
+    "budget_is_hard_cap": true,
+    "ops_staff": "one_to_two",
+    "ops_capabilities": ["linux", "docker_kubernetes", "database"],
+    "preference_ranking": {
+      "value_status": "known",
+      "order": ["quality", "latency", "cost", "ops_simplicity"]
+    },
+    "acceptable_complexity": "moderate"
+  },
+  "sample": {
+    "sample_provided": "import_now",
+    "sample_representativeness": "covers_main_types",
+    "sample_source": {
+      "selection_mode": "directory",
+      "path": "D:/demo/rag_planner_sample_docs"
+    },
+    "sample_selection_method": "enterprise_selected",
+    "analysis_limits": {
+      "max_file_size_mb": 50,
+      "max_file_count": 2000
+    },
+    "local_processing_acknowledged": true,
+    "external_analysis_authorized": false,
+    "analysis_result_confirmation": {
+      "confirmed": true,
+      "measured": {
+        "file_formats": ["pdf", "word"],
+        "languages": ["chinese", "english"],
+        "scan_ratio": {
+          "value_status": "known",
+          "preset": "few",
+          "unit": "percent"
+        },
+        "table_ratio": {
+          "value_status": "known",
+          "preset": "some",
+          "unit": "percent"
+        },
+        "page_count": {
+          "value_status": "known",
+          "preset": "10k_to_100k",
+          "unit": "pages"
+        },
+        "text_density_chars_per_page": 850.5,
+        "failed_file_count": 3
+      },
+      "manual_estimate": {
+        "scan_ratio": {
+          "value_status": "known",
+          "lower": 3,
+          "upper": 8,
+          "lower_inclusive": true,
+          "upper_inclusive": true,
+          "unit": "percent"
+        },
+        "table_ratio": {
+          "value_status": "known",
+          "preset": "some",
+          "unit": "percent"
+        },
+        "page_count": {
+          "value_status": "known",
+          "preset": "10k_to_100k",
+          "unit": "pages"
+        }
+      }
+    }
+  }
+}

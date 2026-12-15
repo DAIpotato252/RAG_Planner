@@ -1,0 +1,342 @@
+schema_version: "1.0.0"
+catalog_type: constraints
+catalog_version: "1.0.0"
+created_at: "2026-12-14T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  rules_schema: "1.0.0"
+  architecture_vocabulary: "1.0.0"
+assumptions:
+  - "本文件只声明硬约束，不包含求值器、评分或推荐算法；ID 与 version 保持稳定。"
+  - "规则条件字段路径全部来自 T2 CompanyProfile 规范路径与枚举值；不包含任意字符串表达式。"
+  - "安全边界 unknown 不等于 true/false：unknown 按保守分支排除公共模型 API 并要求确认。"
+confidence: medium
+rules:
+  - id: block_public_llm_for_private_data
+    version: "1.0.0"
+    priority: 1000
+    kind: hard_constraint
+    category: data_egress
+    description: "任一数据出域字段明确禁止时，排除公共模型 API 组件。"
+    reason: "数据禁止离开内网时，公共模型 API 不可行（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: any
+      conditions:
+        - type: compare
+          field: security.raw_documents_egress_allowed
+          op: is_false
+        - type: compare
+          field: security.user_query_egress_allowed
+          op: is_false
+        - type: compare
+          field: security.retrieval_chunks_egress_allowed
+          op: is_false
+        - type: compare
+          field: security.model_output_egress_allowed
+          op: is_false
+    action:
+      exclude_components:
+        - public_llm_api
+
+  - id: block_external_services_when_not_allowed
+    version: "1.0.0"
+    priority: 995
+    kind: hard_constraint
+    category: data_egress
+    description: "外部服务明确不允许时，排除公共模型 API 组件以及依赖外部服务的轻量 API 型与混合部署型模板。"
+    reason: "外部服务授权为 not_allowed 时，使用外部服务的模板不可行（开发计划 5.4、5.5、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第5.5节、第7章"
+    when:
+      type: compare
+      field: security.external_service_permission
+      op: equals
+      value: not_allowed
+    action:
+      exclude_components:
+        - public_llm_api
+      exclude_architectures:
+        - lightweight_api
+        - hybrid
+
+  - id: fail_closed_on_unknown_data_boundary
+    version: "1.0.0"
+    priority: 990
+    kind: hard_constraint
+    category: data_egress
+    description: "任一数据出域字段为 unknown 时，保守排除公共模型 API 组件并要求确认数据边界。"
+    reason: "unknown 不等于允许；未知安全字段必须按保守分支处理并进入人工确认（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: any
+      conditions:
+        - type: compare
+          field: security.raw_documents_egress_allowed
+          op: is_unknown
+        - type: compare
+          field: security.user_query_egress_allowed
+          op: is_unknown
+        - type: compare
+          field: security.retrieval_chunks_egress_allowed
+          op: is_unknown
+        - type: compare
+          field: security.model_output_egress_allowed
+          op: is_unknown
+    action:
+      exclude_components:
+        - public_llm_api
+      require_confirmations:
+        - data_boundary_confirmation
+
+  - id: fail_closed_on_unknown_external_service_permission
+    version: "1.0.0"
+    priority: 980
+    kind: hard_constraint
+    category: data_egress
+    description: "外部服务授权为 unknown 时，保守排除公共模型 API 组件并要求确认外部服务授权。"
+    reason: "外部服务授权未知时不得假定允许使用公共模型 API（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: compare
+      field: security.external_service_permission
+      op: equals
+      value: unknown
+    action:
+      exclude_components:
+        - public_llm_api
+      require_confirmations:
+        - external_service_confirmation
+
+  - id: exclude_local_inference_without_gpu
+    version: "1.0.0"
+    priority: 960
+    kind: hard_constraint
+    category: resource_feasibility
+    description: "已登记服务器组中没有任何 GPU 时，排除本地生成模型推理组件以及依赖本地生成推理的单机私有化型与分布式型模板。"
+    reason: "本地生成模型推理要求 GPU；无 GPU 时本地推理模板不可行（开发计划 5.4、5.5、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第5.5节、第7章"
+    when:
+      type: all
+      conditions:
+        - type: compare
+          field: deployment.servers
+          op: not_null
+        - type: compare
+          field: deployment.servers
+          op: none_match
+          element:
+            field: gpu.mode
+            op: in
+            value:
+              - catalog
+              - custom
+    action:
+      exclude_components:
+        - local_llm_inference
+      exclude_architectures:
+        - private_single_node
+        - distributed
+
+  - id: require_high_risk_safeguards
+    version: "1.0.0"
+    priority: 850
+    kind: hard_constraint
+    category: high_risk
+    description: "查询类型包含高风险决策支持时，要求引用、审计与人工复核能力。"
+    reason: "高风险决策支持必须具备引用、审计与人工复核（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: compare
+      field: project.query_types
+      op: contains
+      value: high_risk_decision_support
+    action:
+      require_capabilities:
+        - citation
+        - audit
+        - human_review
+
+  - id: require_acl_prefilter
+    version: "1.0.0"
+    priority: 840
+    kind: hard_constraint
+    category: access_control
+    description: "要求 ACL 前置过滤或存在部门/角色/文档个人级权限粒度时，要求 acl_prefilter 能力。"
+    reason: "权限控制需要检索前过滤，不能只做事后过滤（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: any
+      conditions:
+        - type: compare
+          field: security.must_acl_prefilter
+          op: is_true
+        - type: compare
+          field: security.acl_granularity
+          op: in
+          value:
+            - department
+            - role
+            - document_or_individual
+    action:
+      require_capabilities:
+        - acl_prefilter
+
+  - id: require_business_tool_for_realtime_order
+    version: "1.0.0"
+    priority: 830
+    kind: hard_constraint
+    category: realtime_business
+    description: "查询类型包含实时业务查询或需要对接实时业务系统时，要求业务工具组件。"
+    reason: "实时库存/订单等业务数据必须通过业务接口/工具获取，不能依赖静态文档（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: any
+      conditions:
+        - type: compare
+          field: project.query_types
+          op: contains
+          value: realtime_business_query
+        - type: compare
+          field: security.needs_realtime_business_systems
+          op: is_true
+    action:
+      require_components:
+        - business_api_tool
+
+  - id: require_human_review_when_requested
+    version: "1.0.0"
+    priority: 820
+    kind: hard_constraint
+    category: high_risk
+    description: "要求人工复核时，要求 human_review 能力。"
+    reason: "人工复核为显式安全要求，不得为降本删除（开发计划 5.4、5.5.1、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第5.5.1节、第7章"
+    when:
+      type: compare
+      field: security.must_human_review
+      op: is_true
+    action:
+      require_capabilities:
+        - human_review
+
+  - id: require_audit_when_requested
+    version: "1.0.0"
+    priority: 810
+    kind: hard_constraint
+    category: high_risk
+    description: "要求保留审计时，要求 audit 能力。"
+    reason: "审计为显式安全要求，不得为降本删除（开发计划 5.4、5.5.1、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第5.5.1节、第7章"
+    when:
+      type: compare
+      field: security.must_retain_audit
+      op: is_true
+    action:
+      require_capabilities:
+        - audit
+
+  - id: require_citation_when_requested
+    version: "1.0.0"
+    priority: 800
+    kind: hard_constraint
+    category: high_risk
+    description: "要求提供引用时，要求 citation 能力。"
+    reason: "引用为显式安全要求，不得为降本删除（开发计划 5.4、5.5.1、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第5.5.1节、第7章"
+    when:
+      type: compare
+      field: security.must_provide_citation
+      op: is_true
+    action:
+      require_capabilities:
+        - citation
+
+  - id: fail_closed_on_unknown_acl_requirement
+    version: "1.0.0"
+    priority: 790
+    kind: hard_constraint
+    category: access_control
+    description: "ACL 粒度或 ACL 前置过滤要求为 unknown 时，保守要求 acl_prefilter 能力并要求确认 ACL 要求。"
+    reason: "权限要求未知时按保守分支处理并要求人工确认（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: any
+      conditions:
+        - type: compare
+          field: security.acl_granularity
+          op: equals
+          value: unknown
+        - type: compare
+          field: security.must_acl_prefilter
+          op: is_unknown
+    action:
+      require_capabilities:
+        - acl_prefilter
+      require_confirmations:
+        - acl_requirement_confirmation
+
+  - id: fail_closed_on_unknown_high_risk_safeguards
+    version: "1.0.0"
+    priority: 780
+    kind: hard_constraint
+    category: high_risk
+    description: "查询类型包含高风险决策支持且引用/审计/人工复核任一字段为 unknown 时，保守要求三项能力并要求确认高风险保障措施。"
+    reason: "高风险场景下保障要求未知时按全部要求处理并要求人工确认（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: all
+      conditions:
+        - type: compare
+          field: project.query_types
+          op: contains
+          value: high_risk_decision_support
+        - type: any
+          conditions:
+            - type: compare
+              field: security.must_provide_citation
+              op: is_unknown
+            - type: compare
+              field: security.must_retain_audit
+              op: is_unknown
+            - type: compare
+              field: security.must_human_review
+              op: is_unknown
+    action:
+      require_capabilities:
+        - citation
+        - audit
+        - human_review
+      require_confirmations:
+        - high_risk_safeguards_confirmation
+
+  - id: fail_closed_on_unknown_realtime_integration
+    version: "1.0.0"
+    priority: 770
+    kind: hard_constraint
+    category: realtime_business
+    description: "实时业务系统对接需求为 unknown 时，要求确认实时集成需求。"
+    reason: "实时集成需求未知时不得假定无需业务工具，进入人工确认（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: compare
+      field: security.needs_realtime_business_systems
+      op: is_unknown
+    action:
+      require_confirmations:
+        - realtime_integration_confirmation
+
+  - id: require_budget_hard_cap_confirmation
+    version: "1.0.0"
+    priority: 740
+    kind: hard_constraint
+    category: budget
+    description: "预算是否为硬上限为 unknown 时，要求确认预算上限口径。"
+    reason: "预算硬上限未知时不得假定可超预算，进入人工确认（开发计划 5.4、7）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章"
+    when:
+      type: compare
+      field: budget_preferences.budget_is_hard_cap
+      op: is_unknown
+    action:
+      require_confirmations:
+        - budget_cap_confirmation

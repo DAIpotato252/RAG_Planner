@@ -1,0 +1,116 @@
+schema_version: "1.0.0"
+id: distributed
+version: "1.0.0"
+created_at: "2026-12-14T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  architecture_vocabulary: "1.0.0"
+assumptions:
+  - "分布式部署：检索、重排、生成等组件可独立扩展，面向高并发与横向扩展。"
+  - "承载本地生成模型推理时要求 GPU；不声明 QPS、延迟、显存、价格、节点数或 GPU 数量等未取证数值。"
+confidence: low
+description: "高并发分布式型：检索、重排与生成组件解耦并可独立横向扩展，面向高并发场景；本地生成推理要求 GPU。"
+deployment_form: distributed_cluster
+prerequisites:
+  external_services: not_used
+  external_service_authorization_required: false
+  data_egress_constraints_apply: false
+  local_generation_inference: required
+  local_data_processing: required
+  horizontal_scaling_target: true
+resource_prerequisites:
+  gpu_requirement: required
+  minimum_resources:
+    status: unknown
+    value: null
+  notes:
+    - "本地生成模型推理要求 GPU；具体节点数、GPU 数量与显存尚未取证，保持 unknown。"
+components:
+  - id: api_gateway
+    role: ingress
+    placement: distributed_nodes
+    requirement: required
+  - id: document_parser
+    role: parsing
+    placement: local_or_private
+    requirement: required
+  - id: embedding_model
+    role: embedding
+    placement: distributed_nodes
+    requirement: required
+  - id: vector_store
+    role: indexing
+    placement: distributed_nodes
+    requirement: required
+  - id: retrieval_service
+    role: retrieval
+    placement: distributed_nodes
+    requirement: required
+  - id: reranker
+    role: reranking
+    placement: distributed_nodes
+    requirement: optional
+  - id: local_llm_inference
+    role: generation
+    placement: distributed_nodes
+    requirement: required
+  - id: business_api_tool
+    role: business_tool
+    placement: local_or_private
+    requirement: optional
+  - id: acl_policy_service
+    role: access_control
+    placement: distributed_nodes
+    requirement: optional
+  - id: citation_service
+    role: citation
+    placement: distributed_nodes
+    requirement: optional
+  - id: audit_log_service
+    role: audit
+    placement: distributed_nodes
+    requirement: optional
+  - id: human_review_console
+    role: human_review
+    placement: local
+    requirement: optional
+  - id: cache_service
+    role: caching
+    placement: distributed_nodes
+    requirement: optional
+  - id: task_queue
+    role: messaging
+    placement: distributed_nodes
+    requirement: optional
+  - id: monitoring
+    role: observability
+    placement: distributed_nodes
+    requirement: optional
+capabilities:
+  base:
+    - local_data_processing
+    - local_generation_inference
+    - horizontal_scaling
+    - independent_component_scaling
+  compliance_layer_addons:
+    - acl_prefilter
+    - citation
+    - strict_citation
+    - audit
+    - human_review
+    - cache_isolation
+    - business_tool_integration
+constraints:
+  - id: requires_local_gpu_for_generation
+    description: "承载本地生成模型推理时要求 GPU；无 GPU 时本模板不可行（见硬约束 exclude_local_inference_without_gpu）。"
+  - id: no_external_service_dependency
+    description: "本模板不依赖外部模型 API/外部服务，数据出域限制不构成排除条件。"
+  - id: horizontal_scaling_assumption
+    description: "面向高并发与横向扩展；QPS、延迟、节点数与 GPU 数量未取证，保持 unknown。"
+applicability:
+  suitable_when:
+    - "高并发、规模增长明显，需要检索、重排、生成等组件独立横向扩展。"
+    - "数据敏感且要求本地处理与本地生成模型推理。"
+  unsuitable_when:
+    - "无 GPU 且需要本地生成模型推理。"
+    - "低并发、希望最小化运维复杂度。"

@@ -1,0 +1,116 @@
+schema_version: "1.0.0"
+id: hybrid
+version: "1.0.0"
+created_at: "2026-12-14T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  architecture_vocabulary: "1.0.0"
+assumptions:
+  - "混合部署：敏感数据在本地/私有基础设施处理；仅经批准的内容可发送到外部服务。"
+  - "外部服务使用为条件性（conditional），必须通过外部服务授权与数据出域约束校验。"
+  - "不声明显存、延迟、并发或价格数值；未取证项保持 unknown。"
+confidence: low
+description: "混合部署型：敏感数据本地处理，外部服务仅处理允许内容；可在本地生成推理与公共模型 API 之间组合，兼顾数据边界与能力。"
+deployment_form: hybrid_split
+prerequisites:
+  external_services: conditional
+  external_service_authorization_required: true
+  data_egress_constraints_apply: true
+  local_generation_inference: optional
+  local_data_processing: required
+  horizontal_scaling_target: false
+resource_prerequisites:
+  gpu_requirement: required_for_local_generation
+  minimum_resources:
+    status: unknown
+    value: null
+  notes:
+    - "仅在使用本地生成模型推理时需要 GPU；使用外部生成服务时不由本模板要求本地 GPU。"
+components:
+  - id: api_gateway
+    role: ingress
+    placement: local
+    requirement: required
+  - id: document_parser
+    role: parsing
+    placement: local
+    requirement: required
+  - id: embedding_model
+    role: embedding
+    placement: local
+    requirement: required
+  - id: vector_store
+    role: indexing
+    placement: local
+    requirement: required
+  - id: retrieval_service
+    role: retrieval
+    placement: local
+    requirement: required
+  - id: reranker
+    role: reranking
+    placement: local
+    requirement: optional
+  - id: local_llm_inference
+    role: generation
+    placement: local_or_private
+    requirement: optional
+  - id: public_llm_api
+    role: generation
+    placement: external_service
+    requirement: optional
+  - id: business_api_tool
+    role: business_tool
+    placement: local_or_private
+    requirement: optional
+  - id: acl_policy_service
+    role: access_control
+    placement: local
+    requirement: optional
+  - id: citation_service
+    role: citation
+    placement: local
+    requirement: optional
+  - id: audit_log_service
+    role: audit
+    placement: local
+    requirement: optional
+  - id: human_review_console
+    role: human_review
+    placement: local
+    requirement: optional
+  - id: cache_service
+    role: caching
+    placement: local
+    requirement: optional
+  - id: monitoring
+    role: observability
+    placement: local
+    requirement: optional
+capabilities:
+  base:
+    - external_model_api
+    - local_data_processing
+    - local_generation_inference
+  compliance_layer_addons:
+    - acl_prefilter
+    - citation
+    - strict_citation
+    - audit
+    - human_review
+    - cache_isolation
+    - business_tool_integration
+constraints:
+  - id: external_services_conditional
+    description: "外部服务使用以数据出域允许与外部服务授权为前提；条件不满足时不得使用公共模型 API。"
+  - id: unapproved_content_not_sent_external
+    description: "敏感数据仅在本地处理，未经批准的内容不得发送到外部服务。"
+  - id: local_generation_requires_gpu
+    description: "启用本地生成模型推理分支时要求 GPU。"
+applicability:
+  suitable_when:
+    - "数据部分敏感，要求敏感数据本地处理而允许内容可使用外部服务。"
+    - "需要同时保留本地生成推理与公共模型 API 的弹性组合。"
+  unsuitable_when:
+    - "数据全部禁止出域且不允许使用任何外部服务。"
+    - "需要高并发与横向扩展能力。"

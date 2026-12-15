@@ -1,0 +1,44 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local data and databases (SQLite files are never committed)
+data/*
+!data/.gitkeep
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Logs and local environment
+*.log
+logs/
+.env
+.env.*
+
+# Local agent / review artifacts and uncommitted working inputs (kept on disk only)
+.agent-teams/
+.dsh-veneer/
+review/
+项目开发提示词.docx
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

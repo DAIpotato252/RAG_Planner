@@ -1,0 +1,128 @@
+{
+  "id": "case_05_department_acl",
+  "version": "1.0.0",
+  "description": "部门级权限隔离且必须检索前过滤的知识库场景（默认变体）。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "report_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "期望文件只保存声明式判据，不包含推荐引擎求值结果，也不调用任何外部模型或云服务。",
+    "硬断言失败即回归失败；软偏好只允许在 numeric_tolerance 声明的容差内变化。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "default",
+      "description": "默认变体：部门级 ACL、must_acl_prefilter=true。",
+      "hard_assertions": {
+        "allowed_statuses": [
+          "recommended",
+          "partial"
+        ],
+        "required_capabilities": [
+          "acl_prefilter",
+          "citation",
+          "audit"
+        ],
+        "required_components": [
+          "acl_policy_service"
+        ],
+        "required_rule_triggers": [
+          {
+            "rule_id": "require_acl_prefilter",
+            "rule_version": "1.0.0",
+            "evidence": []
+          },
+          {
+            "rule_id": "require_citation_when_requested",
+            "rule_version": "1.0.0",
+            "evidence": []
+          },
+          {
+            "rule_id": "require_audit_when_requested",
+            "rule_version": "1.0.0",
+            "evidence": []
+          }
+        ],
+        "forbidden_rule_ids": [
+          "block_public_llm_for_private_data",
+          "block_external_services_when_not_allowed",
+          "fail_closed_on_unknown_data_boundary",
+          "exclude_local_inference_without_gpu"
+        ]
+      },
+      "soft_preferences": {
+        "rationale": "部门级 ACL 必须检索前过滤，优先质量与运维简单性，允许在境内云区域使用外部服务。",
+        "preferred_tier_order": [
+          "balanced",
+          "economic",
+          "high_quality"
+        ],
+        "preferred_architecture_order": [
+          "lightweight_api",
+          "hybrid",
+          "private_single_node"
+        ],
+        "dimension_weights": [
+          {
+            "dimension": "quality",
+            "weight": 0.4
+          },
+          {
+            "dimension": "ops_simplicity",
+            "weight": 0.3
+          },
+          {
+            "dimension": "cost",
+            "weight": 0.2
+          },
+          {
+            "dimension": "latency",
+            "weight": 0.1
+          }
+        ]
+      },
+      "numeric_tolerance": {
+        "semantics": "abs_diff_le_max_absolute_or_relative_times_expected",
+        "rules": [
+          {
+            "metric": "dimension_weight_ratio",
+            "unit": "ratio",
+            "relative": 0.05,
+            "absolute": 0.05
+          },
+          {
+            "metric": "weighted_score_points",
+            "unit": "score_points",
+            "relative": 0.1,
+            "absolute": 2.0
+          },
+          {
+            "metric": "rank_position",
+            "unit": "rank_positions",
+            "relative": 0.0,
+            "absolute": 1.0
+          },
+          {
+            "metric": "cost_one_time_major_units",
+            "unit": "major_currency_units",
+            "relative": 0.2,
+            "absolute": 5000.0
+          },
+          {
+            "metric": "cost_monthly_major_units",
+            "unit": "major_currency_units",
+            "relative": 0.2,
+            "absolute": 500.0
+          }
+        ]
+      }
+    }
+  ]
+}

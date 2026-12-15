@@ -1,0 +1,89 @@
+{
+  "id": "case_02_no_egress_no_gpu",
+  "version": "1.0.0",
+  "description": "严格禁止数据出域、外部服务不允许且无 GPU 的本地问答场景：不存在可行架构（默认变体）。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "report_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "期望文件只保存声明式判据，不包含推荐引擎求值结果，也不调用任何外部模型或云服务。",
+    "硬断言失败即回归失败；软偏好只允许在 numeric_tolerance 声明的容差内变化。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "default",
+      "description": "默认变体：四个出域字段全为 false、外部服务不允许、现有服务器明确无 GPU。",
+      "hard_assertions": {
+        "allowed_statuses": [
+          "no_suitable_solution",
+          "blocked_by_hard_conflict"
+        ],
+        "forbidden_architectures": [
+          "lightweight_api",
+          "private_single_node",
+          "hybrid",
+          "distributed"
+        ],
+        "forbidden_components": [
+          "public_llm_api",
+          "local_llm_inference"
+        ],
+        "required_rule_triggers": [
+          {
+            "rule_id": "block_public_llm_for_private_data",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          },
+          {
+            "rule_id": "block_external_services_when_not_allowed",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          },
+          {
+            "rule_id": "exclude_local_inference_without_gpu",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          }
+        ],
+        "required_exclusion_reason_codes": [
+          "forbidden_egress",
+          "external_service_not_allowed",
+          "gpu_unavailable"
+        ],
+        "require_unlock_conditions": true
+      },
+      "soft_preferences": null,
+      "numeric_tolerance": {
+        "semantics": "abs_diff_le_max_absolute_or_relative_times_expected",
+        "rules": [
+          {
+            "metric": "weighted_score_points",
+            "unit": "score_points",
+            "relative": 0.1,
+            "absolute": 2.0
+          },
+          {
+            "metric": "rank_position",
+            "unit": "rank_positions",
+            "relative": 0.0,
+            "absolute": 1.0
+          }
+        ]
+      },
+      "soft_preferences_absent_reason": "场景确定无解：禁出域、禁止外部服务且现有服务器无 GPU，全部架构均被排除；不声明任何排序偏好，仅保留数值容差结构（不比较候选成本）。"
+    }
+  ]
+}

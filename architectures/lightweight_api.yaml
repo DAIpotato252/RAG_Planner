@@ -1,0 +1,106 @@
+schema_version: "1.0.0"
+id: lightweight_api
+version: "1.0.0"
+created_at: "2026-12-14T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  architecture_vocabulary: "1.0.0"
+assumptions:
+  - "定性模板：不包含 QPS、延迟、显存、价格或节点数等未取证的数值。"
+  - "轻量 API 型依赖公共模型 API/外部服务；数据出域与外部服务授权约束适用。"
+confidence: low
+description: "轻量 API 型：面向低敏感、低并发、快速上线的轻量场景，依赖公共模型 API 与外部服务完成嵌入与生成。"
+deployment_form: external_api
+prerequisites:
+  external_services: required
+  external_service_authorization_required: true
+  data_egress_constraints_apply: true
+  local_generation_inference: not_required
+  local_data_processing: not_required
+  horizontal_scaling_target: false
+resource_prerequisites:
+  gpu_requirement: not_required
+  minimum_resources:
+    status: unknown
+    value: null
+  notes:
+    - "不承载本地生成模型推理，不设 GPU 前提；具体资源配置尚未取证。"
+components:
+  - id: api_gateway
+    role: ingress
+    placement: local
+    requirement: required
+  - id: document_parser
+    role: parsing
+    placement: local
+    requirement: required
+  - id: embedding_model
+    role: embedding
+    placement: external_service
+    requirement: required
+  - id: vector_store
+    role: indexing
+    placement: local
+    requirement: required
+  - id: retrieval_service
+    role: retrieval
+    placement: local
+    requirement: required
+  - id: public_llm_api
+    role: generation
+    placement: external_service
+    requirement: required
+  - id: business_api_tool
+    role: business_tool
+    placement: local_or_private
+    requirement: optional
+  - id: acl_policy_service
+    role: access_control
+    placement: local
+    requirement: optional
+  - id: citation_service
+    role: citation
+    placement: local
+    requirement: optional
+  - id: audit_log_service
+    role: audit
+    placement: local
+    requirement: optional
+  - id: human_review_console
+    role: human_review
+    placement: local
+    requirement: optional
+  - id: cache_service
+    role: caching
+    placement: local
+    requirement: optional
+  - id: monitoring
+    role: observability
+    placement: local
+    requirement: optional
+capabilities:
+  base:
+    - external_model_api
+  compliance_layer_addons:
+    - acl_prefilter
+    - citation
+    - strict_citation
+    - audit
+    - human_review
+    - cache_isolation
+    - business_tool_integration
+constraints:
+  - id: requires_external_service_authorization
+    description: "使用公共模型 API/外部服务前必须获得外部服务授权；数据出域约束与外部服务区域限制适用。"
+  - id: not_for_prohibited_egress_or_high_sensitivity
+    description: "数据禁止出域或敏感/高敏数据场景下不得采用本模板。"
+  - id: addon_layer_required_for_compliance
+    description: "需要 ACL 前置过滤、引用、审计或人工复核时，必须叠加高合规附加层能力。"
+applicability:
+  suitable_when:
+    - "数据敏感度低，允许将必要的处理内容发送到已授权的外部服务。"
+    - "并发与规模需求较低，优先快速上线。"
+  unsuitable_when:
+    - "数据禁止离开内网，或外部服务未获授权。"
+    - "无外部服务授权却要求本地生成模型推理。"
+    - "需要面向高并发与横向扩展。"

@@ -1,0 +1,67 @@
+{
+  "assumptions": [
+    "快照内容摘要为版本化目录规范 JSON 的 SHA-256；构建不依赖当前时间、哈希随机化或文件系统枚举顺序。",
+    "快照仅记录版本化目录内容，不包含价格估算、性能推断或推荐结论。"
+  ],
+  "catalogs": {
+    "hardware": {
+      "assumptions": [
+        "初始目录不包含任何无来源的硬件条目；items 为空，待后续版本按来源补充。",
+        "后续新增条目必须记录来源 URL、生效日期与硬件规格来源；规格未知时使用 status=unknown 且数值为 null，禁止以 0 代替。"
+      ],
+      "catalog_version": "1.0.0",
+      "confidence": "low",
+      "created_at": "2026-12-14T00:00:00Z",
+      "items": [],
+      "schema_version": "1.0.0",
+      "source_versions": {
+        "catalog_schema": "1.0.0",
+        "development_plan": "v0.3"
+      }
+    },
+    "models": {
+      "assumptions": [
+        "初始目录不包含任何无来源的模型条目；items 为空，待后续版本按来源补充。",
+        "后续新增条目必须记录来源 URL、生效日期、币种与计价单位；性能/价格为未知时使用 status=unknown 且数值/金额为 null，禁止以 0 代替。"
+      ],
+      "catalog_version": "1.0.0",
+      "confidence": "low",
+      "created_at": "2026-12-14T00:00:00Z",
+      "items": [],
+      "schema_version": "1.0.0",
+      "source_versions": {
+        "catalog_schema": "1.0.0",
+        "development_plan": "v0.3"
+      }
+    },
+    "pricing": {
+      "assumptions": [
+        "初始目录不包含任何无来源的价格条目；items 为空，待后续版本按来源补充。",
+        "后续新增条目的价格未知时使用 status=unknown 且 lower/upper 为 null，禁止以 0 代替；禁止负价与倒置区间。",
+        "本轮未实现成本模块；目录不提供任何估算金额。"
+      ],
+      "catalog_version": "1.0.0",
+      "confidence": "low",
+      "created_at": "2026-12-14T00:00:00Z",
+      "items": [],
+      "schema_version": "1.0.0",
+      "source_versions": {
+        "catalog_schema": "1.0.0",
+        "development_plan": "v0.3"
+      }
+    }
+  },
+  "confidence": "low",
+  "content_digest": "sha256:d9288421fe4a10674e548f8b358545a83e9d084db3dbf2afd95a450665f47eaa",
+  "created_at": "2026-12-15T00:00:00Z",
+  "digest_algorithm": "sha256_canonical_json",
+  "schema_version": "1.0.0",
+  "snapshot_id": "catalog-snapshot-initial",
+  "source_versions": {
+    "catalog_snapshot_schema": "1.0.0",
+    "hardware_catalog": "1.0.0",
+    "models_catalog": "1.0.0",
+    "pricing_catalog": "1.0.0"
+  },
+  "trace_id": "catalog-snapshot-initial"
+}

@@ -1,0 +1,294 @@
+{
+  "id": "case_10_hard_budget_or_missing_info",
+  "version": "1.0.0",
+  "description": "硬预算无可行候选与信息严重缺失两个变体。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "本文件为 RAG_Planner 标准案例库的合成输入，不含真实企业敏感数据或密钥。",
+    "案例输入已通过 CompanyProfile 契约校验；有效载荷中的未知值以显式 unknown 表达。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "hard_budget_no_candidate",
+      "scenario": "hard_budget_no_candidate",
+      "description": "变体一：零预算硬上限、按预算采购且无现成设备，无可行候选。",
+      "input": {
+        "schema_version": "1.0.0",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source_versions": {
+          "case_library": "1.0.0",
+          "company_profile": "1.0.0"
+        },
+        "assumptions": [
+          "一次性预算与月度预算均为 0 且为硬上限；无现成设备、只能按预算采购；禁出域且外部服务不允许。"
+        ],
+        "confidence": "high",
+        "trace_id": "case-10-hard-budget-no-candidate",
+        "project": {
+          "project_name": "零预算硬上限的本地化采购需求",
+          "industry": "manufacturing",
+          "main_scenarios": [
+            "internal_knowledge_qa"
+          ],
+          "query_types": [
+            "static_doc_qa"
+          ],
+          "user_groups": [
+            "employees"
+          ]
+        },
+        "documents": {
+          "scale_basis": "total_size",
+          "document_total_size": {
+            "value_status": "known",
+            "preset": "1_to_10gb",
+            "unit": "GB"
+          },
+          "file_formats": [
+            "pdf",
+            "word"
+          ],
+          "languages": [
+            "chinese"
+          ],
+          "scan_ratio": {
+            "value_status": "known",
+            "preset": "few",
+            "unit": "percent"
+          },
+          "table_ratio": {
+            "value_status": "known",
+            "preset": "some",
+            "unit": "percent"
+          },
+          "update_frequency": "monthly",
+          "update_scale": {
+            "value_status": "known",
+            "preset": "lt_1pct",
+            "unit": "percent"
+          },
+          "retention_period": "long_term"
+        },
+        "workload": {
+          "daily_active_users": {
+            "value_status": "known",
+            "preset": "11_to_50",
+            "unit": "people"
+          },
+          "questions_per_user_per_day": {
+            "value_status": "known",
+            "preset": "1_to_5",
+            "unit": "questions_per_person_per_day"
+          },
+          "main_usage_periods": "uniform_all_day",
+          "request_concentration": "uniform",
+          "acceptable_wait_time": {
+            "value_status": "known",
+            "preset": "2_to_5s",
+            "unit": "seconds"
+          },
+          "latency_metric": "first_token",
+          "answer_length": "standard",
+          "has_access_logs": false
+        },
+        "security": {
+          "data_sensitivity": "sensitive",
+          "raw_documents_egress_allowed": false,
+          "retrieval_chunks_egress_allowed": false,
+          "user_query_egress_allowed": false,
+          "model_output_egress_allowed": false,
+          "external_service_permission": "not_allowed",
+          "explicit_requirements": [
+            "personal_information_protection"
+          ],
+          "personal_data_involved": "not_involved",
+          "acl_granularity": "none",
+          "must_acl_prefilter": false,
+          "must_provide_citation": false,
+          "must_retain_audit": false,
+          "must_human_review": false,
+          "acceptable_error_risk": "medium",
+          "needs_realtime_business_systems": false
+        },
+        "deployment": {
+          "deployment_mode": "enterprise_local",
+          "device_path": "purchase_by_budget"
+        },
+        "budget_preferences": {
+          "currency": "CNY",
+          "one_time_budget": {
+            "value_status": "known",
+            "lower": 0,
+            "upper": 0,
+            "lower_inclusive": true,
+            "upper_inclusive": true,
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "monthly_budget": {
+            "value_status": "known",
+            "lower": 0,
+            "upper": 0,
+            "lower_inclusive": true,
+            "upper_inclusive": true,
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "budget_is_hard_cap": true,
+          "ops_staff": "part_time",
+          "ops_capabilities": [
+            "none_or_unknown"
+          ],
+          "preference_ranking": {
+            "value_status": "known",
+            "order": [
+              "cost",
+              "ops_simplicity",
+              "quality",
+              "latency"
+            ]
+          },
+          "acceptable_complexity": "as_simple_as_possible"
+        },
+        "sample": {
+          "external_analysis_authorized": false
+        }
+      }
+    },
+    {
+      "variant_id": "severe_missing_information",
+      "scenario": "severe_missing_information",
+      "description": "变体二：信息严重缺失，大量非安全与安全字段为 unknown。",
+      "input": {
+        "schema_version": "1.0.0",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source_versions": {
+          "case_library": "1.0.0",
+          "company_profile": "1.0.0"
+        },
+        "assumptions": [
+          "本变体刻意保留大量 unknown（规模、负载、预算、设备、安全边界等），用于验证系统不得把未知当作允许或已知；仅保留必需字段。"
+        ],
+        "confidence": "low",
+        "trace_id": "case-10-severe-missing-information",
+        "project": {
+          "project_name": "信息严重缺失的初步咨询",
+          "industry": "manufacturing",
+          "main_scenarios": [
+            "internal_knowledge_qa"
+          ],
+          "query_types": [
+            "static_doc_qa"
+          ]
+        },
+        "documents": {
+          "scale_basis": "unknown",
+          "file_formats": [
+            "unknown"
+          ],
+          "languages": [
+            "unknown"
+          ],
+          "scan_ratio": {
+            "value_status": "unknown",
+            "unit": "percent"
+          },
+          "table_ratio": {
+            "value_status": "unknown",
+            "unit": "percent"
+          },
+          "update_frequency": "unknown",
+          "update_scale": {
+            "value_status": "unknown",
+            "unit": "percent"
+          },
+          "retention_period": "unknown"
+        },
+        "workload": {
+          "daily_active_users": {
+            "value_status": "unknown",
+            "unit": "people"
+          },
+          "questions_per_user_per_day": {
+            "value_status": "unknown",
+            "unit": "questions_per_person_per_day"
+          },
+          "main_usage_periods": "irregular_unknown",
+          "request_concentration": "unknown",
+          "acceptable_wait_time": {
+            "value_status": "unknown",
+            "unit": "seconds"
+          },
+          "latency_metric": "unknown",
+          "answer_length": "unknown",
+          "has_access_logs": "unknown"
+        },
+        "security": {
+          "data_sensitivity": "unknown",
+          "raw_documents_egress_allowed": "unknown",
+          "retrieval_chunks_egress_allowed": "unknown",
+          "user_query_egress_allowed": "unknown",
+          "model_output_egress_allowed": "unknown",
+          "external_service_permission": "unknown",
+          "explicit_requirements": [
+            "unknown"
+          ],
+          "personal_data_involved": "unknown",
+          "acl_granularity": "unknown",
+          "must_acl_prefilter": "unknown",
+          "must_provide_citation": "unknown",
+          "must_retain_audit": "unknown",
+          "must_human_review": "unknown",
+          "acceptable_error_risk": "unknown",
+          "needs_realtime_business_systems": "unknown"
+        },
+        "deployment": {
+          "deployment_mode": "unknown",
+          "device_path": "unknown"
+        },
+        "budget_preferences": {
+          "currency": "CNY",
+          "one_time_budget": {
+            "value_status": "unknown",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "monthly_budget": {
+            "value_status": "unknown",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "budget_is_hard_cap": "unknown",
+          "ops_staff": "unknown",
+          "ops_capabilities": [
+            "none_or_unknown"
+          ],
+          "preference_ranking": {
+            "value_status": "unknown"
+          },
+          "acceptable_complexity": "unknown"
+        },
+        "sample": {
+          "sample_provided": "cannot_provide",
+          "external_analysis_authorized": false
+        }
+      }
+    }
+  ]
+}

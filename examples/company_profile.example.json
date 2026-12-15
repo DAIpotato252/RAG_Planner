@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T02:00:00Z",
+  "source_versions": {
+    "contract": "1.0.0"
+  },
+  "assumptions": [],
+  "confidence": "medium",
+  "trace_id": "example-company-profile-001",
+  "project": {
+    "project_name": "内部制度问答试点（示例）",
+    "industry": "manufacturing",
+    "main_scenarios": [
+      "internal_knowledge_qa"
+    ],
+    "query_types": [
+      "static_doc_qa"
+    ]
+  },
+  "documents": {
+    "scale_basis": "total_size",
+    "document_total_size": {
+      "value_status": "known",
+      "preset": "1_to_10gb",
+      "unit": "GB"
+    },
+    "file_formats": [
+      "pdf"
+    ],
+    "languages": [
+      "chinese"
+    ],
+    "scan_ratio": {
+      "value_status": "known",
+      "preset": "few",
+      "unit": "percent"
+    },
+    "table_ratio": {
+      "value_status": "known",
+      "preset": "some",
+      "unit": "percent"
+    },
+    "update_frequency": "static",
+    "update_scale": {
+      "value_status": "known",
+      "preset": "lt_1pct",
+      "unit": "percent"
+    },
+    "retention_period": "long_term"
+  },
+  "workload": {
+    "daily_active_users": {
+      "value_status": "known",
+      "preset": "1_to_10",
+      "unit": "people"
+    },
+    "questions_per_user_per_day": {
+      "value_status": "known",
+      "preset": "1_to_5",
+      "unit": "questions_per_person_per_day"
+    },
+    "main_usage_periods": "uniform_all_day",
+    "request_concentration": "uniform",
+    "acceptable_wait_time": {
+      "value_status": "known",
+      "preset": "2_to_5s",
+      "unit": "seconds"
+    },
+    "latency_metric": "first_token",
+    "answer_length": "standard",
+    "has_access_logs": false
+  },
+  "security": {
+    "data_sensitivity": "internal",
+    "raw_documents_egress_allowed": false,
+    "retrieval_chunks_egress_allowed": false,
+    "user_query_egress_allowed": false,
+    "model_output_egress_allowed": false,
+    "external_service_permission": "not_allowed",
+    "explicit_requirements": [
+      "personal_information_protection"
+    ],
+    "personal_data_involved": "not_involved",
+    "acl_granularity": "department",
+    "must_acl_prefilter": true,
+    "must_provide_citation": true,
+    "must_retain_audit": true,
+    "must_human_review": false,
+    "acceptable_error_risk": "medium",
+    "needs_realtime_business_systems": false
+  },
+  "deployment": {
+    "deployment_mode": "enterprise_local",
+    "device_path": "unknown"
+  },
+  "budget_preferences": {
+    "currency": "CNY",
+    "one_time_budget": {
+      "value_status": "known",
+      "preset": "lt_50k",
+      "currency": {
+        "code": "CNY"
+      },
+      "unit": "major"
+    },
+    "monthly_budget": {
+      "value_status": "known",
+      "preset": "lt_5k",
+      "currency": {
+        "code": "CNY"
+      },
+      "unit": "major"
+    },
+    "budget_is_hard_cap": true,
+    "ops_staff": "one_to_two",
+    "ops_capabilities": [
+      "linux"
+    ],
+    "preference_ranking": {
+      "value_status": "known",
+      "order": [
+        "quality",
+        "cost",
+        "latency",
+        "ops_simplicity"
+      ]
+    },
+    "acceptable_complexity": "moderate"
+  },
+  "sample": {
+    "external_analysis_authorized": false
+  }
+}

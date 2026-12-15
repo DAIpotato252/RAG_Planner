@@ -1,0 +1,179 @@
+{
+  "id": "case_10_hard_budget_or_missing_info",
+  "version": "1.0.0",
+  "description": "硬预算无可行候选与信息严重缺失两个变体。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "report_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "期望文件只保存声明式判据，不包含推荐引擎求值结果，也不调用任何外部模型或云服务。",
+    "硬断言失败即回归失败；软偏好只允许在 numeric_tolerance 声明的容差内变化。"
+  ],
+  "confidence": "medium",
+  "variants": [
+    {
+      "variant_id": "hard_budget_no_candidate",
+      "description": "变体一：零预算硬上限、按预算采购且无现成设备，无可行候选。",
+      "hard_assertions": {
+        "allowed_statuses": [
+          "no_suitable_solution",
+          "blocked_by_hard_conflict"
+        ],
+        "forbidden_architectures": [
+          "lightweight_api",
+          "private_single_node",
+          "hybrid",
+          "distributed"
+        ],
+        "forbidden_components": [
+          "public_llm_api",
+          "local_llm_inference"
+        ],
+        "required_rule_triggers": [
+          {
+            "rule_id": "block_public_llm_for_private_data",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          },
+          {
+            "rule_id": "block_external_services_when_not_allowed",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          }
+        ],
+        "required_exclusion_reason_codes": [
+          "budget_exceeded",
+          "forbidden_egress",
+          "external_service_not_allowed"
+        ],
+        "forbidden_rule_ids": [
+          "exclude_local_inference_without_gpu",
+          "require_budget_hard_cap_confirmation"
+        ],
+        "require_unlock_conditions": true
+      },
+      "soft_preferences": null,
+      "numeric_tolerance": {
+        "semantics": "abs_diff_le_max_absolute_or_relative_times_expected",
+        "rules": [
+          {
+            "metric": "weighted_score_points",
+            "unit": "score_points",
+            "relative": 0.1,
+            "absolute": 2.0
+          },
+          {
+            "metric": "rank_position",
+            "unit": "rank_positions",
+            "relative": 0.0,
+            "absolute": 1.0
+          }
+        ]
+      },
+      "soft_preferences_absent_reason": "变体确定无合适方案（零预算硬上限且只能按预算采购）：不存在可排序候选，soft_preferences 为空；数值容差结构仍保留，供回归时校验理由中不出现伪造金额。"
+    },
+    {
+      "variant_id": "severe_missing_information",
+      "description": "变体二：信息严重缺失，大量非安全与安全字段为 unknown。",
+      "hard_assertions": {
+        "allowed_statuses": [
+          "partial",
+          "no_suitable_solution"
+        ],
+        "forbidden_architectures": [
+          "lightweight_api"
+        ],
+        "forbidden_components": [
+          "public_llm_api"
+        ],
+        "required_capabilities": [
+          "acl_prefilter"
+        ],
+        "required_rule_triggers": [
+          {
+            "rule_id": "fail_closed_on_unknown_data_boundary",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          },
+          {
+            "rule_id": "fail_closed_on_unknown_external_service_permission",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          },
+          {
+            "rule_id": "fail_closed_on_unknown_acl_requirement",
+            "rule_version": "1.0.0",
+            "evidence": []
+          },
+          {
+            "rule_id": "fail_closed_on_unknown_realtime_integration",
+            "rule_version": "1.0.0",
+            "evidence": []
+          },
+          {
+            "rule_id": "require_budget_hard_cap_confirmation",
+            "rule_version": "1.0.0",
+            "evidence": []
+          }
+        ],
+        "required_confirmation_codes": [
+          "unknown_realtime_integration_confirmation",
+          "unknown_budget_boundary_confirmation"
+        ],
+        "required_risk_codes": [
+          "low_confidence",
+          "missing_information"
+        ],
+        "required_exclusion_reason_codes": [
+          "data_boundary_unknown"
+        ],
+        "forbidden_rule_ids": [
+          "block_public_llm_for_private_data",
+          "block_external_services_when_not_allowed",
+          "exclude_local_inference_without_gpu",
+          "require_acl_prefilter",
+          "require_citation_when_requested",
+          "require_audit_when_requested",
+          "require_human_review_when_requested",
+          "require_high_risk_safeguards",
+          "require_business_tool_for_realtime_order"
+        ],
+        "require_missing_information": true,
+        "max_confidence": "low"
+      },
+      "soft_preferences": null,
+      "numeric_tolerance": {
+        "semantics": "abs_diff_le_max_absolute_or_relative_times_expected",
+        "rules": [
+          {
+            "metric": "weighted_score_points",
+            "unit": "score_points",
+            "relative": 0.1,
+            "absolute": 2.0
+          },
+          {
+            "metric": "rank_position",
+            "unit": "rank_positions",
+            "relative": 0.0,
+            "absolute": 1.0
+          }
+        ]
+      },
+      "soft_preferences_absent_reason": "信息严重缺失，候选之间没有有意义的排序依据，soft_preferences 为空；仅保留数值容差结构。"
+    }
+  ]
+}

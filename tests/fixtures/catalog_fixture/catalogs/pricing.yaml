@@ -1,0 +1,39 @@
+schema_version: "1.0.0"
+catalog_version: "0.7.0"
+created_at: "2026-01-02T03:04:05Z"
+source_versions:
+  fixture: "test-only"
+assumptions:
+  - "测试夹具：价格条目为合成数据，仅用于验证加载器结构、unknown 语义与区间校验。"
+confidence: low
+items:
+  - id: fixture-api-usage-unknown
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    source_url: "unknown"
+    license: "unknown"
+    region: "unknown"
+    currency: "USD"
+    price_unit: "per_1m_tokens"
+    confidence: low
+    notes:
+      - "合成夹具条目：价格未取证，金额保持 null，绝不用 0 代替。"
+    price:
+      status: unknown
+      lower: null
+      upper: null
+  - id: fixture-license-package
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    source_url: "unknown"
+    license: "unknown"
+    region: "unknown"
+    currency: "CNY"
+    price_unit: "per_license"
+    confidence: low
+    notes:
+      - "合成夹具条目：区间为显式测试值，不代表真实价格。"
+    price:
+      status: known
+      lower: 1.5
+      upper: 2.5

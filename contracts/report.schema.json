@@ -1,0 +1,2438 @@
+{
+  "$defs": {
+    "CalculationSnapshot": {
+      "additionalProperties": false,
+      "description": "The cost calculation snapshot: formula, inputs, parameters, unit, result.\n\n``result_status=unknown`` forces ``result=null``; it is never 0.  A known\nresult is non-negative and finite.  ``price_snapshot_id`` pins the price\nsnapshot the calculation used.",
+      "properties": {
+        "snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Source",
+          "type": "string"
+        },
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        },
+        "input_references": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Input References",
+          "type": "array"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "unit": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "result_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result"
+        },
+        "price_snapshot_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Snapshot Id"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "schema_version",
+        "source",
+        "formula_id",
+        "formula_version",
+        "input_references",
+        "parameters",
+        "unit",
+        "result_status"
+      ],
+      "title": "CalculationSnapshot",
+      "type": "object"
+    },
+    "CandidateType": {
+      "enum": [
+        "architecture_template",
+        "component",
+        "model",
+        "hardware",
+        "deployment_option",
+        "other"
+      ],
+      "title": "CandidateType",
+      "type": "string"
+    },
+    "CatalogSnapshot": {
+      "additionalProperties": false,
+      "description": "The catalog snapshot (architectures, models, hardware, prices).",
+      "properties": {
+        "snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Source",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "content": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Content",
+          "type": "object"
+        },
+        "catalog_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Catalog Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "schema_version",
+        "source",
+        "content_sha256",
+        "content",
+        "catalog_version"
+      ],
+      "title": "CatalogSnapshot",
+      "type": "object"
+    },
+    "ComponentType": {
+      "enum": [
+        "generation_model",
+        "embedding_model",
+        "reranker_model",
+        "vector_store",
+        "retrieval",
+        "acl_prefilter",
+        "audit",
+        "human_review",
+        "citation",
+        "business_tool",
+        "ocr",
+        "orchestration",
+        "infrastructure",
+        "security_layer",
+        "other"
+      ],
+      "title": "ComponentType",
+      "type": "string"
+    },
+    "Confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "ConfirmationItem": {
+      "additionalProperties": false,
+      "description": "A pending/answered confirmation carried into the report.",
+      "properties": {
+        "code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_]{0,127}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Message",
+          "type": "string"
+        },
+        "field_paths": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*(\\[\\d*\\])?(\\.[a-z][a-z0-9_]*(\\[\\d*\\])?)*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Field Paths",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ConfirmationStatus"
+        },
+        "suggestion": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggestion"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "status"
+      ],
+      "title": "ConfirmationItem",
+      "type": "object"
+    },
+    "ConfirmationStatus": {
+      "enum": [
+        "pending",
+        "confirmed",
+        "declined"
+      ],
+      "title": "ConfirmationStatus",
+      "type": "string"
+    },
+    "CostCategory": {
+      "description": "Cost categories from plan section 5.7 (explicitly included / excluded).",
+      "enum": [
+        "document_ingestion",
+        "incremental_update",
+        "vector_index_storage",
+        "retrieval_rerank_compute",
+        "generation_inference",
+        "server_depreciation",
+        "power_and_hosting",
+        "network",
+        "monitoring_and_evaluation",
+        "manual_review",
+        "other"
+      ],
+      "title": "CostCategory",
+      "type": "string"
+    },
+    "CostEstimate": {
+      "additionalProperties": false,
+      "description": "Traceable cost range for a generated solution.\n\n``status=unknown`` forces both periods to ``value_status=unknown`` with\nnull bounds; ``estimated`` / ``measured`` require at least one known\nperiod.  There is deliberately no ``total`` field: an unknown cost can\nnever be summed into a fabricated number.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/CostStatus"
+        },
+        "currency": {
+          "$ref": "#/$defs/CurrencySpec"
+        },
+        "one_time": {
+          "$ref": "#/$defs/CostPeriodEstimate"
+        },
+        "monthly": {
+          "$ref": "#/$defs/CostPeriodEstimate"
+        },
+        "price_snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Price Snapshot Id",
+          "type": "string"
+        },
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        },
+        "region": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Region",
+          "type": "string"
+        },
+        "tax_basis": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Tax Basis",
+          "type": "string"
+        },
+        "includes_operations": {
+          "title": "Includes Operations",
+          "type": "boolean"
+        },
+        "includes_monitoring": {
+          "title": "Includes Monitoring",
+          "type": "boolean"
+        },
+        "includes_manual_review": {
+          "title": "Includes Manual Review",
+          "type": "boolean"
+        },
+        "included_categories": {
+          "items": {
+            "$ref": "#/$defs/CostCategory"
+          },
+          "title": "Included Categories",
+          "type": "array"
+        },
+        "excluded_categories": {
+          "items": {
+            "$ref": "#/$defs/CostCategory"
+          },
+          "title": "Excluded Categories",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "currency",
+        "one_time",
+        "monthly",
+        "price_snapshot_id",
+        "formula_id",
+        "formula_version",
+        "region",
+        "tax_basis",
+        "includes_operations",
+        "includes_monitoring",
+        "includes_manual_review",
+        "included_categories",
+        "excluded_categories",
+        "confidence",
+        "assumptions",
+        "notes"
+      ],
+      "title": "CostEstimate",
+      "type": "object"
+    },
+    "CostPeriodEstimate": {
+      "additionalProperties": false,
+      "description": "One independent cost period.  Unknown stays unknown (null bounds).",
+      "properties": {
+        "period": {
+          "enum": [
+            "one_time",
+            "monthly"
+          ],
+          "title": "Period",
+          "type": "string"
+        },
+        "amount": {
+          "$ref": "#/$defs/MoneyRange"
+        }
+      },
+      "required": [
+        "period",
+        "amount"
+      ],
+      "title": "CostPeriodEstimate",
+      "type": "object"
+    },
+    "CostStatus": {
+      "enum": [
+        "unknown",
+        "estimated",
+        "measured"
+      ],
+      "title": "CostStatus",
+      "type": "string"
+    },
+    "CurrencyCode": {
+      "enum": [
+        "CNY",
+        "USD",
+        "OTHER"
+      ],
+      "title": "CurrencyCode",
+      "type": "string"
+    },
+    "CurrencySpec": {
+      "additionalProperties": false,
+      "description": "Currency selector: CNY, USD or OTHER with required free-text code.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/CurrencyCode"
+        },
+        "other_text": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other Text"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "CurrencySpec",
+      "type": "object"
+    },
+    "DerivedParameter": {
+      "additionalProperties": false,
+      "description": "A system-derived technical parameter (never a silent default).",
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "basis": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Basis",
+          "type": "string"
+        },
+        "formula": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formula"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "source_field_paths": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*(\\[\\d*\\])?(\\.[a-z][a-z0-9_]*(\\[\\d*\\])?)*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Source Field Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "value_status",
+        "unit",
+        "basis"
+      ],
+      "title": "DerivedParameter",
+      "type": "object"
+    },
+    "ExcludedCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "candidate_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Candidate Name",
+          "type": "string"
+        },
+        "candidate_type": {
+          "$ref": "#/$defs/CandidateType"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "candidate_name",
+        "candidate_type"
+      ],
+      "title": "ExcludedCandidate",
+      "type": "object"
+    },
+    "ExcludedOption": {
+      "additionalProperties": false,
+      "description": "A candidate deliberately not recommended, traceable to rule id+version.",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/ExcludedCandidate"
+        },
+        "reason_code": {
+          "$ref": "#/$defs/ExclusionReasonCode"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Message",
+          "type": "string"
+        },
+        "rule_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "field_paths": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*(\\[\\d*\\])?(\\.[a-z][a-z0-9_]*(\\[\\d*\\])?)*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Field Paths",
+          "type": "array"
+        },
+        "tier_scope": {
+          "items": {
+            "$ref": "#/$defs/TierName"
+          },
+          "maxItems": 3,
+          "title": "Tier Scope",
+          "type": "array"
+        }
+      },
+      "required": [
+        "candidate",
+        "reason_code",
+        "message",
+        "rule_id",
+        "rule_version"
+      ],
+      "title": "ExcludedOption",
+      "type": "object"
+    },
+    "ExclusionReasonCode": {
+      "description": "Stable reasons for excluding a candidate from every tier/any tier.",
+      "enum": [
+        "forbidden_egress",
+        "external_service_not_allowed",
+        "gpu_unavailable",
+        "budget_exceeded",
+        "acl_prefilter_missing",
+        "realtime_tool_missing",
+        "high_risk_safeguard_missing",
+        "data_boundary_unknown",
+        "insufficient_information",
+        "quality_gate_not_met",
+        "other"
+      ],
+      "title": "ExclusionReasonCode",
+      "type": "string"
+    },
+    "FormulaReference": {
+      "additionalProperties": false,
+      "description": "A calculation formula must always be referenced by id and version.",
+      "properties": {
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "formula_id",
+        "formula_version"
+      ],
+      "title": "FormulaReference",
+      "type": "object"
+    },
+    "GeneratedSolution": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture_template_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Architecture Template Id",
+          "type": "string"
+        },
+        "architecture_template_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Architecture Template Version",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Summary",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/SolutionComponent"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Components",
+          "type": "array"
+        },
+        "resource_requirements": {
+          "items": {
+            "$ref": "#/$defs/ResourceRequirement"
+          },
+          "maxItems": 100,
+          "title": "Resource Requirements",
+          "type": "array"
+        },
+        "cost_estimate": {
+          "$ref": "#/$defs/CostEstimate"
+        },
+        "rationale": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Rationale",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "risks": {
+          "items": {
+            "$ref": "#/$defs/Risk"
+          },
+          "maxItems": 100,
+          "title": "Risks",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "quality_gate": {
+          "$ref": "#/$defs/QualityGateReference"
+        }
+      },
+      "required": [
+        "architecture_template_id",
+        "architecture_template_version",
+        "summary",
+        "components",
+        "resource_requirements",
+        "cost_estimate",
+        "rationale",
+        "confidence",
+        "risks",
+        "assumptions",
+        "quality_gate"
+      ],
+      "title": "GeneratedSolution",
+      "type": "object"
+    },
+    "InputSnapshot": {
+      "additionalProperties": false,
+      "description": "The raw input as received, pinned by its canonical JSON SHA-256 digest.",
+      "properties": {
+        "snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "trace_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "Captured At",
+          "type": "string",
+          "x-ui": {
+            "allowed_range": null,
+            "appendix_ref": "E 公共信封",
+            "control": "text",
+            "label": "创建时间",
+            "notes": "Timezone-aware ISO8601; normalised to UTC (Z).",
+            "presets": null,
+            "required": true,
+            "required_when": null,
+            "show_when": null,
+            "step": 0,
+            "step_title": "公共信封与分组",
+            "supports_custom": false,
+            "unit": null,
+            "unknown_handling": "not_allowed"
+          }
+        },
+        "canonical_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Canonical Sha256",
+          "type": "string"
+        },
+        "profile": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Profile",
+          "type": "object"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "trace_id",
+        "schema_version",
+        "captured_at",
+        "canonical_sha256",
+        "profile"
+      ],
+      "title": "InputSnapshot",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "description": "Stable, machine-readable finding used by conflicts/confirmations/warnings.",
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,127}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Message",
+          "type": "string"
+        },
+        "field_paths": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*(\\[\\d*\\])?(\\.[a-z][a-z0-9_]*(\\[\\d*\\])?)*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Field Paths",
+          "type": "array"
+        },
+        "suggestion": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggestion"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IssueSeverity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "IssueSeverity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "blocker"
+      ],
+      "title": "IssueSeverity",
+      "type": "string"
+    },
+    "JsonValue": {},
+    "MoneyRange": {
+      "additionalProperties": false,
+      "description": "Monetary range in the major currency unit with an explicit currency.\n\nReusable by cost estimates: ``value_status=\"unknown\"`` keeps ``lower`` and\n``upper`` null; known ranges carry non-negative finite bounds in the major\nunit of ``currency`` (CNY -> 元, USD -> 美元), never in 万.",
+      "properties": {
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "preset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preset"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        },
+        "lower_inclusive": {
+          "default": true,
+          "title": "Lower Inclusive",
+          "type": "boolean"
+        },
+        "upper_inclusive": {
+          "default": true,
+          "title": "Upper Inclusive",
+          "type": "boolean"
+        },
+        "unit": {
+          "const": "major",
+          "title": "Unit",
+          "type": "string"
+        },
+        "currency": {
+          "$ref": "#/$defs/CurrencySpec"
+        }
+      },
+      "required": [
+        "value_status",
+        "unit",
+        "currency"
+      ],
+      "title": "MoneyRange",
+      "type": "object"
+    },
+    "NoSolution": {
+      "additionalProperties": false,
+      "description": "Why no suitable solution exists / why a hard conflict blocks output.",
+      "properties": {
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Summary",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/NoSolutionReason"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "unmet_conditions": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Unmet Conditions",
+          "type": "array"
+        },
+        "unlock_conditions": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Unlock Conditions",
+          "type": "array"
+        },
+        "missing_information": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "maxItems": 100,
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "blocking_conflict_codes": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Blocking Conflict Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary",
+        "reasons",
+        "unmet_conditions",
+        "unlock_conditions",
+        "missing_information"
+      ],
+      "title": "NoSolution",
+      "type": "object"
+    },
+    "NoSolutionReason": {
+      "additionalProperties": false,
+      "properties": {
+        "reason_code": {
+          "$ref": "#/$defs/ExclusionReasonCode"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Message",
+          "type": "string"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuleReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "reason_code",
+        "message"
+      ],
+      "title": "NoSolutionReason",
+      "type": "object"
+    },
+    "OutputContractVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "enum": [
+            "company_profile",
+            "recommendation",
+            "report"
+          ],
+          "title": "Contract",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "schema_id": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Schema Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract",
+        "schema_version",
+        "schema_id"
+      ],
+      "title": "OutputContractVersion",
+      "type": "object"
+    },
+    "PocStep": {
+      "additionalProperties": false,
+      "properties": {
+        "step_no": {
+          "title": "Step No",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Title",
+          "type": "string"
+        },
+        "goal": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Goal",
+          "type": "string"
+        },
+        "method": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Method",
+          "type": "string"
+        },
+        "pass_criteria": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Pass Criteria",
+          "type": "string"
+        },
+        "data_needed": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Data Needed",
+          "type": "array"
+        }
+      },
+      "required": [
+        "step_no",
+        "title",
+        "goal",
+        "method",
+        "pass_criteria"
+      ],
+      "title": "PocStep",
+      "type": "object"
+    },
+    "QualityGateReference": {
+      "additionalProperties": false,
+      "description": "Minimum quality gate that a generated solution must have passed.",
+      "properties": {
+        "gate_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Gate Id",
+          "type": "string"
+        },
+        "gate_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Gate Version",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/QualityGateVerdict"
+        }
+      },
+      "required": [
+        "gate_id",
+        "gate_version",
+        "verdict"
+      ],
+      "title": "QualityGateReference",
+      "type": "object"
+    },
+    "QualityGateVerdict": {
+      "enum": [
+        "passed"
+      ],
+      "title": "QualityGateVerdict",
+      "type": "string"
+    },
+    "RecalculationInfo": {
+      "additionalProperties": false,
+      "description": "How the reported cost can be reproduced from the same snapshot.",
+      "properties": {
+        "cost_status": {
+          "$ref": "#/$defs/CostStatus"
+        },
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        },
+        "price_snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Price Snapshot Id",
+          "type": "string"
+        },
+        "regime": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Regime",
+          "type": "string"
+        },
+        "formula_parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Formula Parameters",
+          "type": "object"
+        },
+        "steps": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "deterministic": {
+          "title": "Deterministic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cost_status",
+        "formula_id",
+        "formula_version",
+        "price_snapshot_id",
+        "regime",
+        "formula_parameters",
+        "steps",
+        "deterministic"
+      ],
+      "title": "RecalculationInfo",
+      "type": "object"
+    },
+    "RecommendationReferences": {
+      "additionalProperties": false,
+      "description": "Snapshot/version references the recommendation was derived from.",
+      "properties": {
+        "input_trace_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+          "title": "Input Trace Id",
+          "type": "string"
+        },
+        "input_snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Input Snapshot Id",
+          "type": "string"
+        },
+        "rule_snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Rule Snapshot Id",
+          "type": "string"
+        },
+        "catalog_snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Catalog Snapshot Id",
+          "type": "string"
+        },
+        "calculation_snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Calculation Snapshot Id",
+          "type": "string"
+        },
+        "rule_set_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Rule Set Id",
+          "type": "string"
+        },
+        "rule_set_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Rule Set Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_trace_id",
+        "input_snapshot_id",
+        "rule_snapshot_id",
+        "catalog_snapshot_id",
+        "calculation_snapshot_id",
+        "rule_set_id",
+        "rule_set_version"
+      ],
+      "title": "RecommendationReferences",
+      "type": "object"
+    },
+    "ReportDisplay": {
+      "additionalProperties": false,
+      "description": "Display conventions for the HTML/JSON renderer (金额/百分比格式).",
+      "properties": {
+        "amount_decimals": {
+          "title": "Amount Decimals",
+          "type": "integer"
+        },
+        "percent_decimals": {
+          "title": "Percent Decimals",
+          "type": "integer"
+        },
+        "thousands_separator": {
+          "enum": [
+            ",",
+            "_",
+            " ",
+            "none"
+          ],
+          "title": "Thousands Separator",
+          "type": "string"
+        },
+        "currency_display": {
+          "enum": [
+            "code",
+            "symbol",
+            "code_and_symbol"
+          ],
+          "title": "Currency Display",
+          "type": "string"
+        },
+        "missing_value_text": {
+          "maxLength": 50,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Missing Value Text",
+          "type": "string"
+        },
+        "date_format": {
+          "enum": [
+            "YYYY-MM-DD",
+            "YYYY-MM-DDTHH:mm:ssZ"
+          ],
+          "title": "Date Format",
+          "type": "string"
+        },
+        "html_escape_required": {
+          "const": true,
+          "title": "Html Escape Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "amount_decimals",
+        "percent_decimals",
+        "thousands_separator",
+        "currency_display",
+        "missing_value_text",
+        "date_format",
+        "html_escape_required"
+      ],
+      "title": "ReportDisplay",
+      "type": "object"
+    },
+    "ReportSection": {
+      "additionalProperties": false,
+      "description": "One of the 13 required sections.\n\n``content_markdown`` is plain user-facing text (Markdown allowed); the\nHTML renderer must escape untrusted text and must not inject raw HTML.",
+      "properties": {
+        "section_code": {
+          "$ref": "#/$defs/SectionCode"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Title",
+          "type": "string"
+        },
+        "display_order": {
+          "title": "Display Order",
+          "type": "integer"
+        },
+        "content_markdown": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Content Markdown",
+          "type": "string"
+        },
+        "key_points": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Key Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "section_code",
+        "title",
+        "display_order",
+        "content_markdown"
+      ],
+      "title": "ReportSection",
+      "type": "object"
+    },
+    "ReportStatus": {
+      "enum": [
+        "complete",
+        "partial_with_rationale",
+        "no_solution",
+        "blocked_by_hard_conflict"
+      ],
+      "title": "ReportStatus",
+      "type": "string"
+    },
+    "ReportTraceability": {
+      "additionalProperties": false,
+      "properties": {
+        "profile_snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Profile Snapshot Id",
+          "type": "string"
+        },
+        "recommendation_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Recommendation Id",
+          "type": "string"
+        },
+        "recommendation_references": {
+          "$ref": "#/$defs/RecommendationReferences"
+        },
+        "rule_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Rule Digest",
+          "type": "string"
+        },
+        "catalog_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Catalog Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile_snapshot_id",
+        "recommendation_id",
+        "recommendation_references",
+        "rule_digest",
+        "catalog_digest"
+      ],
+      "title": "ReportTraceability",
+      "type": "object"
+    },
+    "ReportUnknown": {
+      "additionalProperties": false,
+      "description": "An explicitly unknown input; it must never be displayed as 0/false.",
+      "properties": {
+        "field_path": {
+          "pattern": "^[a-z][a-z0-9_]*(\\[\\d*\\])?(\\.[a-z][a-z0-9_]*(\\[\\d*\\])?)*$",
+          "title": "Field Path",
+          "type": "string"
+        },
+        "value": {
+          "const": "unknown",
+          "title": "Value",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Message",
+          "type": "string"
+        },
+        "impact": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Impact",
+          "type": "string"
+        },
+        "requires_confirmation": {
+          "title": "Requires Confirmation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "field_path",
+        "value",
+        "message",
+        "impact",
+        "requires_confirmation"
+      ],
+      "title": "ReportUnknown",
+      "type": "object"
+    },
+    "ReportVersionStamp": {
+      "additionalProperties": false,
+      "description": "Input, rule, catalog and report versions (plan 5.9 item 9).",
+      "properties": {
+        "contracts": {
+          "items": {
+            "$ref": "#/$defs/OutputContractVersion"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Contracts",
+          "type": "array"
+        },
+        "rule_set_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Rule Set Id",
+          "type": "string"
+        },
+        "rule_set_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Rule Set Version",
+          "type": "string"
+        },
+        "catalog_snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Catalog Snapshot Id",
+          "type": "string"
+        },
+        "quality_gate_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Quality Gate Id",
+          "type": "string"
+        },
+        "quality_gate_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Quality Gate Version",
+          "type": "string"
+        },
+        "formula_versions": {
+          "items": {
+            "$ref": "#/$defs/FormulaReference"
+          },
+          "maxItems": 50,
+          "title": "Formula Versions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contracts",
+        "rule_set_id",
+        "rule_set_version",
+        "catalog_snapshot_id",
+        "quality_gate_id",
+        "quality_gate_version",
+        "formula_versions"
+      ],
+      "title": "ReportVersionStamp",
+      "type": "object"
+    },
+    "ResourceRequirement": {
+      "additionalProperties": false,
+      "description": "Resource requirement of a solution; unknown values keep value_status=unknown.",
+      "properties": {
+        "resource_type": {
+          "$ref": "#/$defs/ResourceType"
+        },
+        "description": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Description",
+          "type": "string"
+        },
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "basis": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_type",
+        "description",
+        "value_status",
+        "unit",
+        "basis"
+      ],
+      "title": "ResourceRequirement",
+      "type": "object"
+    },
+    "ResourceType": {
+      "enum": [
+        "cpu",
+        "memory",
+        "gpu",
+        "gpu_memory",
+        "storage",
+        "network",
+        "other"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    },
+    "Risk": {
+      "additionalProperties": false,
+      "description": "Stable-code risk with description, impact, severity and mitigation.",
+      "properties": {
+        "risk_code": {
+          "$ref": "#/$defs/RiskCode"
+        },
+        "summary": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Summary",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Description",
+          "type": "string"
+        },
+        "impact": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Impact",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/IssueSeverity"
+        },
+        "mitigation": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "field_paths": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*(\\[\\d*\\])?(\\.[a-z][a-z0-9_]*(\\[\\d*\\])?)*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Field Paths",
+          "type": "array"
+        },
+        "rule_refs": {
+          "items": {
+            "$ref": "#/$defs/RuleReference"
+          },
+          "maxItems": 50,
+          "title": "Rule Refs",
+          "type": "array"
+        },
+        "tier_scope": {
+          "items": {
+            "$ref": "#/$defs/TierName"
+          },
+          "maxItems": 3,
+          "title": "Tier Scope",
+          "type": "array"
+        }
+      },
+      "required": [
+        "risk_code",
+        "summary",
+        "description",
+        "impact",
+        "severity",
+        "mitigation"
+      ],
+      "title": "Risk",
+      "type": "object"
+    },
+    "RiskCode": {
+      "description": "Stable risk vocabulary used by recommendations and reports.",
+      "enum": [
+        "ocr_quality",
+        "data_boundary_unknown",
+        "budget_unknown",
+        "price_unknown",
+        "capacity_unknown",
+        "permission_enforcement",
+        "realtime_dependency",
+        "human_review_required",
+        "audit_required",
+        "low_confidence",
+        "missing_information",
+        "other"
+      ],
+      "title": "RiskCode",
+      "type": "string"
+    },
+    "RuleReference": {
+      "additionalProperties": false,
+      "description": "A rule must always be referenced by both id and version.",
+      "properties": {
+        "rule_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Rule Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "rule_version"
+      ],
+      "title": "RuleReference",
+      "type": "object"
+    },
+    "RuleSnapshot": {
+      "additionalProperties": false,
+      "description": "The rule-set snapshot the recommendation/report was derived from.",
+      "properties": {
+        "snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Source",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "content": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Content",
+          "type": "object"
+        },
+        "rule_set_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Rule Set Id",
+          "type": "string"
+        },
+        "rule_set_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Rule Set Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "schema_version",
+        "source",
+        "content_sha256",
+        "content",
+        "rule_set_id",
+        "rule_set_version"
+      ],
+      "title": "RuleSnapshot",
+      "type": "object"
+    },
+    "SectionCode": {
+      "description": "The 13 required report sections from plan section 5.9, in order.",
+      "enum": [
+        "enterprise_requirements_summary",
+        "derived_technical_parameters",
+        "tier_recommendations_and_differences",
+        "components_resources_and_costs",
+        "excluded_options_and_reasons",
+        "assumptions_and_risks",
+        "missing_information",
+        "poc_validation_steps",
+        "versions",
+        "input_tristate_and_confirmations",
+        "cost_basis_and_price_snapshot",
+        "estimate_status_confidence_and_recalculation",
+        "no_solution_conclusion_and_unlock_conditions"
+      ],
+      "title": "SectionCode",
+      "type": "string"
+    },
+    "SolutionComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "component_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Component Name",
+          "type": "string"
+        },
+        "component_type": {
+          "$ref": "#/$defs/ComponentType"
+        },
+        "role": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Role",
+          "type": "string"
+        },
+        "configuration": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Configuration",
+          "type": "object"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        }
+      },
+      "required": [
+        "component_id",
+        "component_name",
+        "component_type",
+        "role",
+        "configuration"
+      ],
+      "title": "SolutionComponent",
+      "type": "object"
+    },
+    "SourceVersions": {
+      "additionalProperties": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+        "type": "string"
+      },
+      "description": "Version map of the sources/options that produced a snapshot.\n\nKeys: lower_snake identifiers (``profile_schema``, ``option_set``,\n``catalog_snapshot`` ...).  Values: non-empty version strings such as\n``\"1.0.0\"`` or ``\"2026-12-15\"``.  Must contain at least one entry.",
+      "maxProperties": 50,
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "title": "SourceVersions",
+      "type": "object"
+    },
+    "TierGenerationStatus": {
+      "enum": [
+        "generated",
+        "not_generated"
+      ],
+      "title": "TierGenerationStatus",
+      "type": "string"
+    },
+    "TierName": {
+      "enum": [
+        "economic",
+        "balanced",
+        "high_quality"
+      ],
+      "title": "TierName",
+      "type": "string"
+    },
+    "TierResult": {
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "$ref": "#/$defs/TierName"
+        },
+        "status": {
+          "$ref": "#/$defs/TierGenerationStatus"
+        },
+        "solution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeneratedSolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "not_generated_reason": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not Generated Reason"
+        },
+        "unlock_conditions": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Unlock Conditions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tier",
+        "status"
+      ],
+      "title": "TierResult",
+      "type": "object"
+    },
+    "ValueStatus": {
+      "description": "Explicit known/unknown marker for non-tristate fields.",
+      "enum": [
+        "known",
+        "unknown"
+      ],
+      "title": "ValueStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?(Z|[+-]\\d{2}:\\d{2})$",
+      "title": "Created At",
+      "type": "string",
+      "x-ui": {
+        "allowed_range": null,
+        "appendix_ref": "E 公共信封",
+        "control": "text",
+        "label": "创建时间",
+        "notes": "Timezone-aware ISO8601; normalised to UTC (Z).",
+        "presets": null,
+        "required": true,
+        "required_when": null,
+        "show_when": null,
+        "step": 0,
+        "step_title": "公共信封与分组",
+        "supports_custom": false,
+        "unit": null,
+        "unknown_handling": "not_allowed"
+      }
+    },
+    "source_versions": {
+      "$ref": "#/$defs/SourceVersions"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "trace_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "recommendation_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Recommendation Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/ReportStatus"
+    },
+    "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+      "title": "Title",
+      "type": "string"
+    },
+    "tiers": {
+      "items": {
+        "$ref": "#/$defs/TierResult"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Tiers",
+      "type": "array"
+    },
+    "minimum_viable_tier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TierName"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "minimum_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GeneratedSolution"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "cost_summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CostEstimate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "recalculation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecalculationInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/ReportSection"
+      },
+      "maxItems": 13,
+      "minItems": 13,
+      "title": "Sections",
+      "type": "array"
+    },
+    "derived_parameters": {
+      "items": {
+        "$ref": "#/$defs/DerivedParameter"
+      },
+      "maxItems": 100,
+      "title": "Derived Parameters",
+      "type": "array"
+    },
+    "poc_validation_steps": {
+      "items": {
+        "$ref": "#/$defs/PocStep"
+      },
+      "maxItems": 50,
+      "title": "Poc Validation Steps",
+      "type": "array"
+    },
+    "input_snapshot": {
+      "$ref": "#/$defs/InputSnapshot"
+    },
+    "rule_snapshot": {
+      "$ref": "#/$defs/RuleSnapshot"
+    },
+    "catalog_snapshot": {
+      "$ref": "#/$defs/CatalogSnapshot"
+    },
+    "calculation_snapshot": {
+      "$ref": "#/$defs/CalculationSnapshot"
+    },
+    "confirmations": {
+      "items": {
+        "$ref": "#/$defs/ConfirmationItem"
+      },
+      "maxItems": 100,
+      "title": "Confirmations",
+      "type": "array"
+    },
+    "unknowns": {
+      "items": {
+        "$ref": "#/$defs/ReportUnknown"
+      },
+      "maxItems": 200,
+      "title": "Unknowns",
+      "type": "array"
+    },
+    "excluded_options": {
+      "items": {
+        "$ref": "#/$defs/ExcludedOption"
+      },
+      "maxItems": 200,
+      "title": "Excluded Options",
+      "type": "array"
+    },
+    "risks": {
+      "items": {
+        "$ref": "#/$defs/Risk"
+      },
+      "maxItems": 200,
+      "title": "Risks",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "maxItems": 100,
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "no_solution": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NoSolution"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "traceability": {
+      "$ref": "#/$defs/ReportTraceability"
+    },
+    "version_stamp": {
+      "$ref": "#/$defs/ReportVersionStamp"
+    },
+    "display": {
+      "$ref": "#/$defs/ReportDisplay"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "created_at",
+    "source_versions",
+    "assumptions",
+    "confidence",
+    "trace_id",
+    "recommendation_id",
+    "status",
+    "title",
+    "tiers",
+    "sections",
+    "derived_parameters",
+    "poc_validation_steps",
+    "input_snapshot",
+    "rule_snapshot",
+    "catalog_snapshot",
+    "calculation_snapshot",
+    "confirmations",
+    "unknowns",
+    "excluded_options",
+    "risks",
+    "missing_information",
+    "traceability",
+    "version_stamp",
+    "display"
+  ],
+  "title": "Report",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rag-planner.local/contracts/report.schema.json",
+  "description": "RAG Planner report output contract. Generated from the runtime Pydantic models in app/schemas/report.py; do not edit by hand.",
+  "x-schema-version": "1.0.0",
+  "x-statuses": [
+    "complete",
+    "partial_with_rationale",
+    "no_solution",
+    "blocked_by_hard_conflict"
+  ],
+  "x-section-order": [
+    {
+      "display_order": 1,
+      "section_code": "enterprise_requirements_summary",
+      "default_title": "企业需求摘要"
+    },
+    {
+      "display_order": 2,
+      "section_code": "derived_technical_parameters",
+      "default_title": "系统推导的技术参数"
+    },
+    {
+      "display_order": 3,
+      "section_code": "tier_recommendations_and_differences",
+      "default_title": "三档推荐方案及差异"
+    },
+    {
+      "display_order": 4,
+      "section_code": "components_resources_and_costs",
+      "default_title": "组件、资源与成本"
+    },
+    {
+      "display_order": 5,
+      "section_code": "excluded_options_and_reasons",
+      "default_title": "不推荐方案及原因"
+    },
+    {
+      "display_order": 6,
+      "section_code": "assumptions_and_risks",
+      "default_title": "已知假设与风险"
+    },
+    {
+      "display_order": 7,
+      "section_code": "missing_information",
+      "default_title": "缺失信息"
+    },
+    {
+      "display_order": 8,
+      "section_code": "poc_validation_steps",
+      "default_title": "PoC 验证步骤"
+    },
+    {
+      "display_order": 9,
+      "section_code": "versions",
+      "default_title": "输入、规则、目录和报告版本"
+    },
+    {
+      "display_order": 10,
+      "section_code": "input_tristate_and_confirmations",
+      "default_title": "输入三态清单与待确认项"
+    },
+    {
+      "display_order": 11,
+      "section_code": "cost_basis_and_price_snapshot",
+      "default_title": "成本口径与价格快照"
+    },
+    {
+      "display_order": 12,
+      "section_code": "estimate_status_confidence_and_recalculation",
+      "default_title": "估算/实测标识、置信度与复算方式"
+    },
+    {
+      "display_order": 13,
+      "section_code": "no_solution_conclusion_and_unlock_conditions",
+      "default_title": "无合适方案时的结论与解除条件"
+    }
+  ],
+  "x-semantics": {
+    "status": {
+      "complete": "3 generated tiers, full plan and cost",
+      "partial_with_rationale": "1-2 generated tiers; every missing tier explains why and lists unlock conditions",
+      "no_solution": "0 tiers; no_solution conclusion with reasons and unlock conditions",
+      "blocked_by_hard_conflict": "0 tiers; no_solution carries the blocking input conflict codes; unsafe to recommend"
+    },
+    "sections": "Exactly the 13 plan section 5.9 sections in canonical order, once each, display_order 1..13 set accordingly. Content is plain user-facing text/Markdown; the HTML renderer MUST escape all untrusted text and MUST NOT inject raw HTML.",
+    "minimum_viable_plan": "The first generated tier in order economic -> balanced -> high_quality. minimum_plan repeats that tier's complete GeneratedSolution (components, resources, costs, rationale, risks, assumptions, quality gate); cost_summary equals its cost_estimate and recalculation matches its formula/price snapshot.",
+    "cost": "Cost keeps unknown distinct from zero. cost_summary and recalculation are null when no tier is generated. For a generated plan they are present even when the cost status is unknown; unknown ranges have null bounds.",
+    "input_snapshot": "InputSnapshot.profile is the original JSON as received, validated as a CompanyProfile; canonical_sha256 is sha256 over the canonical JSON (sorted keys, UTF-8, compact separators, ensure_ascii=false, no NaN). captured_at equals the profile's created_at.",
+    "snapshots": "The report carries all four snapshots: input_snapshot, rule_snapshot, catalog_snapshot and calculation_snapshot. Their ids must equal the recommendation references; rule/catalog content digests must equal traceability.rule_digest/catalog_digest; rule set id/version and catalog snapshot id must equal version_stamp. calculation_snapshot carries the formula id/version, input references, parameters, unit and result; result_status=unknown forces result=null (never 0), and unknown cost / unknown calculation result must agree.",
+    "versions": "version_stamp lists the company_profile/recommendation/report contract schema versions and ids, the rule set id/version, catalog snapshot id, quality gate id/version and the formula versions used by the report.",
+    "display": "Renderer conventions: amount/percent decimals, thousands separator, currency display, missing value text (unknown is never rendered as 0 or false), date format and html_escape_required=true.",
+    "tristate": "Tristate inputs are listed with their explicit true/false/unknown values; unknown values must be shown as unknown with their impact and whether a confirmation is still required."
+  }
+}
