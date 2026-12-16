@@ -1,0 +1,392 @@
+{
+  "$defs": {
+    "ExportFormat": {
+      "enum": [
+        "json",
+        "html"
+      ],
+      "title": "ExportFormat",
+      "type": "string"
+    },
+    "FormulaReference": {
+      "additionalProperties": false,
+      "description": "A calculation formula must always be referenced by id and version.",
+      "properties": {
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "formula_id",
+        "formula_version"
+      ],
+      "title": "FormulaReference",
+      "type": "object"
+    },
+    "SourceVersions": {
+      "additionalProperties": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+        "type": "string"
+      },
+      "description": "Version map of the sources/options that produced a snapshot.\n\nKeys: lower_snake identifiers (``profile_schema``, ``option_set``,\n``catalog_snapshot`` ...).  Values: non-empty version strings such as\n``\"1.0.0\"`` or ``\"2026-12-15\"``.  Must contain at least one entry.",
+      "maxProperties": 50,
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "title": "SourceVersions",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Phase 6 report export manifest: traceability and digests for one JSON or HTML report file. The manifest is a sidecar record, never embedded in the described file.",
+  "properties": {
+    "manifest_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Manifest Version",
+      "type": "string"
+    },
+    "export_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Export Id",
+      "type": "string"
+    },
+    "report_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "recommendation_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Recommendation Id",
+      "type": "string"
+    },
+    "trace_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "report_schema_id": {
+      "const": "https://rag-planner.local/contracts/report.schema.json",
+      "default": "https://rag-planner.local/contracts/report.schema.json",
+      "title": "Report Schema Id",
+      "type": "string"
+    },
+    "report_schema_version": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+      "title": "Report Schema Version",
+      "type": "string"
+    },
+    "format": {
+      "$ref": "#/$defs/ExportFormat"
+    },
+    "media_type": {
+      "enum": [
+        "application/json; charset=utf-8",
+        "text/html; charset=utf-8"
+      ],
+      "title": "Media Type",
+      "type": "string"
+    },
+    "filename": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+      "title": "Filename",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?(Z|[+-]\\d{2}:\\d{2})$",
+      "title": "Created At",
+      "type": "string",
+      "x-ui": {
+        "allowed_range": null,
+        "appendix_ref": "E 公共信封",
+        "control": "text",
+        "label": "创建时间",
+        "notes": "Timezone-aware ISO8601; normalised to UTC (Z).",
+        "presets": null,
+        "required": true,
+        "required_when": null,
+        "show_when": null,
+        "step": 0,
+        "step_title": "公共信封与分组",
+        "supports_custom": false,
+        "unit": null,
+        "unknown_handling": "not_allowed"
+      }
+    },
+    "encoding": {
+      "const": "utf-8",
+      "default": "utf-8",
+      "title": "Encoding",
+      "type": "string"
+    },
+    "report_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Report Digest",
+      "type": "string"
+    },
+    "artifact_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Artifact Digest",
+      "type": "string"
+    },
+    "byte_size": {
+      "ge": 0,
+      "title": "Byte Size",
+      "type": "integer"
+    },
+    "source_versions": {
+      "$ref": "#/$defs/SourceVersions"
+    },
+    "cost_snapshot_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Snapshot Id"
+    },
+    "cost_snapshot_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Snapshot Digest"
+    },
+    "price_snapshot_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Price Snapshot Id"
+    },
+    "formula_refs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FormulaReference"
+      },
+      "title": "Formula Refs",
+      "type": "array"
+    },
+    "weight_scheme_version": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Weight Scheme Version"
+    },
+    "scoring_version": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scoring Version"
+    },
+    "test_only": {
+      "default": false,
+      "title": "Test Only",
+      "type": "boolean"
+    },
+    "assumptions": {
+      "default": [],
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "calibration_version_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Version Id"
+    },
+    "calibration_ids": {
+      "default": [],
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+        "type": "string"
+      },
+      "title": "Calibration Ids",
+      "type": "array"
+    },
+    "benchmark_run_ids": {
+      "default": [],
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+        "type": "string"
+      },
+      "title": "Benchmark Run Ids",
+      "type": "array"
+    },
+    "benchmark_trace_ids": {
+      "default": [],
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+        "type": "string"
+      },
+      "title": "Benchmark Trace Ids",
+      "type": "array"
+    },
+    "calibration_snapshot_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Snapshot Id"
+    },
+    "calibration_snapshot_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Snapshot Digest"
+    },
+    "affects_ranking": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Affects Ranking"
+    }
+  },
+  "required": [
+    "export_id",
+    "report_id",
+    "recommendation_id",
+    "trace_id",
+    "report_schema_version",
+    "format",
+    "media_type",
+    "filename",
+    "created_at",
+    "report_digest",
+    "artifact_digest",
+    "byte_size",
+    "source_versions"
+  ],
+  "title": "ReportExportManifest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rag-planner.local/contracts/report_export.schema.json",
+  "x-schema-version": "1.0.0",
+  "x-export-formats": {
+    "json": {
+      "media_type": "application/json; charset=utf-8",
+      "extension": ".json",
+      "payload": "canonical Report JSON validating against report.schema.json"
+    },
+    "html": {
+      "media_type": "text/html; charset=utf-8",
+      "extension": ".html",
+      "payload": "single HTML document with escaped user text"
+    }
+  },
+  "x-digests": {
+    "report_digest": "SHA-256 of canonical JSON of the report object",
+    "artifact_digest": "SHA-256 of the exact exported file bytes"
+  },
+  "x-semantics": {
+    "sidecar": "The manifest describes the exported file and is stored beside it; it is never embedded in the file, so artifact_digest has no self-reference.",
+    "test_only": "test_only=true marks a fixture export; production exports keep false."
+  }
+}

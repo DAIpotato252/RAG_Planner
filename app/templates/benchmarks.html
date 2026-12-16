@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Planner · 阶段 7 PoC 协议、实测与校准</title>
+  <link rel="stylesheet" href="/static/benchmarks/benchmarks.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>阶段 7 · PoC 协议、实测与校准</h1>
+    <p class="subtitle">
+      本页只读取本地记录与只读文档库（协议 / 评测集 / 映射），不访问外网、不自动触发任何实测调用。
+      查看运行状态、结果、失败原因、指标估算/实测来源与可比较性警告；
+      只有勾选确认并提交后才会追加新的校准版本并生成新推荐与新报告，旧报告不会被改写。
+    </p>
+    <nav><a href="/wizard">← 返回八步企业录入向导</a></nav>
+  </header>
+
+  <main id="benchmarks-app">
+    <noscript>本页面需要启用 JavaScript；也可直接调用 <code>/api/v1/benchmarks</code> 下的 JSON API。</noscript>
+
+    <section id="bench-library" class="panel">
+      <h2>协议与只读文档库</h2>
+      <p class="hint">
+        文档库位于项目根目录 <code>benchmarks/{protocols,eval_sets,mappings}/</code>，通过 API 只读、不可写。
+        本页不请求任何外部站点。
+      </p>
+      <div class="row">
+        <button type="button" id="library-refresh">刷新文档库</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>协议（protocols）</h3>
+          <div id="protocol-list" class="list"></div>
+        </div>
+        <div>
+          <h3>已选协议详情</h3>
+          <div id="protocol-detail" class="detail"></div>
+        </div>
+      </div>
+      <details>
+        <summary>评测集（eval_sets）与显式映射（mappings）</summary>
+        <div class="grid-2">
+          <div>
+            <h3>评测集</h3>
+            <div id="eval-set-list" class="list"></div>
+            <pre id="eval-set-detail" class="json"></pre>
+          </div>
+          <div>
+            <h3>映射</h3>
+            <div id="mapping-list" class="list"></div>
+            <pre id="mapping-detail" class="json"></pre>
+          </div>
+        </div>
+      </details>
+      <div id="library-status" class="notice"></div>
+    </section>
+
+    <section id="bench-runs" class="panel">
+      <h2>运行查询：按 run_id / trace_id 查看状态、结果与失败原因</h2>
+      <div class="row">
+        <label>run_id <input type="text" id="query-run-id" placeholder="run-..."></label>
+        <button type="button" id="query-run">查询 run</button>
+        <label>trace_id <input type="text" id="query-trace-id" placeholder="trace-..."></label>
+        <button type="button" id="query-trace">查询 trace</button>
+        <label>状态
+          <select id="query-status">
+            <option value="">（全部）</option>
+            <option value="queued">queued</option>
+            <option value="running">running</option>
+            <option value="complete">complete</option>
+            <option value="partial">partial</option>
+            <option value="failed">failed</option>
+            <option value="invalid">invalid</option>
+          </select>
+        </label>
+        <button type="button" id="runs-refresh">刷新运行列表</button>
+      </div>
+      <div id="trace-result" class="notice"></div>
+      <div id="run-list" class="list"></div>
+      <div id="run-detail" class="detail"></div>
+    </section>
+
+    <section id="bench-metric-sources" class="panel">
+      <h2>候选指标估算 / 实测来源</h2>
+      <p class="hint">
+        来源区分：估算（estimate）、阶段 5 文档样本（document_sample）、阶段 7 PoC 实测（poc_measured）。
+        只有通过判定并经显式映射应用的合格真实实测才标记为 poc_measured；simulated 模拟结果不参与正式校准。
+      </p>
+      <div class="row">
+        <label>run_id <input type="text" id="sources-run-id" placeholder="run-..."></label>
+        <button type="button" id="sources-load">查看指标来源</button>
+      </div>
+      <div id="sources-result" class="detail"></div>
+    </section>
+
+    <section id="bench-comparability" class="panel">
+      <h2>可比较性检查与警告</h2>
+      <div class="row">
+        <label>左侧 run_id <input type="text" id="compare-left" placeholder="run-..."></label>
+        <label>右侧 run_id <input type="text" id="compare-right" placeholder="run-..."></label>
+        <button type="button" id="compare-run">检查可比较性</button>
+      </div>
+      <div id="comparability-result" class="detail"></div>
+    </section>
+
+    <section id="bench-calibrations" class="panel">
+      <h2>校准版本与显式确认</h2>
+      <p class="hint">
+        确认后将以合格实测生成新的校准版本、新推荐与新报告（旧推荐/旧报告字节不变）。
+        不满足资格（例如 simulated、未通过判定、partial/invalid、协议或条件不可比）时返回
+        <code>needs_new_test</code> 与结构化原因，并保留原估算，不会把估算写成 0。
+      </p>
+      <div class="row">
+        <label>run_id <input type="text" id="cal-run-id" placeholder="run-..."></label>
+        <label>baseline_report_id <input type="text" id="cal-report-id" placeholder="rep-..."></label>
+        <button type="button" id="cal-list-refresh">刷新校准记录</button>
+      </div>
+      <div id="calibration-list" class="list"></div>
+
+      <form id="calibration-form" class="form">
+        <h3>确认校准</h3>
+        <div class="grid-2">
+          <label>run_id<input type="text" id="cal-form-run-id" required></label>
+          <label>baseline_report_id<input type="text" id="cal-form-report-id" required></label>
+          <label>mapping_id（文档库 mappings/）<input type="text" id="cal-form-mapping-id" required></label>
+          <label>target_template_id（可选）<input type="text" id="cal-form-template" placeholder="lightweight_api"></label>
+          <label>version_id（可选）<input type="text" id="cal-form-version-id" placeholder="calver-..."></label>
+        </div>
+        <label>baseline_estimates（JSON：字段 → EstimateValue）
+          <textarea id="cal-form-estimates" rows="6" spellcheck="false" placeholder='{"candidate.lightweight_api.full_answer_latency_p95": {"value_status": "known", "lower": 180.0, "upper": 240.0, "unit": "ms"}}'></textarea>
+        </label>
+        <label>score_targets（可选 JSON）
+          <textarea id="cal-form-score-targets" rows="3" spellcheck="false" placeholder='{"candidate.lightweight_api.full_answer_latency_p95": 100.0, "quality": 2.0}'></textarea>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="cal-form-confirm"> 我已确认：将以合格实测追加校准版本并生成新推荐/新报告（旧报告不改写）
+        </label>
+        <div class="row">
+          <button type="button" id="cal-submit">确认校准并生成新推荐/报告</button>
+        </div>
+        <div id="calibration-result" class="detail"></div>
+      </form>
+    </section>
+
+    <section id="bench-report" class="panel">
+      <h2>报告来源追溯与复算</h2>
+      <p class="hint">
+        报告 HTML/JSON 导出会区分估算（estimate）、阶段 5 文档样本（document_sample）、
+        阶段 7 PoC 实测（poc_measured），并展示校准前后值及是否影响推荐排序；旧报告不改写。
+      </p>
+      <div class="row">
+        <label>report_id <input type="text" id="prov-report-id" placeholder="rep-..."></label>
+        <button type="button" id="prov-load">查看来源链接</button>
+        <button type="button" id="prov-recompute">复算报告</button>
+      </div>
+      <div id="provenance-result" class="detail"></div>
+      <div id="recompute-result" class="detail"></div>
+    </section>
+
+    <div id="benchmark-status" class="status" role="status" aria-live="polite"></div>
+  </main>
+
+  <script id="benchmark-meta" type="application/json">{{ meta | tojson }}</script>
+  <script src="/static/benchmarks/benchmarks.js"></script>
+</body>
+</html>

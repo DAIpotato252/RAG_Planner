@@ -1,0 +1,231 @@
+{
+  "id": "case_04_scanned_documents",
+  "version": "1.0.0",
+  "description": "扫描件占比高（many，50%-80%）且复杂表格版面存在的文档问答场景（默认变体）。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "本文件为 RAG_Planner 标准案例库的合成输入，不含真实企业敏感数据或密钥。",
+    "案例输入已通过 CompanyProfile 契约校验；有效载荷中的未知值以显式 unknown 表达。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "default",
+      "scenario": "scanned_documents",
+      "description": "默认变体：扫描件占比高且复杂版面存在，需 OCR 质量风险。",
+      "input": {
+        "schema_version": "1.0.0",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source_versions": {
+          "case_library": "1.0.0",
+          "company_profile": "1.0.0"
+        },
+        "assumptions": [
+          "扫描件占比按 80% 以上档位（most，>80%）估计，复杂表格版面同时存在（many，50%-80%）；实际提取精度必须通过样本验证后才能承诺。"
+        ],
+        "confidence": "medium",
+        "trace_id": "case-04-default",
+        "project": {
+          "project_name": "扫描件与复杂版面占比高的制度文档问答",
+          "industry": "government",
+          "main_scenarios": [
+            "policy_process_lookup"
+          ],
+          "query_types": [
+            "static_doc_qa",
+            "content_summary_generation"
+          ],
+          "user_groups": [
+            "employees"
+          ]
+        },
+        "documents": {
+          "scale_basis": "total_size",
+          "document_total_size": {
+            "value_status": "known",
+            "preset": "10_to_100gb",
+            "unit": "GB"
+          },
+          "file_formats": [
+            "pdf",
+            "word",
+            "image_scan"
+          ],
+          "languages": [
+            "chinese"
+          ],
+          "scan_ratio": {
+            "value_status": "known",
+            "preset": "most",
+            "unit": "percent"
+          },
+          "table_ratio": {
+            "value_status": "known",
+            "preset": "many",
+            "unit": "percent"
+          },
+          "update_frequency": "monthly",
+          "update_scale": {
+            "value_status": "known",
+            "preset": "1_to_5pct",
+            "unit": "percent"
+          },
+          "retention_period": "three_to_ten_years"
+        },
+        "workload": {
+          "daily_active_users": {
+            "value_status": "known",
+            "preset": "51_to_200",
+            "unit": "people"
+          },
+          "questions_per_user_per_day": {
+            "value_status": "known",
+            "preset": "6_to_20",
+            "unit": "questions_per_person_per_day"
+          },
+          "main_usage_periods": "uniform_all_day",
+          "request_concentration": "moderate",
+          "acceptable_wait_time": {
+            "value_status": "known",
+            "preset": "2_to_5s",
+            "unit": "seconds"
+          },
+          "latency_metric": "first_token",
+          "answer_length": "standard",
+          "has_access_logs": true
+        },
+        "security": {
+          "data_sensitivity": "internal",
+          "raw_documents_egress_allowed": false,
+          "retrieval_chunks_egress_allowed": false,
+          "user_query_egress_allowed": false,
+          "model_output_egress_allowed": false,
+          "external_service_permission": "not_allowed",
+          "explicit_requirements": [
+            "personal_information_protection"
+          ],
+          "personal_data_involved": "not_involved",
+          "acl_granularity": "department",
+          "must_acl_prefilter": true,
+          "must_provide_citation": true,
+          "must_retain_audit": true,
+          "must_human_review": false,
+          "acceptable_error_risk": "medium",
+          "needs_realtime_business_systems": false
+        },
+        "deployment": {
+          "deployment_mode": "enterprise_local",
+          "device_path": "existing",
+          "servers": [
+            {
+              "server_type": "general_x86",
+              "server_alias": "ocr-gpu-node-a",
+              "count": 1,
+              "cpu": {
+                "source": "custom",
+                "brand": "Intel",
+                "model": "Xeon Gold 6430",
+                "sockets": 2,
+                "core_count": 32,
+                "core_count_basis": "per_socket"
+              },
+              "memory_total_gb": {
+                "value_status": "known",
+                "preset": "512gb",
+                "unit": "GB"
+              },
+              "memory_available_gb": {
+                "value_status": "known",
+                "value": 300,
+                "unit": "GB"
+              },
+              "gpu": {
+                "mode": "catalog",
+                "cards": [
+                  {
+                    "catalog_id": "nvidia-l40s-48g",
+                    "count": 1,
+                    "memory_per_card_gb": 48,
+                    "available_memory_gb": {
+                      "value_status": "known",
+                      "value": 40,
+                      "unit": "GB"
+                    }
+                  }
+                ]
+              },
+              "storage_groups": [
+                {
+                  "types": [
+                    "nvme",
+                    "nas_san"
+                  ],
+                  "total_capacity_tb": {
+                    "value_status": "known",
+                    "preset": "16_to_64tb",
+                    "unit": "TB"
+                  },
+                  "available_capacity_tb": {
+                    "value_status": "known",
+                    "lower": 20,
+                    "upper": 40,
+                    "lower_inclusive": true,
+                    "upper_inclusive": true,
+                    "unit": "TB"
+                  }
+                }
+              ],
+              "network_conditions": "intranet_only",
+              "utilization": "shared_ample"
+            }
+          ]
+        },
+        "budget_preferences": {
+          "currency": "CNY",
+          "one_time_budget": {
+            "value_status": "known",
+            "preset": "200k_to_500k",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "monthly_budget": {
+            "value_status": "known",
+            "preset": "20k_to_50k",
+            "currency": {
+              "code": "CNY"
+            },
+            "unit": "major"
+          },
+          "budget_is_hard_cap": true,
+          "ops_staff": "one_to_two",
+          "ops_capabilities": [
+            "linux",
+            "gpu"
+          ],
+          "preference_ranking": {
+            "value_status": "known",
+            "order": [
+              "quality",
+              "cost",
+              "latency",
+              "ops_simplicity"
+            ]
+          },
+          "acceptable_complexity": "moderate"
+        },
+        "sample": {
+          "external_analysis_authorized": false
+        }
+      }
+    }
+  ]
+}

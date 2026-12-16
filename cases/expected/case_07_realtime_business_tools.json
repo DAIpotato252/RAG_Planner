@@ -1,0 +1,115 @@
+{
+  "id": "case_07_realtime_business_tools",
+  "version": "1.0.0",
+  "description": "实时业务查询（订单/库存）客服助手场景，必须接入实时业务工具（默认变体）。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "report_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "期望文件只保存声明式判据，不包含推荐引擎求值结果，也不调用任何外部模型或云服务。",
+    "硬断言失败即回归失败；软偏好只允许在 numeric_tolerance 声明的容差内变化。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "default",
+      "description": "默认变体：实时业务查询，需要业务系统工具。",
+      "hard_assertions": {
+        "allowed_statuses": [
+          "recommended",
+          "partial"
+        ],
+        "required_capabilities": [
+          "business_tool_integration"
+        ],
+        "required_components": [
+          "business_api_tool"
+        ],
+        "required_rule_triggers": [
+          {
+            "rule_id": "require_business_tool_for_realtime_order",
+            "rule_version": "1.0.0",
+            "evidence": []
+          }
+        ],
+        "forbidden_rule_ids": [
+          "block_public_llm_for_private_data",
+          "block_external_services_when_not_allowed",
+          "exclude_local_inference_without_gpu",
+          "fail_closed_on_unknown_realtime_integration"
+        ]
+      },
+      "soft_preferences": {
+        "rationale": "实时业务查询要求业务工具接入，延迟与答复及时性优先。",
+        "preferred_tier_order": [
+          "balanced",
+          "economic",
+          "high_quality"
+        ],
+        "preferred_architecture_order": [
+          "lightweight_api",
+          "hybrid"
+        ],
+        "dimension_weights": [
+          {
+            "dimension": "latency",
+            "weight": 0.4
+          },
+          {
+            "dimension": "quality",
+            "weight": 0.3
+          },
+          {
+            "dimension": "cost",
+            "weight": 0.2
+          },
+          {
+            "dimension": "ops_simplicity",
+            "weight": 0.1
+          }
+        ]
+      },
+      "numeric_tolerance": {
+        "semantics": "abs_diff_le_max_absolute_or_relative_times_expected",
+        "rules": [
+          {
+            "metric": "dimension_weight_ratio",
+            "unit": "ratio",
+            "relative": 0.05,
+            "absolute": 0.05
+          },
+          {
+            "metric": "weighted_score_points",
+            "unit": "score_points",
+            "relative": 0.1,
+            "absolute": 2.0
+          },
+          {
+            "metric": "rank_position",
+            "unit": "rank_positions",
+            "relative": 0.0,
+            "absolute": 1.0
+          },
+          {
+            "metric": "cost_one_time_major_units",
+            "unit": "major_currency_units",
+            "relative": 0.2,
+            "absolute": 5000.0
+          },
+          {
+            "metric": "cost_monthly_major_units",
+            "unit": "major_currency_units",
+            "relative": 0.2,
+            "absolute": 500.0
+          }
+        ]
+      }
+    }
+  ]
+}

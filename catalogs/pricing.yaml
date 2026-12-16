@@ -1,0 +1,12 @@
+schema_version: "1.0.0"
+catalog_version: "1.0.0"
+created_at: "2026-12-14T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  catalog_schema: "1.0.0"
+assumptions:
+  - "初始目录不包含任何无来源的价格条目；items 为空，待后续版本按来源补充。"
+  - "后续新增条目的价格未知时使用 status=unknown 且 lower/upper 为 null，禁止以 0 代替；禁止负价与倒置区间。"
+  - "本轮未实现成本模块；目录不提供任何估算金额。"
+confidence: low
+items: []

@@ -1,0 +1,11 @@
+schema_version: "1.0.0"
+catalog_version: "1.0.0"
+created_at: "2026-12-14T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  catalog_schema: "1.0.0"
+assumptions:
+  - "初始目录不包含任何无来源的硬件条目；items 为空，待后续版本按来源补充。"
+  - "后续新增条目必须记录来源 URL、生效日期与硬件规格来源；规格未知时使用 status=unknown 且数值为 null，禁止以 0 代替。"
+confidence: low
+items: []

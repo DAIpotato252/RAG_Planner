@@ -1,0 +1,416 @@
+{
+  "$defs": {
+    "FormulaReference": {
+      "additionalProperties": false,
+      "description": "A calculation formula must always be referenced by id and version.",
+      "properties": {
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "formula_id",
+        "formula_version"
+      ],
+      "title": "FormulaReference",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "MetricSource": {
+      "description": "Where a displayed estimate value comes from.",
+      "enum": [
+        "estimate",
+        "document_sample",
+        "poc_measured"
+      ],
+      "title": "MetricSource",
+      "type": "string"
+    },
+    "RecomputeCalibrationSource": {
+      "additionalProperties": false,
+      "description": "Calibration provenance snapshot pinned into a recompute comparison.",
+      "properties": {
+        "calibration_version_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Calibration Version Id",
+          "type": "string"
+        },
+        "calibration_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Calibration Ids",
+          "type": "array"
+        },
+        "mapping_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapping Id"
+        },
+        "mapping_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapping Version"
+        },
+        "run_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Run Ids",
+          "type": "array"
+        },
+        "benchmark_trace_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Benchmark Trace Ids",
+          "type": "array"
+        },
+        "snapshot_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "snapshot_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Snapshot Digest",
+          "type": "string"
+        },
+        "metric_sources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MetricSource"
+          },
+          "title": "Metric Sources",
+          "type": "object"
+        },
+        "affects_ranking": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Affects Ranking"
+        }
+      },
+      "required": [
+        "calibration_version_id",
+        "snapshot_id",
+        "snapshot_digest"
+      ],
+      "title": "RecomputeCalibrationSource",
+      "type": "object"
+    },
+    "RecomputeDifference": {
+      "additionalProperties": false,
+      "description": "One difference at a JSON path between the original and recomputed report.",
+      "properties": {
+        "path": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "actual": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "enum": [
+            "value_mismatch",
+            "missing_in_recomputed",
+            "unexpected_in_recomputed"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        }
+      },
+      "required": [
+        "path",
+        "kind"
+      ],
+      "title": "RecomputeDifference",
+      "type": "object"
+    },
+    "RecomputeIgnoredField": {
+      "additionalProperties": false,
+      "description": "A volatile field deliberately excluded from comparison, with its reason.",
+      "properties": {
+        "path": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "RecomputeIgnoredField",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Phase 6 deterministic recompute comparison: original vs recomputed report digests, compared paths, ignored volatile fields and structured differences.",
+  "properties": {
+    "comparison_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Comparison Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "matched",
+        "mismatched"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "report_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "recommendation_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Recommendation Id",
+      "type": "string"
+    },
+    "trace_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "report_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Report Digest",
+      "type": "string"
+    },
+    "recomputed_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Recomputed Digest",
+      "type": "string"
+    },
+    "compared_field_count": {
+      "ge": 0,
+      "title": "Compared Field Count",
+      "type": "integer"
+    },
+    "compared_paths": {
+      "default": [],
+      "items": {
+        "maxLength": 300,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "maxItems": 2000,
+      "title": "Compared Paths",
+      "type": "array"
+    },
+    "ignored_fields": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecomputeIgnoredField"
+      },
+      "title": "Ignored Fields",
+      "type": "array"
+    },
+    "differences": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecomputeDifference"
+      },
+      "title": "Differences",
+      "type": "array"
+    },
+    "formula_refs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FormulaReference"
+      },
+      "title": "Formula Refs",
+      "type": "array"
+    },
+    "cost_snapshot_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Snapshot Id"
+    },
+    "weight_scheme_version": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Weight Scheme Version"
+    },
+    "scoring_version": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scoring Version"
+    },
+    "test_only": {
+      "default": false,
+      "title": "Test Only",
+      "type": "boolean"
+    },
+    "calibration_source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecomputeCalibrationSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "status",
+    "report_id",
+    "recommendation_id",
+    "trace_id",
+    "report_digest",
+    "recomputed_digest",
+    "compared_field_count"
+  ],
+  "title": "RecomputeComparison",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rag-planner.local/contracts/recompute.schema.json",
+  "x-schema-version": "1.0.0",
+  "x-semantics": {
+    "status": "matched requires zero differences; mismatched requires at least one structured difference.",
+    "ignored_fields": "Every ignored volatile field must be listed with a reason; ignored fields are excluded from comparison and documented.",
+    "digests": "report_digest is the original report's canonical digest; recomputed_digest is the recomputed report's canonical digest."
+  }
+}

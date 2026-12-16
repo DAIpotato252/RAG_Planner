@@ -1,0 +1,54 @@
+schema_version: "1.0.0"
+catalog_version: "0.9.0"
+created_at: "2026-01-02T03:04:05Z"
+source_versions:
+  fixture: "test-only"
+assumptions:
+  - "测试夹具：所有条目均为合成数据，仅用于验证加载器结构，不代表真实产品或性能。"
+confidence: low
+items:
+  - id: fixture-embedding-model
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    source_url: "unknown"
+    license: "unknown"
+    region: "unknown"
+    currency: "unknown"
+    price_unit: "unknown"
+    confidence: low
+    notes:
+      - "合成夹具条目，未引用真实来源；未取证的数值保持 unknown。"
+    model_type: embedding
+    purposes:
+      - fixture_only
+    language_capability: []
+    max_input_tokens:
+      status: unknown
+      value: null
+    vector_dimension:
+      status: known
+      value: 768
+    local_deployment:
+      cpu_inference_supported: unknown
+      gpu_inference_supported: unknown
+      min_memory_gb:
+        status: unknown
+        value: null
+      min_gpu_memory_gb:
+        status: unknown
+        value: null
+      min_storage_gb:
+        status: unknown
+        value: null
+      notes:
+        - "合成夹具：资源前提未取证。"
+    quantization_supported: unknown
+    commercial_restrictions: []
+    benchmark_results:
+      - benchmark_id: fixture-benchmark
+        dataset: "fixture_dataset"
+        metric: "fixture_metric"
+        score:
+          status: unknown
+          value: null
+        source_url: "unknown"

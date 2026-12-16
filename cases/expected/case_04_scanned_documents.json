@@ -1,0 +1,150 @@
+{
+  "id": "case_04_scanned_documents",
+  "version": "1.0.0",
+  "description": "扫描件占比高（many，50%-80%）且复杂表格版面存在的文档问答场景（默认变体）。",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-15T00:00:00Z",
+  "source_versions": {
+    "case_contract": "1.0.0",
+    "company_profile": "1.0.0",
+    "recommendation_contract": "1.0.0",
+    "report_contract": "1.0.0",
+    "rule_catalog": "1.0.0"
+  },
+  "assumptions": [
+    "期望文件只保存声明式判据，不包含推荐引擎求值结果，也不调用任何外部模型或云服务。",
+    "硬断言失败即回归失败；软偏好只允许在 numeric_tolerance 声明的容差内变化。"
+  ],
+  "confidence": "high",
+  "variants": [
+    {
+      "variant_id": "default",
+      "description": "默认变体：扫描件占比高且复杂版面存在，需 OCR 质量风险。",
+      "hard_assertions": {
+        "allowed_statuses": [
+          "recommended",
+          "partial"
+        ],
+        "forbidden_architectures": [
+          "lightweight_api",
+          "hybrid"
+        ],
+        "forbidden_components": [
+          "public_llm_api"
+        ],
+        "required_architecture_any_of": [
+          [
+            "private_single_node"
+          ]
+        ],
+        "required_rule_triggers": [
+          {
+            "rule_id": "block_public_llm_for_private_data",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          },
+          {
+            "rule_id": "block_external_services_when_not_allowed",
+            "rule_version": "1.0.0",
+            "evidence": [
+              "excluded_options"
+            ]
+          },
+          {
+            "rule_id": "require_acl_prefilter",
+            "rule_version": "1.0.0",
+            "evidence": []
+          },
+          {
+            "rule_id": "require_citation_when_requested",
+            "rule_version": "1.0.0",
+            "evidence": []
+          },
+          {
+            "rule_id": "require_audit_when_requested",
+            "rule_version": "1.0.0",
+            "evidence": []
+          }
+        ],
+        "required_risk_codes": [
+          "ocr_quality",
+          "missing_information"
+        ],
+        "required_exclusion_reason_codes": [
+          "forbidden_egress",
+          "external_service_not_allowed"
+        ],
+        "forbidden_rule_ids": [
+          "exclude_local_inference_without_gpu"
+        ],
+        "require_missing_information": true
+      },
+      "soft_preferences": {
+        "rationale": "扫描件占比高且复杂版面存在，质量优先于成本；容差仅约束软偏好排序的数值稳定性。",
+        "preferred_tier_order": [
+          "balanced",
+          "high_quality",
+          "economic"
+        ],
+        "preferred_architecture_order": [
+          "private_single_node"
+        ],
+        "dimension_weights": [
+          {
+            "dimension": "quality",
+            "weight": 0.5
+          },
+          {
+            "dimension": "cost",
+            "weight": 0.2
+          },
+          {
+            "dimension": "latency",
+            "weight": 0.1
+          },
+          {
+            "dimension": "ops_simplicity",
+            "weight": 0.2
+          }
+        ]
+      },
+      "numeric_tolerance": {
+        "semantics": "abs_diff_le_max_absolute_or_relative_times_expected",
+        "rules": [
+          {
+            "metric": "dimension_weight_ratio",
+            "unit": "ratio",
+            "relative": 0.05,
+            "absolute": 0.05
+          },
+          {
+            "metric": "weighted_score_points",
+            "unit": "score_points",
+            "relative": 0.1,
+            "absolute": 2.0
+          },
+          {
+            "metric": "rank_position",
+            "unit": "rank_positions",
+            "relative": 0.0,
+            "absolute": 1.0
+          },
+          {
+            "metric": "cost_one_time_major_units",
+            "unit": "major_currency_units",
+            "relative": 0.2,
+            "absolute": 5000.0
+          },
+          {
+            "metric": "cost_monthly_major_units",
+            "unit": "major_currency_units",
+            "relative": 0.2,
+            "absolute": 500.0
+          }
+        ]
+      }
+    }
+  ]
+}

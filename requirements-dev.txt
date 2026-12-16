@@ -1,0 +1,5 @@
+# RAG Planner development/test dependencies (Python 3.12).
+# Install with: python -m pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==8.3.4
+httpx==0.28.1

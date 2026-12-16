@@ -1,0 +1,39 @@
+schema_version: "1.0.0"
+catalog_version: "0.8.0"
+created_at: "2026-01-02T03:04:05Z"
+source_versions:
+  fixture: "test-only"
+assumptions:
+  - "测试夹具：硬件条目为合成数据，仅用于验证加载器结构与 unknown 表达。"
+confidence: low
+items:
+  - id: fixture-gpu-server
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    source_url: "unknown"
+    license: "unknown"
+    region: "unknown"
+    currency: "unknown"
+    price_unit: "unknown"
+    confidence: low
+    notes:
+      - "合成夹具条目：所有规格均为未取证的 unknown。"
+    hardware_type: gpu
+    vendor: "fixture_vendor"
+    model_name: "fixture_gpu"
+    specs:
+      cpu_cores:
+        status: unknown
+        value: null
+      memory_gb:
+        status: unknown
+        value: null
+      gpu_memory_gb:
+        status: unknown
+        value: null
+      power_watts:
+        status: unknown
+        value: null
+      storage_tb:
+        status: unknown
+        value: null

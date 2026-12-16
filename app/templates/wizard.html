@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Planner · 八步企业录入向导</title>
+  <link rel="stylesheet" href="/static/wizard/wizard.css">
+</head>
+<body data-draft-id="{{ draft_id }}">
+  <div id="wizard-app" class="wizard-app">
+    <noscript>本向导需要启用 JavaScript。</noscript>
+  </div>
+  <script id="wizard-meta" type="application/json">{{ meta | tojson }}</script>
+  <script id="wizard-drafts" type="application/json">{{ drafts | tojson }}</script>
+  <script src="/static/wizard/wizard.js"></script>
+</body>
+</html>

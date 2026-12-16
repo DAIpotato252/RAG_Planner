@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.sqlite3 binary
+*.db binary
+*.png binary
+*.jpg binary

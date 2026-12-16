@@ -1,0 +1,18 @@
+# Project metadata and pytest configuration.
+# Dependency versions are authoritative in requirements.txt /
+# requirements-dev.txt (single source of truth; this file does not repeat
+# them). The project runs from the repository root without packaging.
+
+[project]
+name = "rag-planner"
+version = "0.1.0"
+description = "RAG Planner MVP: contract-first, rule-based deployment planning baseline"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

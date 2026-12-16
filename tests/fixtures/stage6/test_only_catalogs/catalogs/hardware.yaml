@@ -1,0 +1,70 @@
+# TEST-ONLY fixture hardware catalog: synthetic specs, never for production.
+schema_version: "1.0.0"
+catalog_version: "9.9.9-test"
+created_at: "2026-12-16T00:00:00Z"
+source_versions:
+  stage6_fixture: "test-only"
+assumptions:
+  - "TEST-ONLY: synthetic hardware specs for stage-6 cost snapshot and unit tests; not vendor data."
+confidence: low
+items:
+  - id: stage6-test-gpu
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/hardware/gpu"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "unknown"
+    price_unit: "unknown"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic hardware: 300 W power draw; other specs unknown."
+    hardware_type: gpu
+    vendor: "test_only_vendor"
+    model_name: "test_only_gpu"
+    specs:
+      cpu_cores:
+        status: unknown
+        value: null
+      memory_gb:
+        status: unknown
+        value: null
+      gpu_memory_gb:
+        status: unknown
+        value: null
+      power_watts:
+        status: known
+        value: 300
+      storage_tb:
+        status: unknown
+        value: null
+  - id: stage6-test-server-unknown
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/hardware/server"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "unknown"
+    price_unit: "unknown"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic hardware: all specs unknown."
+    hardware_type: server
+    vendor: "test_only_vendor"
+    model_name: "test_only_server"
+    specs:
+      cpu_cores:
+        status: unknown
+        value: null
+      memory_gb:
+        status: unknown
+        value: null
+      gpu_memory_gb:
+        status: unknown
+        value: null
+      power_watts:
+        status: unknown
+        value: null
+      storage_tb:
+        status: unknown
+        value: null

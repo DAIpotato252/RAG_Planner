@@ -1,0 +1,281 @@
+{
+  "$defs": {
+    "Confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "PreferenceDimension": {
+      "enum": [
+        "quality",
+        "cost",
+        "latency",
+        "ops_simplicity"
+      ],
+      "title": "PreferenceDimension",
+      "type": "string"
+    },
+    "SoftScoreDimension": {
+      "additionalProperties": false,
+      "description": "One soft dimension: score, weight, basis, assumptions, sources, confidence.",
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/PreferenceDimension"
+        },
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "weight": {
+          "ge": 0,
+          "le": 1,
+          "title": "Weight",
+          "type": "number"
+        },
+        "basis": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Basis",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Sources",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "dimension",
+        "value_status",
+        "weight",
+        "basis",
+        "confidence"
+      ],
+      "title": "SoftScoreDimension",
+      "type": "object"
+    },
+    "ValueStatus": {
+      "description": "Explicit known/unknown marker for non-tristate fields.",
+      "enum": [
+        "known",
+        "unknown"
+      ],
+      "title": "ValueStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Phase 6 soft preference scoring contract (quality/cost/latency/ops) with versioned weight scheme. Soft scores never override hard constraints and never replace unknown with zero.",
+  "properties": {
+    "subject_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Subject Id",
+      "type": "string"
+    },
+    "subject_type": {
+      "enum": [
+        "candidate",
+        "solution",
+        "tier"
+      ],
+      "title": "Subject Type",
+      "type": "string"
+    },
+    "scoring_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Scoring Version",
+      "type": "string"
+    },
+    "weight_scheme_id": {
+      "const": "preference_rank_weight_scheme",
+      "default": "preference_rank_weight_scheme",
+      "title": "Weight Scheme Id",
+      "type": "string"
+    },
+    "weight_scheme_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Weight Scheme Version",
+      "type": "string"
+    },
+    "preference_order": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/PreferenceDimension"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preference Order"
+    },
+    "dimensions": {
+      "items": {
+        "$ref": "#/$defs/SoftScoreDimension"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "title": "Dimensions",
+      "type": "array"
+    },
+    "weighted_score": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Weighted Score"
+    },
+    "value_status": {
+      "$ref": "#/$defs/ValueStatus"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Notes",
+      "type": "array"
+    },
+    "tie_break_key": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tie Break Key"
+    }
+  },
+  "required": [
+    "subject_id",
+    "subject_type",
+    "dimensions",
+    "value_status",
+    "confidence"
+  ],
+  "title": "SoftScoring",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rag-planner.local/contracts/scoring.schema.json",
+  "x-schema-version": "1.0.0",
+  "x-weight-scheme": {
+    "weight_scheme_id": "preference_rank_weight_scheme",
+    "weight_scheme_version": "1.0.0",
+    "dimensions": [
+      "quality",
+      "cost",
+      "latency",
+      "ops_simplicity"
+    ],
+    "full_ranking_weights": [
+      {
+        "rank": 1,
+        "weight": 0.4
+      },
+      {
+        "rank": 2,
+        "weight": 0.3
+      },
+      {
+        "rank": 3,
+        "weight": 0.2
+      },
+      {
+        "rank": 4,
+        "weight": 0.1
+      }
+    ],
+    "unknown_preference_weights": {
+      "quality": 0.25,
+      "cost": 0.25,
+      "latency": 0.25,
+      "ops_simplicity": 0.25
+    },
+    "unknown_preference_rule": "When the user preference ranking is unknown, each of the four dimensions receives weight 0.25.",
+    "unknown_score_rule": "A dimension score whose value_status is unknown has score=null and makes the aggregate score unknown (weighted_score=null); unknown is never replaced by zero."
+  },
+  "x-scoring-formula": {
+    "formula_id": "preference_weighted_score",
+    "formula_version": "1.0.0"
+  },
+  "x-semantics": {
+    "dimensions": "Exactly quality, cost, latency and ops_simplicity exactly once each; score is 0..1 with an explicit weight, basis, assumptions, sources and confidence.",
+    "weights": "Preference order rank 1..4 maps to 0.4/0.3/0.2/0.1; unknown preference maps every dimension to 0.25.",
+    "unknown": "Any unknown dimension forces value_status=unknown and weighted_score=null; unknown is never scored as 0."
+  }
+}

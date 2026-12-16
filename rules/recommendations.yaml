@@ -1,0 +1,107 @@
+schema_version: "1.0.0"
+catalog_type: recommendations
+catalog_version: "1.0.0"
+created_at: "2026-12-14T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  rules_schema: "1.0.0"
+  architecture_vocabulary: "1.0.0"
+assumptions:
+  - "本文件只声明三档推荐口径与最低质量门槛，不实现评分、排序或选择。"
+  - "硬约束与最低质量门槛优先于成本与偏好；不得为降本删除 ACL、审计、引用、人工复核等硬能力（开发计划 5.5.1、5.5.2）。"
+  - "未接入成本模块：契约语义保持 amount_status=unknown、amounts=null，不编造金额。"
+confidence: medium
+cost_contract:
+  cost_module_status: not_implemented
+  amount_status: unknown
+  amounts: null
+  notes: "本轮不实现成本估算与成本目录求值；成本/价格相关契约语义固定为 unknown。"
+rules:
+  - id: tier_economic
+    version: "1.0.0"
+    priority: 10
+    kind: tier_definition
+    category: tier
+    description: "经济优先档：在硬约束与最低质量门槛满足的前提下，优先降低一次性成本与月度成本，并降低运维复杂度。"
+    reason: "三档口径之一（开发计划 5.5.1）：成本优先，但不得突破硬约束与最低质量门槛。"
+    source: "RAG_Planner开发计划.md 第5.5.1节"
+    when:
+      type: always
+    action:
+      tier: economic
+      is_default: false
+      optimize_order:
+        - minimize_one_time_cost
+        - minimize_monthly_cost
+        - minimize_ops_complexity
+      precedence:
+        - hard_constraints
+        - quality_floor
+        - cost_and_preferences
+
+  - id: tier_balanced
+    version: "1.0.0"
+    priority: 20
+    kind: tier_definition
+    category: tier
+    description: "均衡档：默认口径，在硬约束与最低质量门槛满足的前提下，最大化偏好加权得分。"
+    reason: "三档口径之一（开发计划 5.5.1）：默认均衡，兼顾质量、成本与偏好。"
+    source: "RAG_Planner开发计划.md 第5.5.1节"
+    when:
+      type: always
+    action:
+      tier: balanced
+      is_default: true
+      optimize_order:
+        - maximize_preference_weighted_score
+      precedence:
+        - hard_constraints
+        - quality_floor
+        - cost_and_preferences
+
+  - id: tier_high_quality
+    version: "1.0.0"
+    priority: 30
+    kind: tier_definition
+    category: tier
+    description: "质量优先档：在硬约束与最低质量门槛满足的前提下，优先提升检索与回答质量、引用可验证性与稳定性。"
+    reason: "三档口径之一（开发计划 5.5.1）：质量优先，建议用于评估有效性与高风险场景。"
+    source: "RAG_Planner开发计划.md 第5.5.1节"
+    when:
+      type: always
+    action:
+      tier: high_quality
+      is_default: false
+      optimize_order:
+        - maximize_retrieval_and_answer_quality
+        - maximize_citation_verifiability
+        - maximize_stability
+      precedence:
+        - hard_constraints
+        - quality_floor
+        - cost_and_preferences
+
+  - id: quality_floor_default
+    version: "1.0.0"
+    priority: 600
+    kind: quality_floor
+    category: quality_floor
+    description: "默认最低质量门槛：硬约束与最低质量门槛优先于成本与偏好；候选方案必须保留 ACL 前置过滤、引用、审计与人工复核等硬能力，且不得低于质量门槛。"
+    reason: "不得为降本删除 ACL、审计、人工复核、引用等硬能力；质量门槛高于成本与偏好（开发计划 5.5.1、5.5.2）。"
+    source: "RAG_Planner开发计划.md 第5.5.1节、第5.5.2节"
+    when:
+      type: always
+    action:
+      precedence:
+        - hard_constraints
+        - quality_floor
+        - cost_and_preferences
+      mandatory_capabilities:
+        - acl_prefilter
+        - citation
+        - audit
+        - human_review
+      quantitative_thresholds:
+        status: unknown
+        value: null
+      on_violation: exclude_candidate

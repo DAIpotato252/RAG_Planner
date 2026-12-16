@@ -1,0 +1,106 @@
+schema_version: "1.0.0"
+id: private_single_node
+version: "1.0.0"
+created_at: "2026-12-14T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  architecture_vocabulary: "1.0.0"
+assumptions:
+  - "单机私有化部署：全部处理与生成推理发生在本地/私有基础设施。"
+  - "承载本地生成模型推理时要求 GPU；本轮不声明显存、延迟或并发数值。"
+confidence: low
+description: "私有化单机部署型：数据不出内网，检索、重排与生成推理在单机/单节点私有环境完成，适合敏感数据与有限规模。"
+deployment_form: single_node
+prerequisites:
+  external_services: not_used
+  external_service_authorization_required: false
+  data_egress_constraints_apply: false
+  local_generation_inference: required
+  local_data_processing: required
+  horizontal_scaling_target: false
+resource_prerequisites:
+  gpu_requirement: required
+  minimum_resources:
+    status: unknown
+    value: null
+  notes:
+    - "本地生成模型推理要求 GPU；显存容量与数量在模型/硬件目录未取证前保持 unknown。"
+components:
+  - id: api_gateway
+    role: ingress
+    placement: local
+    requirement: required
+  - id: document_parser
+    role: parsing
+    placement: local
+    requirement: required
+  - id: embedding_model
+    role: embedding
+    placement: local
+    requirement: required
+  - id: vector_store
+    role: indexing
+    placement: local
+    requirement: required
+  - id: retrieval_service
+    role: retrieval
+    placement: local
+    requirement: required
+  - id: reranker
+    role: reranking
+    placement: local
+    requirement: optional
+  - id: local_llm_inference
+    role: generation
+    placement: local
+    requirement: required
+  - id: business_api_tool
+    role: business_tool
+    placement: local_or_private
+    requirement: optional
+  - id: acl_policy_service
+    role: access_control
+    placement: local
+    requirement: optional
+  - id: citation_service
+    role: citation
+    placement: local
+    requirement: optional
+  - id: audit_log_service
+    role: audit
+    placement: local
+    requirement: optional
+  - id: human_review_console
+    role: human_review
+    placement: local
+    requirement: optional
+  - id: monitoring
+    role: observability
+    placement: local
+    requirement: optional
+capabilities:
+  base:
+    - local_data_processing
+    - local_generation_inference
+  compliance_layer_addons:
+    - acl_prefilter
+    - citation
+    - strict_citation
+    - audit
+    - human_review
+    - cache_isolation
+    - business_tool_integration
+constraints:
+  - id: requires_local_gpu_for_generation
+    description: "承载本地生成模型推理时要求 GPU；无 GPU 时本模板不可行（见硬约束 exclude_local_inference_without_gpu）。"
+  - id: no_external_service_dependency
+    description: "本模板不依赖外部模型 API/外部服务，数据出域限制不构成排除条件。"
+  - id: single_node_scaling_limit
+    description: "单机部署，不提供独立组件横向扩展能力。"
+applicability:
+  suitable_when:
+    - "数据敏感，要求数据不离开内网并在本地处理。"
+    - "规模与并发需求有限，设备路径为现有设备或按预算采购。"
+  unsuitable_when:
+    - "无 GPU 且需要本地生成模型推理。"
+    - "需要高并发与横向扩展能力。"
