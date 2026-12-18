@@ -38,6 +38,7 @@ from app.schemas.catalogs import (
     snapshot_to_json,
 )
 from app.schemas.common import Confidence
+from app.schemas.policy_rules import PolicyCatalog, RuleCatalogSet
 from app.schemas.rules import (
     ConstraintCatalog,
     RecommendationCatalog,
@@ -71,8 +72,10 @@ __all__ = [
     "load_constraints",
     "load_hardware_catalog",
     "load_models_catalog",
+    "load_policies",
     "load_pricing_catalog",
     "load_recommendations",
+    "load_rule_catalogs",
     "load_rules",
     "load_yaml_mapping",
     "snapshot_path",
@@ -104,6 +107,7 @@ _HARDWARE_CATALOG_FILE = "hardware.yaml"
 _PRICING_CATALOG_FILE = "pricing.yaml"
 _CONSTRAINTS_FILE = "constraints.yaml"
 _RECOMMENDATIONS_FILE = "recommendations.yaml"
+_POLICIES_FILE = "policies.yaml"
 
 ModelT = TypeVar("ModelT", bound=BaseModel)
 
@@ -327,6 +331,13 @@ def load_recommendations(root: str | Path | None = None) -> RecommendationCatalo
     return _load_file_model(RecommendationCatalog, path)
 
 
+def load_policies(root: str | Path | None = None) -> PolicyCatalog:
+    """Load the phase 3 strategy policy catalog (strict, versioned)."""
+
+    path = _resolve_root(root) / RULES_DIR / _POLICIES_FILE
+    return _load_file_model(PolicyCatalog, path)
+
+
 def load_rules(root: str | Path | None = None) -> RulesBundle:
     """Load both rule catalogs and validate id uniqueness across them."""
 
@@ -338,6 +349,22 @@ def load_rules(root: str | Path | None = None) -> RulesBundle:
         )
     except ValidationError as exc:
         raise CatalogLoadError(f"{resolved / RULES_DIR}: rules bundle invalid: {exc}") from exc
+
+
+def load_rule_catalogs(root: str | Path | None = None) -> RuleCatalogSet:
+    """Load constraints, recommendations and policies with unique rule ids."""
+
+    resolved = _resolve_root(root)
+    try:
+        return RuleCatalogSet(
+            constraints=load_constraints(resolved),
+            recommendations=load_recommendations(resolved),
+            policies=load_policies(resolved),
+        )
+    except ValidationError as exc:
+        raise CatalogLoadError(
+            f"{resolved / RULES_DIR}: rule catalog set invalid: {exc}"
+        ) from exc
 
 
 # ---------------------------------------------------------------------------

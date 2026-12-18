@@ -1,0 +1,1298 @@
+{
+  "$defs": {
+    "ChunkLengthStats": {
+      "additionalProperties": false,
+      "description": "Chunk length distribution in characters.",
+      "properties": {
+        "min_chars": {
+          "maximum": 1000000000000.0,
+          "minimum": 0.0,
+          "title": "Min Chars",
+          "type": "number"
+        },
+        "p50_chars": {
+          "maximum": 1000000000000.0,
+          "minimum": 0.0,
+          "title": "P50 Chars",
+          "type": "number"
+        },
+        "p90_chars": {
+          "maximum": 1000000000000.0,
+          "minimum": 0.0,
+          "title": "P90 Chars",
+          "type": "number"
+        },
+        "mean_chars": {
+          "maximum": 1000000000000.0,
+          "minimum": 0.0,
+          "title": "Mean Chars",
+          "type": "number"
+        },
+        "max_chars": {
+          "maximum": 1000000000000.0,
+          "minimum": 0.0,
+          "title": "Max Chars",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_chars",
+        "p50_chars",
+        "p90_chars",
+        "mean_chars",
+        "max_chars"
+      ],
+      "title": "ChunkLengthStats",
+      "type": "object"
+    },
+    "ChunkStrategy": {
+      "enum": [
+        "fixed_chars",
+        "paragraph",
+        "recursive_chars",
+        "structure_aware"
+      ],
+      "title": "ChunkStrategy",
+      "type": "string"
+    },
+    "ChunkTrial": {
+      "additionalProperties": false,
+      "description": "Trial chunking outcome on the parsed sample files.",
+      "properties": {
+        "basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "parameters": {
+          "$ref": "#/$defs/ChunkTrialParameters"
+        },
+        "sampled_file_count": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Sampled File Count",
+          "type": "integer"
+        },
+        "total_chunks": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Chunks"
+        },
+        "chunks_per_file_mean": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Chunks Per File Mean"
+        },
+        "length_chars": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChunkLengthStats"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "token_estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TokenEstimate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "basis",
+        "parameters",
+        "sampled_file_count",
+        "total_chunks",
+        "chunks_per_file_mean",
+        "length_chars",
+        "token_estimate"
+      ],
+      "title": "ChunkTrial",
+      "type": "object"
+    },
+    "ChunkTrialParameters": {
+      "additionalProperties": false,
+      "description": "Chunking configuration used for the trial run.",
+      "properties": {
+        "strategy": {
+          "$ref": "#/$defs/ChunkStrategy"
+        },
+        "target_chars": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Target Chars",
+          "type": "integer"
+        },
+        "overlap_chars": {
+          "maximum": 999999,
+          "minimum": 0,
+          "title": "Overlap Chars",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "strategy",
+        "target_chars",
+        "overlap_chars"
+      ],
+      "title": "ChunkTrialParameters",
+      "type": "object"
+    },
+    "Confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "ConfigSnapshot": {
+      "additionalProperties": false,
+      "description": "Analyzer configuration captured with the profile (reproducibility).",
+      "properties": {
+        "config_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Config Version",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "max_scan_entries": {
+          "maximum": 10000000,
+          "minimum": 1,
+          "title": "Max Scan Entries",
+          "type": "integer"
+        },
+        "max_selected_files": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Max Selected Files",
+          "type": "integer"
+        },
+        "max_file_size_bytes": {
+          "maximum": 1000000000000000,
+          "minimum": 1,
+          "title": "Max File Size Bytes",
+          "type": "integer"
+        },
+        "follow_symlinks": {
+          "const": false,
+          "title": "Follow Symlinks",
+          "type": "boolean"
+        },
+        "offline": {
+          "const": true,
+          "title": "Offline",
+          "type": "boolean"
+        },
+        "external_calls_enabled": {
+          "const": false,
+          "title": "External Calls Enabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "config_version",
+        "seed",
+        "max_scan_entries",
+        "max_selected_files",
+        "max_file_size_bytes",
+        "follow_symlinks",
+        "offline",
+        "external_calls_enabled"
+      ],
+      "title": "ConfigSnapshot",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "Sampling coverage backing the extrapolation.",
+      "properties": {
+        "candidate_files": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Candidate Files",
+          "type": "integer"
+        },
+        "sampled_files": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Sampled Files",
+          "type": "integer"
+        },
+        "coverage_ratio": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Coverage Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "candidate_files",
+        "sampled_files",
+        "coverage_ratio"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "Extrapolation": {
+      "additionalProperties": false,
+      "description": "Full-corpus extrapolation formula, parameters, assumptions and confidence.",
+      "properties": {
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        },
+        "expression": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Expression",
+          "type": "string"
+        },
+        "parameters": {
+          "items": {
+            "$ref": "#/$defs/ExtrapolationParameter"
+          },
+          "maxItems": 20,
+          "title": "Parameters",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "formula_id",
+        "formula_version",
+        "expression",
+        "parameters",
+        "assumptions",
+        "coverage",
+        "confidence"
+      ],
+      "title": "Extrapolation",
+      "type": "object"
+    },
+    "ExtrapolationParameter": {
+      "additionalProperties": false,
+      "description": "One named, non-negative parameter used by the extrapolation formula.",
+      "properties": {
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 1000000000000.0,
+          "minimum": 0.0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "maxLength": 20,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit"
+      ],
+      "title": "ExtrapolationParameter",
+      "type": "object"
+    },
+    "FailureReason": {
+      "enum": [
+        "unreadable",
+        "permission_denied",
+        "encrypted",
+        "corrupt",
+        "unsupported_format",
+        "too_large",
+        "parse_timeout",
+        "parser_error",
+        "skipped_by_rule",
+        "other"
+      ],
+      "title": "FailureReason",
+      "type": "string"
+    },
+    "FieldBasis": {
+      "description": "How a metric value was obtained; never defaulted.",
+      "enum": [
+        "measured",
+        "inferred",
+        "unknown"
+      ],
+      "title": "FieldBasis",
+      "type": "string"
+    },
+    "FileFormat": {
+      "enum": [
+        "pdf",
+        "word",
+        "ppt",
+        "excel",
+        "txt_markdown",
+        "html",
+        "image_scan",
+        "email",
+        "other",
+        "unknown"
+      ],
+      "title": "FileFormat",
+      "type": "string"
+    },
+    "FileMetrics": {
+      "additionalProperties": false,
+      "description": "Bounded per-file metrics; every value carries an explicit basis.\n\n``*_basis == unknown`` requires the paired value to be ``null``; a\n``measured`` or ``inferred`` basis requires a non-null value.",
+      "properties": {
+        "page_count_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Page Count"
+        },
+        "sheet_count_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "sheet_count": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sheet Count"
+        },
+        "slide_count_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "slide_count": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Slide Count"
+        },
+        "text_chars_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "text_chars": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text Chars"
+        },
+        "text_density_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "text_density_chars_per_page": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text Density Chars Per Page"
+        },
+        "language_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "language_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LanguageRatio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scan_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "scan_classification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScanClassification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "table_count_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "table_count": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Table Count"
+        },
+        "image_count_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "image_count": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Image Count"
+        },
+        "complex_layout_basis": {
+          "$ref": "#/$defs/FieldBasis"
+        },
+        "has_complex_layout": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Has Complex Layout"
+        }
+      },
+      "required": [
+        "page_count_basis",
+        "page_count",
+        "sheet_count_basis",
+        "sheet_count",
+        "slide_count_basis",
+        "slide_count",
+        "text_chars_basis",
+        "text_chars",
+        "text_density_basis",
+        "text_density_chars_per_page",
+        "language_basis",
+        "language_ratio",
+        "scan_basis",
+        "scan_classification",
+        "table_count_basis",
+        "table_count",
+        "image_count_basis",
+        "image_count",
+        "complex_layout_basis",
+        "has_complex_layout"
+      ],
+      "title": "FileMetrics",
+      "type": "object"
+    },
+    "FileRecord": {
+      "additionalProperties": false,
+      "description": "Bounded statistics for one selected file (no file name or path).",
+      "properties": {
+        "extension": {
+          "maxLength": 16,
+          "minLength": 1,
+          "pattern": "^(?:[a-z0-9][a-z0-9+_-]{0,15}|none)$",
+          "title": "Extension",
+          "type": "string"
+        },
+        "detected_format": {
+          "$ref": "#/$defs/FileFormat"
+        },
+        "size_bytes": {
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "read_status": {
+          "$ref": "#/$defs/ReadStatus"
+        },
+        "failure_reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FailureReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FileMetrics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page_sample": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageSample"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "extension",
+        "detected_format",
+        "size_bytes",
+        "read_status",
+        "failure_reason",
+        "metrics",
+        "page_sample"
+      ],
+      "title": "FileRecord",
+      "type": "object"
+    },
+    "FormatDistributionEntry": {
+      "additionalProperties": false,
+      "description": "One detected format among the selected sample files.",
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/FileFormat"
+        },
+        "file_count": {
+          "maximum": 1000000000000,
+          "minimum": 1,
+          "title": "File Count",
+          "type": "integer"
+        },
+        "total_bytes": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Total Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "format",
+        "file_count",
+        "total_bytes"
+      ],
+      "title": "FormatDistributionEntry",
+      "type": "object"
+    },
+    "IssueSeverity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "blocker"
+      ],
+      "title": "IssueSeverity",
+      "type": "string"
+    },
+    "LanguageRatio": {
+      "additionalProperties": false,
+      "description": "Text-layer share per language family, in percentage points (0-100).",
+      "properties": {
+        "chinese_percent": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Chinese Percent",
+          "type": "number"
+        },
+        "english_percent": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "English Percent",
+          "type": "number"
+        },
+        "other_percent": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Other Percent",
+          "type": "number"
+        }
+      },
+      "required": [
+        "chinese_percent",
+        "english_percent",
+        "other_percent"
+      ],
+      "title": "LanguageRatio",
+      "type": "object"
+    },
+    "Limitation": {
+      "additionalProperties": false,
+      "description": "Known limitation of the analysis or its extrapolation.",
+      "properties": {
+        "code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_]{0,127}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Limitation",
+      "type": "object"
+    },
+    "NotSampledReason": {
+      "enum": [
+        "quota_reached",
+        "stratum_budget",
+        "file_too_large",
+        "unsupported_format",
+        "excluded_by_rule",
+        "random_not_selected",
+        "unreadable_metadata",
+        "other"
+      ],
+      "title": "NotSampledReason",
+      "type": "string"
+    },
+    "PageSample": {
+      "additionalProperties": false,
+      "description": "Long-document page sampling positions (1-based, strictly ascending).",
+      "properties": {
+        "strategy": {
+          "$ref": "#/$defs/PageSamplingStrategy"
+        },
+        "positions": {
+          "items": {
+            "maximum": 1000000000000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Positions",
+          "type": "array"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Seed"
+        }
+      },
+      "required": [
+        "strategy",
+        "positions",
+        "seed"
+      ],
+      "title": "PageSample",
+      "type": "object"
+    },
+    "PageSamplingStrategy": {
+      "enum": [
+        "all_pages",
+        "evenly_spaced",
+        "head_middle_tail",
+        "seeded_random"
+      ],
+      "title": "PageSamplingStrategy",
+      "type": "string"
+    },
+    "ProfileCounts": {
+      "additionalProperties": false,
+      "description": "Discovered/selected/succeeded/failed/skipped file counts.",
+      "properties": {
+        "discovered": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Discovered",
+          "type": "integer"
+        },
+        "selected": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Selected",
+          "type": "integer"
+        },
+        "succeeded": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Succeeded",
+          "type": "integer"
+        },
+        "failed": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Failed",
+          "type": "integer"
+        },
+        "skipped": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Skipped",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "discovered",
+        "selected",
+        "succeeded",
+        "failed",
+        "skipped"
+      ],
+      "title": "ProfileCounts",
+      "type": "object"
+    },
+    "ProfileEnvelope": {
+      "additionalProperties": false,
+      "description": "Envelope shared by every generated profile.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "analysis_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "trace_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "Created At",
+          "type": "string"
+        },
+        "tool_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Tool Version",
+          "type": "string"
+        },
+        "config_snapshot": {
+          "$ref": "#/$defs/ConfigSnapshot"
+        }
+      },
+      "required": [
+        "schema_version",
+        "analysis_id",
+        "trace_id",
+        "created_at",
+        "tool_version",
+        "config_snapshot"
+      ],
+      "title": "ProfileEnvelope",
+      "type": "object"
+    },
+    "ProfileWarning": {
+      "additionalProperties": false,
+      "description": "Non-fatal warning raised while analyzing the sample.",
+      "properties": {
+        "code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_]{0,127}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/IssueSeverity"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "severity"
+      ],
+      "title": "ProfileWarning",
+      "type": "object"
+    },
+    "ReadStatus": {
+      "enum": [
+        "parsed",
+        "failed",
+        "skipped"
+      ],
+      "title": "ReadStatus",
+      "type": "string"
+    },
+    "SampleDescriptor": {
+      "additionalProperties": false,
+      "description": "What the sample represents and how it was chosen.\n\n``source_label`` is a sanitized, human-readable label such as\n``\"docs_kb\"`` or ``\"shared_drive\"``; it must never be a full path.",
+      "properties": {
+        "source_mode": {
+          "$ref": "#/$defs/SampleSourceMode"
+        },
+        "source_label": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[^\\s/\\\\:*?\"<>|][^/\\\\:*?\"<>|\\r\\n\\t]{0,63}$",
+          "title": "Source Label",
+          "type": "string"
+        },
+        "representativeness": {
+          "$ref": "#/$defs/SampleRepresentativeness"
+        },
+        "selection_method": {
+          "$ref": "#/$defs/SampleSelectionMethod"
+        },
+        "read_only": {
+          "const": true,
+          "title": "Read Only",
+          "type": "boolean"
+        },
+        "include_subdirectories": {
+          "title": "Include Subdirectories",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_mode",
+        "source_label",
+        "representativeness",
+        "selection_method",
+        "read_only",
+        "include_subdirectories"
+      ],
+      "title": "SampleDescriptor",
+      "type": "object"
+    },
+    "SampleRepresentativeness": {
+      "enum": [
+        "covers_main_types",
+        "partial_types",
+        "temporary_sample",
+        "unknown"
+      ],
+      "title": "SampleRepresentativeness",
+      "type": "string"
+    },
+    "SampleSelectionMethod": {
+      "enum": [
+        "enterprise_selected",
+        "stratified_sampling",
+        "full_small_directory"
+      ],
+      "title": "SampleSelectionMethod",
+      "type": "string"
+    },
+    "SampleSourceMode": {
+      "enum": [
+        "files",
+        "directory"
+      ],
+      "title": "SampleSourceMode",
+      "type": "string"
+    },
+    "SamplingDesign": {
+      "additionalProperties": false,
+      "description": "Stratified sampling design, candidate totals and seed.",
+      "properties": {
+        "candidate_total": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Candidate Total",
+          "type": "integer"
+        },
+        "sampled_total": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Sampled Total",
+          "type": "integer"
+        },
+        "not_sampled_total": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Not Sampled Total",
+          "type": "integer"
+        },
+        "not_sampled_reasons": {
+          "items": {
+            "$ref": "#/$defs/NotSampledReason"
+          },
+          "maxItems": 12,
+          "title": "Not Sampled Reasons",
+          "type": "array"
+        },
+        "strata": {
+          "items": {
+            "$ref": "#/$defs/SamplingStratum"
+          },
+          "maxItems": 50,
+          "title": "Strata",
+          "type": "array"
+        },
+        "stratification_keys": {
+          "items": {
+            "$ref": "#/$defs/StratificationKey"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Stratification Keys",
+          "type": "array"
+        },
+        "seed": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "candidate_total",
+        "sampled_total",
+        "not_sampled_total",
+        "not_sampled_reasons",
+        "strata",
+        "stratification_keys",
+        "seed"
+      ],
+      "title": "SamplingDesign",
+      "type": "object"
+    },
+    "SamplingStratum": {
+      "additionalProperties": false,
+      "description": "One stratum of the candidate population and its selection outcome.",
+      "properties": {
+        "stratum_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9_.:-]{0,63}$",
+          "title": "Stratum Id",
+          "type": "string"
+        },
+        "stratum_label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\s/\\\\:*?\"<>|][^/\\\\:*?\"<>|\\r\\n\\t]{0,79}$",
+          "title": "Stratum Label",
+          "type": "string"
+        },
+        "candidate_count": {
+          "maximum": 1000000000000,
+          "minimum": 1,
+          "title": "Candidate Count",
+          "type": "integer"
+        },
+        "sampled_count": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Sampled Count",
+          "type": "integer"
+        },
+        "not_sampled_count": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Not Sampled Count",
+          "type": "integer"
+        },
+        "not_sampled_reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NotSampledReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "stratum_id",
+        "stratum_label",
+        "candidate_count",
+        "sampled_count",
+        "not_sampled_count",
+        "not_sampled_reason"
+      ],
+      "title": "SamplingStratum",
+      "type": "object"
+    },
+    "ScanClassification": {
+      "enum": [
+        "text_based",
+        "scanned",
+        "image_based",
+        "mixed"
+      ],
+      "title": "ScanClassification",
+      "type": "string"
+    },
+    "StratificationKey": {
+      "enum": [
+        "extension",
+        "size_bucket",
+        "detected_format",
+        "other"
+      ],
+      "title": "StratificationKey",
+      "type": "string"
+    },
+    "TokenEstimate": {
+      "additionalProperties": false,
+      "description": "Token estimate with explicit interval and estimator parameters.",
+      "properties": {
+        "estimator": {
+          "$ref": "#/$defs/TokenEstimator"
+        },
+        "chinese_chars_per_token": {
+          "maximum": 10.0,
+          "minimum": 0.1,
+          "title": "Chinese Chars Per Token",
+          "type": "number"
+        },
+        "english_chars_per_token": {
+          "maximum": 20.0,
+          "minimum": 0.1,
+          "title": "English Chars Per Token",
+          "type": "number"
+        },
+        "total_tokens_lower": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Total Tokens Lower",
+          "type": "integer"
+        },
+        "total_tokens_estimate": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Total Tokens Estimate",
+          "type": "integer"
+        },
+        "total_tokens_upper": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Total Tokens Upper",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "estimator",
+        "chinese_chars_per_token",
+        "english_chars_per_token",
+        "total_tokens_lower",
+        "total_tokens_estimate",
+        "total_tokens_upper"
+      ],
+      "title": "TokenEstimate",
+      "type": "object"
+    },
+    "TokenEstimator": {
+      "enum": [
+        "heuristic_chars_per_token"
+      ],
+      "title": "TokenEstimator",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Stage-5 local document analyzer profile (bounded aggregate statistics, no raw text/raw chunk content/full paths/secrets). Generated from the runtime Pydantic models in app/schemas/document_profile.py; do not edit by hand.",
+  "properties": {
+    "envelope": {
+      "$ref": "#/$defs/ProfileEnvelope"
+    },
+    "sample": {
+      "$ref": "#/$defs/SampleDescriptor"
+    },
+    "counts": {
+      "$ref": "#/$defs/ProfileCounts"
+    },
+    "format_distribution": {
+      "items": {
+        "$ref": "#/$defs/FormatDistributionEntry"
+      },
+      "maxItems": 10,
+      "title": "Format Distribution",
+      "type": "array"
+    },
+    "sampling": {
+      "$ref": "#/$defs/SamplingDesign"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/FileRecord"
+      },
+      "maxItems": 500,
+      "title": "Files",
+      "type": "array"
+    },
+    "chunk_trial": {
+      "$ref": "#/$defs/ChunkTrial"
+    },
+    "extrapolation": {
+      "$ref": "#/$defs/Extrapolation"
+    },
+    "limitations": {
+      "items": {
+        "$ref": "#/$defs/Limitation"
+      },
+      "maxItems": 50,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/ProfileWarning"
+      },
+      "maxItems": 50,
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "envelope",
+    "sample",
+    "counts",
+    "format_distribution",
+    "sampling",
+    "files",
+    "chunk_trial",
+    "extrapolation",
+    "limitations",
+    "warnings"
+  ],
+  "title": "DocumentProfile",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rag-planner.local/contracts/document_profile.schema.json",
+  "x-schema-version": "1.0.0",
+  "x-semantics": {
+    "privacy": "Aggregate counts, enum classifications and sanitized labels only. No document text, no chunk text, no secrets and no full local paths. sample.source_label is a label without path separators or '..' segments and without secret-like words. stratum_label is also checked for path separators and '..' segments.",
+    "field_basis": "Every metric is paired with an explicit *_basis marker (measured/inferred/unknown). unknown requires the value to be null; measured/inferred requires a value. Unknown is never silently treated as zero. ChunkTrial.basis governs total_chunks, chunks_per_file_mean, length_chars and token_estimate together.",
+    "counts": "counts.selected == counts.succeeded + counts.failed + counts.skipped; counts.selected <= counts.discovered; len(files) == counts.selected; counts.discovered <= config_snapshot.max_scan_entries; counts.selected <= config_snapshot.max_selected_files. skipped files (unsupported/too_large/skipped_by_rule) are not counted as failed.",
+    "format_distribution": "Distribution over the selected sample files only (scope=selected). Entries have unique formats; file_count sums to counts.selected; total_bytes sums to the size_bytes of all files records.",
+    "sampling": "sampling.sampled_total == counts.selected; sampling.candidate_total <= counts.discovered; sampling.not_sampled_total == candidate_total - sampled_total; stratum counts sum to the totals and each stratum's not_sampled_count equals candidate_count - sampled_count with a reason when positive. sampling.seed == envelope.config_snapshot.seed. not_sampled_reasons is non-empty iff not_sampled_total > 0. Strata are required when candidate_total > 0.",
+    "local_only": "follow_symlinks=false, offline=true, external_calls_enabled=false, read_only=true. The analyzer makes no network calls.",
+    "page_sampling": "page_sample.positions are 1-based, strictly ascending and bounded to 50 entries; the last position must not exceed page_count. all_pages requires the complete 1..page_count sequence and page_count <= 50. seeded_random requires seed; other strategies require seed=null. Only paginated formats (pdf/word/ppt/image_scan) may carry page_sample.",
+    "chunk_trial": "parameters.overlap_chars < target_chars. For non-unknown basis: sampled_file_count >= 1 and <= counts.succeeded; total_chunks, chunks_per_file_mean and token_estimate are required; chunks_per_file_mean equals total_chunks / sampled_file_count (absolute tolerance 0.01). If total_chunks == 0, length_chars is null and all token bounds are 0; otherwise length_chars is required with min <= p50 <= p90 <= max and mean within [min, max]. Token interval requires lower <= estimate <= upper.",
+    "extrapolation": "formula_id/formula_version/expression identify the formula; parameters are unique named non-negative constants; assumptions are unique text lines. coverage matches sampling totals and coverage_ratio equals sampled_files/candidate_files (0 when candidate_files == 0, absolute tolerance 0.001). Confidence rules: low when no files were selected/analyzed, when representativeness is temporary_sample or unknown, or when failures exceed successes; at most medium for partial_types and never high with fewer than 5 sampled files or when failures exceed successes. Limitations/warnings are bounded and use stable snake_case codes.",
+    "json_schema_scope": "The JSON Schema expresses structural constraints (types, enums, bounds, patterns, list/property limits, required fields). Cross-field invariants listed here are enforced by the runtime Pydantic models and app.core.document_profile_validation; they are not expressible in JSON Schema 2020-12.",
+    "compatibility_mapping": "to_analysis_result_summary(profile) -> existing AnalysisResultSummary: file_formats from format_distribution; languages is the union of per-file classifications (>=20% Chinese and >=20% English -> chinese_english_mixed); scan_ratio is scanned_or_image_based / parsed files with known scan classification (mixed not counted); table_ratio is files with table_count>0 / parsed files with known table_count; page_count is the sum of known page counts as a known range; text_density_chars_per_page is total known text_chars / total known pages (pages>0); failed_file_count is counts.failed (skipped excluded). Fields without enough known data map to null, never to zero."
+  }
+}

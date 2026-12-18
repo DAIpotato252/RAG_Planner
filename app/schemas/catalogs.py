@@ -21,6 +21,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import (
     BeforeValidator,
+    ConfigDict,
     Field,
     StringConstraints,
     field_validator,
@@ -52,6 +53,7 @@ __all__ = [
     "CatalogBase",
     "CatalogItemEnvelope",
     "CatalogSnapshot",
+    "CatalogTaxInclusion",
     "HardwareCatalog",
     "HardwareCatalogItem",
     "HardwareSpecs",
@@ -62,7 +64,9 @@ __all__ = [
     "ModelCatalog",
     "ModelCatalogItem",
     "ModelType",
+    "PriceKind",
     "PriceRange",
+    "PricingCostType",
     "PricingCatalog",
     "PricingCatalogItem",
     "Semver",
@@ -123,6 +127,8 @@ ShortLabel = non_blank_text(120)
 class UnknownableText(StrictModel):
     """Text value that is either known (non-blank) or explicitly unknown."""
 
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
     status: ValueStatus
     value: Annotated[str, StringConstraints(min_length=1, max_length=500)] | None = None
 
@@ -140,6 +146,8 @@ class UnknownableText(StrictModel):
 class UnknownableInt(StrictModel):
     """Non-negative integer that is either known or explicitly unknown."""
 
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
     status: ValueStatus
     value: Annotated[StrictInt, Field(ge=0)] | None = None
 
@@ -155,6 +163,8 @@ class UnknownableInt(StrictModel):
 
 class UnknownableNumber(StrictModel):
     """Non-negative number that is either known or explicitly unknown."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
 
     status: ValueStatus
     value: Annotated[FiniteNumber, Field(ge=0)] | None = None
@@ -193,6 +203,8 @@ class PriceRange(StrictModel):
     unknown.
     """
 
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
     status: ValueStatus
     lower: Annotated[FiniteNumber, Field(ge=0)] | None = None
     upper: Annotated[FiniteNumber, Field(ge=0)] | None = None
@@ -217,6 +229,8 @@ class PriceRange(StrictModel):
 # ---------------------------------------------------------------------------
 class CatalogItemEnvelope(StrictModel):
     """Versioned item envelope shared by all catalog item kinds."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
 
     id: ItemId
     version: Semver
@@ -316,6 +330,8 @@ class HardwareType(str, Enum):
 class HardwareSpecs(StrictModel):
     """Hardware specifications; every unsourced number is explicitly unknown."""
 
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
     cpu_cores: UnknownableInt = Field(default_factory=_unknown_int)
     memory_gb: UnknownableNumber = Field(default_factory=_unknown_number)
     gpu_memory_gb: UnknownableNumber = Field(default_factory=_unknown_number)
@@ -330,6 +346,42 @@ class HardwareCatalogItem(CatalogItemEnvelope):
     specs: HardwareSpecs
 
 
+class PricingCostType(str, Enum):
+    """Business meaning of a price row (phase-6 cost catalog extension)."""
+
+    ONE_TIME_HARDWARE = "one_time_hardware"
+    ONE_TIME_CONSTRUCTION = "one_time_construction"
+    CLOUD_COMPUTE = "cloud_compute"
+    CLOUD_STORAGE = "cloud_storage"
+    CLOUD_NETWORK = "cloud_network"
+    MODEL_API_INPUT_TOKENS = "model_api_input_tokens"
+    MODEL_API_OUTPUT_TOKENS = "model_api_output_tokens"
+    MODEL_API_CACHED_INPUT_TOKENS = "model_api_cached_input_tokens"
+    RETRIEVAL = "retrieval"
+    OPERATIONS = "operations"
+    MONITORING = "monitoring"
+    ENERGY = "energy"
+    OTHER = "other"
+
+
+class PriceKind(str, Enum):
+    """Whether a price is a new purchase, an opportunity cost or a service fee."""
+
+    PURCHASE = "purchase"
+    OPPORTUNITY_COST = "opportunity_cost"
+    CLOUD_RECURRING = "cloud_recurring"
+    API_USAGE = "api_usage"
+    OTHER = "other"
+
+
+class CatalogTaxInclusion(str, Enum):
+    """Tax basis declared by a pricing catalog row."""
+
+    INCLUDED = "included"
+    EXCLUDED = "excluded"
+    UNKNOWN = "unknown"
+
+
 class PricingCatalogItem(CatalogItemEnvelope):
     """A price row; the amount is ``PriceRange`` and currency/unit are explicit.
 
@@ -337,9 +389,21 @@ class PricingCatalogItem(CatalogItemEnvelope):
     ``currency_code``) and a non-``unknown`` ``price_unit``.  Unknown prices
     keep the currency/unit metadata that the source does provide and must not
     turn the amount into numeric zero.
+
+    Phase-6 optional metadata (all default to ``None`` so existing catalogs and
+    snapshots stay byte-for-byte compatible): ``cost_type`` and ``price_kind``
+    classify the price, ``tax_inclusion`` records the tax basis and
+    ``published_date`` / ``retrieved_date`` record when the price was published
+    and fetched.  ``effective_date``, ``source_url``, ``region``, ``version``
+    and ``currency`` remain on the shared envelope.
     """
 
     price: PriceRange
+    cost_type: PricingCostType | None = None
+    price_kind: PriceKind | None = None
+    tax_inclusion: CatalogTaxInclusion | None = None
+    published_date: IsoDate | None = None
+    retrieved_date: IsoDate | None = None
 
     @model_validator(mode="after")
     def _consistent_currency(self) -> "PricingCatalogItem":
@@ -355,6 +419,8 @@ class PricingCatalogItem(CatalogItemEnvelope):
 # Catalog containers
 # ---------------------------------------------------------------------------
 class CatalogBase(StrictModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
     schema_version: Literal["1.0.0"]
     catalog_version: Semver
     created_at: UtcDatetime

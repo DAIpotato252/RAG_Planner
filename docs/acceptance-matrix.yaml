@@ -1,0 +1,2668 @@
+"matrix_version": "1.1.0"
+"project": "RAG_Planner"
+"stage": 8
+"title": "首版验收矩阵、需求追溯与阶段 8 回填结果"
+"generated_at": "2026-12-16"
+"generated_by": "docs（验收矩阵与交付文档工程师）"
+"scope_statement": |-
+   本文件是阶段 8 首版验收矩阵、需求追溯与回填结果。t1 建立 61 条基线条目与 6 项 not_applicable 候选；t8 依据 t2/t3/t4/t5/t6/t11/t12 及 t8 复跑的可复现证据回填 actual_result、evidence、status、owner_role、notes 与 follow_up_issue_ids。严格区分系统验证事实、企业声明、估算、样本实测、PoC 实测与人工审核结论；系统不得自行宣称合规、认证、数据一定安全、性能一定满足生产或推荐即采购决策；不得伪造签名或批准记录。6 项 not_applicable 候选均保持 pending_user_confirmation、user_confirmed=false，未擅自生效；4 项人工确认（ACC-INPUT-007、ACC-COMP-001/002/003）保持 pending；真实企业试点、外部服务对接与真实浏览器检查等未开展事项按 blocked/pending 如实记录。t15 按 t10 独立复核（verdict=needs_revision；证据 docs/evidence/independent-review.md）修订文档一致性并重生成摘要：t9 三份文档已生成（acceptance-report.md 413 行、human-acceptance-checklist.md 162 行、next-iteration-backlog.md 158 行）；t16 第二轮独立复核仍为 needs_revision（IR-05 发布摘要自引用、IR-06 收口轮次表述）；t17 定稿并冻结 README.md（sha256 e76b11d63ebea348da8dc6e80f84a609f7b36c56e007983fc526f8f68a9959e7，docs/ 不计入 release_input_digest）；t18 在 README 冻结后重跑发布验证（generated_at 2026-12-16T08:03:51.838239+00:00、verdict=pass、37/37、release_input_digest sha256:53ce0fdb96689f65e1135f872c94eb5dfb3efae8a7b72d25d945dd27cec8a8b0、干净副本 279 文件、全量 2118 passed/167.66s）；t19 将 t18 新摘要同步到 docs 并修正 IR-06 表述（未改 README）。t20 第 3 轮独立复核 verdict=pass（IR-05、IR-06 关闭，证据 docs/evidence/independent-review.md 复核第 3 轮记录）；t14 据此收口：ACC-OPS-005 依据 t20 复核记录、t9 文档（413/162/158 行）与 t10/t16/t20 复核历史改为 passed，DOC-BLOCK-01 标记为已关闭（IR-01~IR-06 已处置；IR-04 根目录未跟踪探针输出已由 captain 删除）；最终 61 项 = 55 passed / 5 pending / 1 blocked（仅 ACC-OPS-002，RC-BLOCK-01/02 保持 blocked）/ 0 failed / 0 not_applicable；4 项人工确认与 6 项 NA 候选状态不变；OBS-REL-03 补记 t10 两次全量 2118 passed（162.50s/159.15s）未复现；OBS-DIGEST-01 已由 t13 刷新关闭并在 t18 重跑后保持关闭（当前摘要以 docs/evidence/release-candidate-run.json 为准）。
+"usage_for_stage8": |-
+  回填条目时：保持 id 与 requirement_source 不变；填写 actual_result（写事实与数值，不写结论口号）、evidence.location、 evidence.test_run_id、evidence.trace_id、status；失败项写明失败原因与复现命令并保留 failed，不得改为 not_applicable 或删除；not_applicable 必须由用户确认后在条目上记录 user_confirmed: true 与用户确认来源， 未确认前保持 pending/blocked。人工确认项只能由对应人工角色填写，系统不得代签。
+"baseline":
+  "app_version": "0.1.0"
+  "schema_version": "1.0.0"
+  "git_commit": "521e548"
+  "python": "3.12.1"
+  "test_baseline": "README 记录阶段 7 全量 2015 passed，1 warning；阶段 8 以实际运行结果为准重新记录。"
+  "workspace_note": "工作区含阶段 3–7 未提交增量；具体提交/文件摘要由阶段 8 release 任务记录在 docs/release-candidate.md。"
+"status_legend":
+  "pending": "未执行、待执行或待人工确认；初始状态。"
+  "passed": "有可复现证据证明预期结果成立；人工确认项仅指人工角色已实际签认。"
+  "failed": "执行结果不满足预期；保留失败事实与复现方式，不得改写为 not_applicable。"
+  "blocked": "因环境、依赖、授权或待确认事项暂时无法执行；写明阻塞原因与解除条件。"
+  "not_applicable": "经用户确认不适用；必须写明理由与用户确认来源，未确认前不得使用。"
+"acceptance_type_legend":
+  "automated_test": "自动测试：可用 pytest 或脚本在离线环境复现。"
+  "manual_check": "真机检查：需人工在真实浏览器/干净环境按步骤检查并记录观察事实。"
+  "human_confirmation": "人工确认：需企业业务/数据负责人、安全/法务或试点用户等人工角色确认或签认。"
+"evidence_class_legend":
+  "system_verified": "系统可自动验证的事实。"
+  "enterprise_declaration": "企业提供的声明或确认，不由系统验证为事实。"
+  "estimate": "估算值（区间、假设、来源）。"
+  "sample_measured": "样本实测值。"
+  "poc_measured": "PoC 实测值。"
+  "human_review": "人工审核结论（需人工角色签认）。"
+"categories":
+  - "id": "input_wizard_snapshot"
+    "name": "企业输入、八步向导与不可变快照"
+  - "id": "constraints_unknown"
+    "name": "硬约束与 unknown"
+  - "id": "tiers_no_solution"
+    "name": "三档方案及无合适方案"
+  - "id": "workload_document_cost_scoring"
+    "name": "负载、文档分析、成本与评分"
+  - "id": "report_export"
+    "name": "HTML / JSON 报告"
+  - "id": "poc_calibration"
+    "name": "PoC 与校准"
+  - "id": "privacy_security_abnormal"
+    "name": "权限 / 隐私 / 安全 / 异常"
+  - "id": "reproducibility_ops"
+    "name": "可复现性、安装部署与操作说明"
+  - "id": "compliance_human_confirmation"
+    "name": "合规边界与人工确认"
+"not_applicable_candidates":
+  - "id": "NA-001"
+    "title": "可选大模型解释器（超时/不可用降级、解释文本生成）"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 6（可选接入大模型解释器；大模型不可用不影响主流程）"
+        "lines": "598-600"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项"
+        "lines": "980-987"
+    "proposed_status": "not_applicable"
+    "rationale": |-
+      当前代码未实现大模型解释器（README 11 明确列为未实现项），无超时/不可用降级对象；开发计划同时要求大模型不可用 不影响主流程。可验证的替代事实是“无隐藏 LLM 调用、默认零外调”，已分别列入 ACC-COMP-005 与 ACC-SEC-010 / ACC-POC-004。是否将该功能验收标为 not_applicable 需用户确认。
+    "linked_matrix_ids":
+      - "ACC-COMP-005"
+      - "ACC-SEC-010"
+    "status": "pending_user_confirmation"
+    "user_confirmed": false
+    "owner_role": "用户 / 产品负责人（待确认）；企业安全与法务可提供意见"
+    "notes": |-
+      候选，未生效，保持 pending_user_confirmation / user_confirmed=false。阶段 8 回填后：关联条目仅回填系统可验证事实；相关不适用部分保持待用户确认，不按 not_applicable 或已通过处理。
+  - "id": "NA-002"
+    "title": "外部 OCR 服务的授权边界与调用路径"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.3 本地文档分析器"
+        "lines": "205-230"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项"
+        "lines": "980-987"
+    "proposed_status": "not_applicable"
+    "rationale": |-
+      首版架构不执行 OCR，代码中无外部 OCR 组件或调用路径；扫描件在文档分析器中保持未知/无法解析并计数，不按 0 处理。 可验证的替代事实是“不调用外部 OCR、扫描件不被当成 0 页”已列入 ACC-CALC-003 与 ACC-SEC-005。是否标为 not_applicable 需用户确认。
+    "linked_matrix_ids":
+      - "ACC-SEC-005"
+      - "ACC-CALC-003"
+    "status": "pending_user_confirmation"
+    "user_confirmed": false
+    "owner_role": "用户 / 产品负责人（待确认）"
+    "notes": |-
+      候选，未生效，保持 pending_user_confirmation / user_confirmed=false。阶段 8 回填后：关联条目仅回填系统可验证事实；相关不适用部分保持待用户确认，不按 not_applicable 或已通过处理。
+  - "id": "NA-003"
+    "title": "外部监控 / 审计服务的外发组件"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "proposed_status": "not_applicable"
+    "rationale": |-
+      首版为本地单机应用，无外部监控、APM 或审计服务外发组件；审计/追踪数据落本机 SQLite 与本地日志。规划中存在 “模型输出是否允许出域”等企业字段，但系统不发送数据。可验证事实“无外部监控外发、日志最小化”已列入 ACC-SEC-001、ACC-SEC-002 与 ACC-SEC-005。是否标为 not_applicable 需用户确认。
+    "linked_matrix_ids":
+      - "ACC-SEC-012"
+      - "ACC-SEC-001"
+      - "ACC-SEC-002"
+    "status": "pending_user_confirmation"
+    "user_confirmed": false
+    "owner_role": "用户 / 产品负责人（待确认）"
+    "notes": |-
+      候选，未生效，保持 pending_user_confirmation / user_confirmed=false。阶段 8 回填后：关联条目仅回填系统可验证事实；相关不适用部分保持待用户确认，不按 not_applicable 或已通过处理。
+  - "id": "NA-004"
+    "title": "生产权限系统实时同步、在线持续评估平台、自治 Agent、跨系统自动写操作"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "15.4 对版本的影响（若纳入）"
+        "lines": "776-781"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "13. 后续版本路线"
+        "lines": "707-728"
+    "proposed_status": "not_applicable"
+    "rationale": |-
+      首版非目标明确排除生产权限系统深度集成、在线持续评估平台、自治 Agent 与跨系统自动写操作，代码中无对应实现。 可验证的替代事实“未越过非目标边界、无自动写操作”已列入 ACC-COMP-004。是否标为 not_applicable 需用户确认。
+    "linked_matrix_ids":
+      - "ACC-COMP-004"
+    "status": "pending_user_confirmation"
+    "user_confirmed": false
+    "owner_role": "用户 / 产品负责人（待确认）"
+    "notes": |-
+      候选，未生效，保持 pending_user_confirmation / user_confirmed=false。阶段 8 回填后：关联条目仅回填系统可验证事实；相关不适用部分保持待用户确认，不按 not_applicable 或已通过处理。
+  - "id": "NA-005"
+    "title": "接入真实外部服务的 PoC 真实探针（ExternalRealAdapter 实测）"
+    "requirement_source":
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项（阶段 7 扩展边界）"
+        "lines": "998-1005"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+    "proposed_status": "not_applicable"
+    "rationale": |-
+      阶段 8 验收约束为离线、脱敏、不访问外部服务；ExternalRealAdapter 默认禁用，真实外部探针需要外部服务授权与用户 明确批准，不能在离线验收中启用。可验证的替代事实“默认禁用与未授权 fail-closed、零外调”已列入 ACC-POC-004 与 ACC-SEC-001。是否将真实外部探针实测标为 not_applicable（或另立带授权的后续任务）需用户确认。
+    "linked_matrix_ids":
+      - "ACC-POC-004"
+      - "ACC-SEC-001"
+    "status": "pending_user_confirmation"
+    "user_confirmed": false
+    "owner_role": "用户 / 产品负责人（待确认）；企业安全负责人可提供意见"
+    "notes": |-
+      候选，未生效，保持 pending_user_confirmation / user_confirmed=false。阶段 8 回填后：关联条目仅回填系统可验证事实；相关不适用部分保持待用户确认，不按 not_applicable 或已通过处理。
+  - "id": "NA-006"
+    "title": "真实 GPU / 生产负载压测与精确延迟、成本实测"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项"
+        "lines": "980-987"
+    "proposed_status": "not_applicable"
+    "rationale": |-
+      首版不追求未实测精确延迟，且 README 11 明确自动压测未实现；阶段 8 离线环境无真实 GPU 与生产负载。可验证的替代 事实“PoC 协议/模拟器/外部导入的校准边界、估算与实测区分”已列入 ACC-POC-001 至 ACC-POC-005。是否标为 not_applicable 需用户确认。
+    "linked_matrix_ids":
+      - "ACC-POC-001"
+      - "ACC-COMP-004"
+    "status": "pending_user_confirmation"
+    "user_confirmed": false
+    "owner_role": "用户 / 产品负责人（待确认）"
+    "notes": |-
+      候选，未生效，保持 pending_user_confirmation / user_confirmed=false。阶段 8 回填后：关联条目仅回填系统可验证事实；相关不适用部分保持待用户确认，不按 not_applicable 或已通过处理。
+"items":
+  - "id": "ACC-INPUT-001"
+    "category": "input_wizard_snapshot"
+    "title": "八步向导正常路径：填写→保存/恢复草稿→提交不可变快照→推荐展示"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.1 引导式业务表单"
+        "lines": "154-181"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.9 第 8 步：输入确认与生成方案"
+        "lines": "930-940"
+      - "document": "README.md"
+        "section": "4.6 八步向导：草稿 → 不可变快照 → 负载换算 → 推荐（阶段 4）"
+        "lines": "261-314"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；使用临时 SQLite 与临时 FastAPI 测试宿主（tmp_path），不访问外部网络。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/e2e/test_wizard_integration.py tests/e2e/test_wizard_pages.py -q
+    "steps":
+      - "新建草稿并按八步填写必填字段，保存后重新读取草稿。"
+      - "提交草稿生成不可变 CompanyProfile 快照，并读取绑定该快照的推荐。"
+    "expected_result": |-
+      草稿可保存与恢复；提交后生成不可变快照，同一 trace_id 重复提交返回 409 且不覆盖旧快照；推荐绑定 snapshot_trace_id、 规则/目录/负载版本与 stale 标志；全流程无外部调用。
+    "actual_result": |-
+      passed：t5 演练 1 完成草稿→快照→推荐→报告→子进程复算全链路；t8 复跑安全/演练/可靠性 103 passed（28.61s）；t18 在 README 冻结后干净副本全量 2118 passed（279 文件，167.66s；t13 278 文件/183.33s 与 t6 首轮 188.87s 为历史）。
+    "evidence":
+      "location": |-
+        tests/drills/test_pilot_drills.py（DRILL1）；tests/e2e/test_wizard_integration.py；tests/e2e/test_wizard_pages.py；docs/evidence/e2e-drills.md §3.1；docs/evidence/release-candidate.md §4.3
+      "test_run_id": "t5-20261216-drills-5; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": |-
+        draft_id=wizd_4661400fa72a542d7eee55b70c8d7992; snapshot_v2=wiz_4661400fa72a542d7eee55b70c8d7992_r3; analysis_trace_id=trace-fe4e77035912dcf1; report=report_73dc48c5749c62a1e413ef5006a57969
+    "status": "passed"
+    "owner_role": "端到端演练测试执行（t5）；docs 回填汇总；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "内部脱敏演练事实，不等同企业正式验收；真实企业试点待授权（PILOT-BLOCK-01）。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-INPUT-002"
+    "category": "input_wizard_snapshot"
+    "title": "三态（true/false/unknown）与缺失显式状态，不静默补 false/0"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.1.1 输入三态、缺省与矛盾处理"
+        "lines": "54-66"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.1 数据与隐私边界"
+        "lines": "787-800"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；CompanyProfile 契约与向导存储测试夹具可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/contracts/test_company_profile_assessment.py tests/unit/test_wizard_store.py tests/e2e/test_wizard_api.py -q
+    "steps":
+      - "分别以 true / false / unknown / 缺失字段提交画像评估与草稿保存。"
+      - "读取保存结果与评估 assessment，检查 unknown_fields、required_confirmations、warnings。"
+    "expected_result": |-
+      true/false/unknown 三态原样保留并可追溯；缺失字段表现为显式缺失/unknown，不被静默补成 false 或 0； unknown 进入 unknown_fields 并可能产生 required_confirmations；未确认前不得当作允许或已满足。
+    "actual_result": |-
+      passed：三态/显式缺失/unknown_fields 与 required_confirmations 经契约与向导单测、API 测试验证；演练 2 验证出域 unknown 进入待确认分支且不当作允许。
+    "evidence":
+      "location": |-
+        tests/contracts/test_company_profile_assessment.py；tests/unit/test_wizard_store.py；tests/e2e/test_wizard_api.py；docs/evidence/e2e-drills.md §3.2；docs/evidence/privacy-boundary.md §1.1
+      "test_run_id": "t6-20261216-clean-2118; t5-20261216-drills-5"
+      "trace_id": |-
+        privacy-unknown-branch-e2e-001; draft_id=wizd_b0c1e0efa11308d541cc7822dcfc7fb8; snapshot_v2=wiz_b0c1e0efa11308d541cc7822dcfc7fb8_r2
+    "status": "passed"
+    "owner_role": "输入/向导测试执行；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "输入三态与出域 unknown 是两层对象：前者由契约/向导测试覆盖，后者由 t2 与演练 2 覆盖；未确认前不视作允许。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-INPUT-003"
+    "category": "input_wizard_snapshot"
+    "title": "矛盾输入硬冲突阻断推荐，且不生成有效推荐"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.1.1 输入三态、缺省与矛盾处理"
+        "lines": "54-66"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "README.md"
+        "section": "5. API 概览（接口行为）"
+        "lines": "585-595"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；可构造硬冲突画像（例如数据边界不允许但部署方式选择公共模型 API）。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/e2e/test_wizard_integration.py tests/e2e/test_recommendations_api.py tests/cases/test_recommendation_flow.py -q
+    "steps":
+      - "提交含硬冲突的画像，确认分别返回 ready 与 blocked 两种 assessment。"
+      - "以 blocked 快照 trace_id 请求生成推荐，检查响应与数据库无有效推荐。"
+    "expected_result": |-
+      硬冲突在 assessment.hard_conflicts 中明确列出，status=blocked；blocked 快照仅作草稿/追溯保存，不能作为推荐输入； 推荐请求被拒绝且不产生有效推荐记录，不允许覆盖已存在快照。
+    "actual_result": |-
+      passed：blocked 画像保存 201 但推荐 409 company_profile_blocked、推荐表 0 行；向导 blocked 提交不产生快照/推荐；演练 5 的未授权外发负控直接 blocked，不生成推荐/报告。
+    "evidence":
+      "location": |-
+        tests/e2e/test_wizard_integration.py；tests/e2e/test_recommendations_api.py；tests/cases/test_recommendation_flow.py；tests/security/test_acl_and_safeguard_boundary.py；docs/evidence/privacy-boundary.md §1.2；docs/evidence/e2e-drills.md §3.5
+      "test_run_id": |-
+        t2-20261216-security-54; t5-20261216-drills-5; t8-20261216-targeted-103; t6-20261216-clean-2118
+      "trace_id": |-
+        privacy-blocked-e2e-001; egress_blocked_draft_id=wizd_a90d4e9354441be71e2ad0a2df8f411f
+    "status": "passed"
+    "owner_role": "后端/安全/演练测试执行（t2/t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "blocked 快照只作追溯保存；硬冲突在 assessment.hard_conflicts 明示，不静默择一。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-INPUT-004"
+    "category": "input_wizard_snapshot"
+    "title": "草稿乐观锁、状态迁移与跨草稿引用拒绝"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.9 第 8 步：输入确认与生成方案"
+        "lines": "930-940"
+      - "document": "README.md"
+        "section": "4.6 八步向导：草稿 → 不可变快照 → 负载换算 → 推荐（阶段 4）"
+        "lines": "261-314"
+      - "document": "README.md"
+        "section": "7. 数据与 SQLite（向导表）"
+        "lines": "702-706"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；使用临时 SQLite 数据库。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_wizard_store.py tests/e2e/test_wizard_api.py -q
+    "steps":
+      - "并发/乱序保存同一草稿，检查 revision 冲突处理。"
+      - "尝试非法状态迁移，尝试在草稿/提交中引用其它草稿的文档画像或快照。"
+    "expected_result": "草稿保存遵循 revision 乐观锁，冲突返回明确错误且不静默覆盖；非法状态迁移被拒绝；跨草稿或跨快照引用被拒绝； 不产生半写入或孤儿记录。"
+    "actual_result": |-
+      passed：revision 乐观锁、非法状态迁移拒绝、跨草稿/跨快照引用拒绝经向导单测与 API 测试通过；t3 补充非法状态迁移/重复提交/缺失快照拒绝用例通过。
+    "evidence":
+      "location": |-
+        tests/unit/test_wizard_store.py；tests/e2e/test_wizard_api.py；tests/security/test_api_inputs.py；docs/evidence/injection-file-api.md §1.3
+      "test_run_id": "t3-20261216-security-29; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "向导/API/安全测试执行（t3）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      残留观察 OBS-WIZ-01：wizard_store.py:1025-1037 _release_reservation 捕获 sqlite3.Error 后 pass，异常时 draft 可能滞留 submitting（已列入下一轮清单）；本项按现行契约行为判定。
+    "follow_up_issue_ids":
+      - "OBS-WIZ-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-INPUT-005"
+    "category": "input_wizard_snapshot"
+    "title": "草稿/输入变更后旧快照与旧推荐显式过期（stale），旧数据不被覆盖"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.1.1 输入三态、缺省与矛盾处理"
+        "lines": "54-66"
+      - "document": "README.md"
+        "section": "4.6 八步向导：草稿 → 不可变快照 → 负载换算 → 推荐（阶段 4）"
+        "lines": "261-314"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；已有可推荐快照与绑定推荐、报告。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_wizard_store.py tests/unit/test_wizard_web.py tests/e2e/test_wizard_integration.py -q
+    "steps":
+      - "在生成推荐/报告后修改草稿并提交新输入版本。"
+      - "读取旧快照、旧推荐、旧报告的 stale/过期标志。"
+    "expected_result": "新输入生成新版本；旧快照与旧推荐/报告被显式标记过期或 stale，旧记录内容保持不可变、不被覆盖； 新结果不冒充旧结果，消费者可明确区分版本。"
+    "actual_result": |-
+      passed：演练 2 新输入 v2 后旧报告保留且 freshness.stale=true、stale_reason=newer_input_snapshot_available，默认下载/manifest 409、allow_stale=200；t12 修复 freshness 读取失败静默降级并补 4 个回归测试（负控 3 failed/1 passed，源码还原），全量 2059 passed。
+    "evidence":
+      "location": |-
+        tests/drills/test_pilot_drills.py（DRILL2）；tests/unit/test_report_store_failclosed.py；tests/unit/test_wizard_store.py；tests/e2e/test_wizard_integration.py；docs/evidence/e2e-drills.md §3.2；docs/evidence/reliability.md §12
+      "test_run_id": "t5-20261216-drills-5; t12-20261216-full-2059; t8-20261216-targeted-103"
+      "trace_id": |-
+        draft_id=wizd_b0c1e0efa11308d541cc7822dcfc7fb8; report_v1=report_e23c83d168f47771067597ceea6f8844; report_v2=report_12d035e6f511cd1900e0dd68d4762eea
+    "status": "passed"
+    "owner_role": "演练/可靠性测试执行（t5/t12）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      残留观察 OBS-WIZ-02：web/pages.py:37-48 首页最近草稿 best-effort；t12 修复后异常经既有 API 统一处理为可 trace 的 500 internal_error。
+    "follow_up_issue_ids":
+      - "OBS-WIZ-02"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-INPUT-006"
+    "category": "input_wizard_snapshot"
+    "title": "向导/API 请求体大小 413 与 JSON 嵌套深度 422 限制"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "README.md"
+        "section": "5. API 概览"
+        "lines": "560-633"
+      - "document": "README.md"
+        "section": "12. 故障排查"
+        "lines": "1007-1027"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；本地测试宿主；准备超大请求体与深层嵌套 JSON。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_request_limits.py tests/e2e/test_wizard_api.py -q
+    "steps":
+      - "向向导/画像/推荐/导入等 JSON 端点提交超出大小上限的请求体。"
+      - "提交超过嵌套深度上限的 JSON，检查响应与日志。"
+    "expected_result": |-
+      超大请求返回 413 payload_too_large，超深/非法 JSON 返回 422 validation_error；错误响应不回显输入内容， 日志不记录请求体；服务不崩溃、不产生部分写入。
+    "actual_result": |-
+      passed：tests/unit/test_request_limits.py 与 t3 tests/security/test_api_inputs.py 通过（超大 413、超深嵌套 422、超长数组/字符串 fail-closed、不回显输入）；t8 复跑 103 passed。
+    "evidence":
+      "location": |-
+        tests/unit/test_request_limits.py；tests/e2e/test_wizard_api.py；tests/security/test_api_inputs.py；docs/evidence/injection-file-api.md §1.3、§5
+      "test_run_id": "t3-20261216-security-29; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "安全/限额测试执行（t3）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      残留观察 OBS-SEC-07：按既有契约请求体大小限制只覆盖向导写路径；非向导接口 5MB body 由 Schema 校验以 422 拒绝且响应受限，未新增全局 413。若要求所有写接口在读取阶段 413，需另行评审并改契约测试。
+    "follow_up_issue_ids":
+      - "OBS-SEC-07"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-INPUT-007"
+    "category": "input_wizard_snapshot"
+    "title": "试点企业输入口径与样本代表性的人工确认"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.8 人工复核与合规表述"
+        "lines": "915-928"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "15.3 证据局限"
+        "lines": "768-775"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+    "acceptance_type": "human_confirmation"
+    "precondition": "已准备脱敏输入口径说明与样本覆盖说明；未使用真实企业数据；对应人工角色在场。"
+    "steps":
+      - "由试点企业业务/数据负责人核对输入口径、字段来源、样本覆盖与代表性说明。"
+      - "在 docs/human-acceptance-checklist.md 记录确认结论、确认人角色、日期与待确认事项。"
+    "expected_result": "企业输入口径与样本代表性有明确人工确认记录（确认人角色、日期、范围）；未确认的事项保持待确认，不被当作已确认； 系统不代签、不将演练样本冒充实企业样本。"
+    "actual_result": "pending：未取得试点企业人工确认（无确认人角色/日期/范围记录）；t5 仅为内部脱敏演练，系统不代签、不将演练样本冒充企业样本。"
+    "evidence":
+      "location": |-
+        docs/evidence/e2e-drills.md §4.3（blocked）；docs/human-acceptance-checklist.md（t9 已生成，当前未签认）；docs/pilot-operation-guide.md
+      "test_run_id": null
+      "trace_id": null
+    "status": "pending"
+    "owner_role": "企业业务/数据负责人（人工确认，待企业参与）；docs 记录"
+    "notes": "人工确认项保持 pending；解除条件：企业提供授权人员、合规/脱敏数据与许可并完成签认（PILOT-BLOCK-01）；不得伪造签名或批准记录。"
+    "follow_up_issue_ids":
+      - "PILOT-BLOCK-01"
+    "evidence_class": "enterprise_declaration"
+    "not_applicable_candidate": null
+  - "id": "ACC-RULE-001"
+    "category": "constraints_unknown"
+    "title": "数据禁止出域时排除公共模型 API（原始文档/检索片段/用户问题/模型输出四类分别覆盖）"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.2 规则测试"
+        "lines": "638-645"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.5 权限、隐私与审计"
+        "lines": "850-870"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；公网模型 API 候选可用；逐字段构造禁止出域的画像。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_policy_rules.py tests/unit/test_rule_evaluator.py tests/cases/test_recommendation_flow.py tests/cases/test_case_scenarios.py -q
+    "steps":
+      - "分别把 data_boundary 的原始文档、检索片段、用户问题、模型输出之一设为禁止出域，其余保持允许。"
+      - "运行推荐并检查公共 API 候选的排除原因与规则 id。"
+    "expected_result": "任一数据类别禁止出域时，依赖公共 API 的方案被硬约束排除（并记录规则 id、命中字段与输入值）； 不得以其它字段允许或外部区域设置覆盖禁令；排除可追溯。"
+    "actual_result": |-
+      passed：四类数据出域字段分别验证：显式 false 且 public_model_api 时 blocked（data_egress_public_api_conflict）并触发 block_public_llm_for_private_*；区域设置/本地处理授权/成本或高风险偏好均不能覆盖禁令；unrestricted+false 产生硬冲突；t2 54 例与 t8 复跑通过。
+    "evidence":
+      "location": |-
+        tests/security/test_privacy_data_egress.py；tests/unit/test_policy_rules.py；tests/unit/test_rule_evaluator.py；tests/cases/test_recommendation_flow.py；docs/evidence/privacy-boundary.md §1.1
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": "privacy-blocked-e2e-001"
+    "status": "passed"
+    "owner_role": "规则/安全测试执行（t2/t4）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "t2 测试在 tests/security 内共用 83 个用例；规则 id/命中字段可追溯；无外调。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-RULE-002"
+    "category": "constraints_unknown"
+    "title": "数据出域 unknown 保守处理：不视作允许、公共 API 不可行/待确认"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.1.1 输入三态、缺省与矛盾处理"
+        "lines": "54-66"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.2 规则测试"
+        "lines": "638-645"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；标准案例 case_09_unknown_boundary_public_api 的输入可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_rule_evaluator.py tests/cases/test_case_scenarios.py tests/cases/test_recommendation_flow.py -q
+    "steps":
+      - "构造数据出域为 unknown 且偏好公共 API 的画像。"
+      - "生成推荐，检查公共 API 是否被排除或标记待确认，以及 required_confirmations。"
+    "expected_result": |-
+      false 与 unknown 均不解释为允许；公共 API 不被当作可用方案（被排除或不可行并标注待确认），系统不静默补 false， 不给出“已允许”的结论；补充企业确认后生成新输入版本再重新推荐。
+    "actual_result": |-
+      passed：出域 unknown 不视作允许，不生成 external tier（即使有 GPU）；补充确认后生成新输入版本；演练 2 验证公共 API 不被视为可用、待确认列表保留。
+    "evidence":
+      "location": |-
+        tests/security/test_privacy_data_egress.py；tests/unit/test_rule_evaluator.py；tests/cases/test_case_scenarios.py；tests/drills/test_pilot_drills.py（DRILL2）；docs/evidence/e2e-drills.md §3.2；docs/evidence/privacy-boundary.md §1.1
+      "test_run_id": |-
+        t2-20261216-security-54; t5-20261216-drills-5; t8-20261216-targeted-103; t6-20261216-clean-2118
+      "trace_id": |-
+        privacy-unknown-branch-e2e-001; report_v1=report_e23c83d168f47771067597ceea6f8844
+    "status": "passed"
+    "owner_role": "规则/安全/演练测试执行（t2/t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      观察 OBS-E2E-02：未授权外发负控在 case_09 部署要求下直接 blocked；若企业要求零外发，需同时调整部署要求为本地部署（演练 2 已验证可行）。
+    "follow_up_issue_ids":
+      - "OBS-E2E-02"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-RULE-003"
+    "category": "constraints_unknown"
+    "title": "权限场景必须检索前 ACL 过滤；权限未知提示确认、不得假定无权限"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.5 权限、隐私与审计"
+        "lines": "850-870"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.2 规则测试"
+        "lines": "638-645"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；含权限场景与权限未知场景的画像/规则夹具。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_policy_rules.py tests/unit/test_rule_evaluator.py tests/cases/test_case_scenarios.py tests/cases/test_recommendation_flow.py -q
+    "steps":
+      - "构造需要权限控制的场景，检查推荐方案是否强制检索前 ACL 过滤并输出审计要求。"
+      - "将权限字段设为 unknown，检查是否提示确认而不是假定无权限。"
+    "expected_result": |-
+      权限场景的方案必须包含检索前 ACL 过滤与相关审计要求；权限详情的 unknown 进入待确认，不被解释为“无权限”或 “不需要过滤”；相关规则 id 可追溯。
+    "actual_result": |-
+      passed：ACL 粒度场景强制检索前 ACL 过滤与相关组件；unknown ACL 保守确认并保留过滤组件；must true+none 冲突被检测；规则 id 可追溯；t2 与规则/案例测试通过。
+    "evidence":
+      "location": |-
+        tests/security/test_acl_and_safeguard_boundary.py；tests/unit/test_policy_rules.py；tests/unit/test_rule_evaluator.py；tests/cases/test_case_scenarios.py；docs/evidence/privacy-boundary.md §1.2
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "规则/安全测试执行（t2）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "观察 OBS-SEC-06：unknown ACL 的确认码位于推荐层（不改变本项对组件与确认行为的验证）。"
+    "follow_up_issue_ids":
+      - "OBS-SEC-06"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-RULE-004"
+    "category": "constraints_unknown"
+    "title": "实时业务查询场景必须包含业务 API 工具，不得只靠向量库"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.2 规则测试"
+        "lines": "638-645"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.3 标准案例"
+        "lines": "815-831"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；标准案例 case_07_realtime_business_tools 可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_rule_evaluator.py tests/cases/test_case_scenarios.py tests/cases/test_recommendation_flow.py -q
+    "steps":
+      - "运行实时业务查询场景（库存、订单、价格等）。"
+      - "检查推荐方案组件与工具清单是否包含业务 API 工具，排除仅向量库方案。"
+    "expected_result": |-
+      真实时业务查询场景的方案必须含 business_api_tool（业务 API 工具）并要求相应约束；仅配置向量库的方案被排除或 标注为不满足硬约束，并记录规则 id 与理由。
+    "actual_result": |-
+      passed：实时业务查询场景的方案保留 business_api_tool 组件；实时 unknown 需确认；t2 ACL/保障组件边界测试、规则与案例测试通过。
+    "evidence":
+      "location": |-
+        tests/security/test_acl_and_safeguard_boundary.py；tests/unit/test_rule_evaluator.py；tests/cases/test_case_scenarios.py；docs/evidence/privacy-boundary.md §1.2
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "规则/安全/案例测试执行（t2/t4）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "仅配置向量库的方案按硬约束排除或标注不满足；案例 case_07 由 tests/cases 279 passed 回归覆盖。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-RULE-005"
+    "category": "constraints_unknown"
+    "title": "高风险场景必须强制引用、审计与人工复核"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.2 规则测试"
+        "lines": "638-645"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.3 标准案例"
+        "lines": "815-831"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；标准案例 case_08_high_risk_audit_human_review 可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_policy_rules.py tests/cases/test_case_scenarios.py tests/cases/test_recommendation_flow.py -q
+    "steps":
+      - "运行高风险场景（如高合规风险/强人工复核要求）。"
+      - "检查推荐方案中的引用溯源、审计日志、人工复核流程与相关硬约束记录。"
+    "expected_result": "高风险场景的方案强制包含引用、审计与人工复核要求；不满足的候选被排除；输出可追溯到具体规则 id 与政策级别； 系统不自行替代人工审核给出审批结论。"
+    "actual_result": |-
+      passed：高风险场景强制引用、审计、人工复核三组件；高风险 false 保障 blocked；高风险 unknown 保障仍需三组件；系统不自行给出审批结论；t2 与案例测试通过。
+    "evidence":
+      "location": |-
+        tests/security/test_acl_and_safeguard_boundary.py；tests/unit/test_policy_rules.py；tests/cases/test_case_scenarios.py；docs/evidence/privacy-boundary.md §1.2
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "规则/安全/案例测试执行（t2/t4）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "强制人工复核是方案约束，不代表任何人工已批准；人工签认见 ACC-COMP-001/002。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-RULE-006"
+    "category": "constraints_unknown"
+    "title": "规则冲突不静默择一；显存/存储/预算等硬约束排除或判不可行"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "7. 规则示例"
+        "lines": "390-432"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.2 规则测试"
+        "lines": "638-645"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；规则目录含禁止/必须/建议/加分四级与优先级定义。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_rule_evaluator.py tests/unit/test_recommendation_budget.py tests/cases/test_case_scenarios.py -q
+    "steps":
+      - "构造规则冲突样本（禁止 vs 必须/加分等），检查冲突说明与优先级处理。"
+      - "构造显存、存储、预算边界不足的候选项，检查排除或不可行结论。"
+    "expected_result": |-
+      规则按“禁止 > 必须 > 建议 > 加分”处理；硬冲突/冲突链不被静默择一，而是暂停推荐或明确记录冲突； 超出显存/存储/预算的候选被排除或标为不可行，且给出规则 id、命中输入值与解除条件。
+    "actual_result": |-
+      passed：规则按禁止>必须>建议>加分处理，硬冲突不静默择一；显存/存储/预算超限候选排除并给规则 id 与解除条件；演练 3 case_10 输出 no_suitable_solution 与 excluded_options（budget_exceeded/zero_hard_budget_cap）。
+    "evidence":
+      "location": |-
+        tests/unit/test_rule_evaluator.py；tests/unit/test_recommendation_budget.py；tests/cases/test_case_scenarios.py；tests/drills/test_pilot_drills.py（DRILL3）；docs/evidence/e2e-drills.md §3.3
+      "test_run_id": "t5-20261216-drills-5; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": |-
+        draft_id=wizd_b2b93b20f5610e4fa1020a8a9ba8ef47; report_id=report_59d6b62c2225ca6486bbe8d73144145f
+    "status": "passed"
+    "owner_role": "规则/演练测试执行（t5/t4）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "硬冲突与排除原因写入报告并可由案例硬断言追溯。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-RULE-007"
+    "category": "constraints_unknown"
+    "title": "标准案例回归：10 个案例 / 11 个变体硬断言全部通过，硬约束违规数为 0"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.3 标准案例回归"
+        "lines": "647-657"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.3 标准案例"
+        "lines": "815-831"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.6 标准案例预期结论"
+        "lines": "872-900"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；cases/definitions 下 10 个标准案例与 11 个变体定义完整。"
+    "command": ".venv/Scripts/python.exe -m pytest tests/cases -q"
+    "steps":
+      - "运行全部标准案例与变体的场景测试，核对每个案例的硬断言（必须包含/必须包含其一/必须不含/必须无硬约束违规）。"
+      - "对比 A.6 预期结论，记录实际通过/失败数量。"
+    "expected_result": |-
+      10 个标准案例与 11 个变体全部执行；硬断言全部通过，硬约束违规数为 0；每个案例的推荐/排除/无合适方案结论与 A.6 预期一致；案例不得被删除或放宽断言来获得通过。
+    "actual_result": |-
+      passed：tests/cases 279 passed（10 案例/11 变体硬断言、规则与排除溯源）；case_02/case_10 无合适方案断言通过；t4 全量 2050→t6 干净副本 2118 passed→t13 干净副本 2118 passed（278 文件，183.33s）→t18 在 README 冻结后干净副本 2118 passed（279 文件，167.66s；t13/t6 为历史），无删减/无放宽断言。
+    "evidence":
+      "location": |-
+        tests/cases/；docs/evidence/reliability.md §6；docs/evidence/e2e-drills.md §3.3；docs/evidence/release-candidate.md §4.1
+      "test_run_id": "t4-20261216-cases-279; t4-20261216-full-2050; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "案例回归执行（t4）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "硬约束违规数为 0 由 tests/cases 硬断言校验；案例明细见 docs/evidence/reliability.md §6；不得为通过而放宽断言。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-RULE-008"
+    "category": "constraints_unknown"
+    "title": "规则按 id + version 追溯，排除项记录命中规则、输入与理由"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "7. 规则示例"
+        "lines": "390-432"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.3 标准案例回归"
+        "lines": "647-657"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；规则目录与追踪输出可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_rule_evaluator.py tests/unit/test_rules_catalog.py tests/cases/test_recommendation_flow.py -q
+    "steps":
+      - "运行含排除项的推荐，检查 trace/排除原因中的规则 id、版本、命中输入与政策级别。"
+      - "核对规则变更后是否触发全案例回归。"
+    "expected_result": "每个规则命中/排除均可回溯到规则 id、版本、命中字段/输入值与理由；规则目录版本进入快照； 规则变更可被测试发现并触发全案例回归；相同输入结果确定可复现。"
+    "actual_result": "passed：规则命中/排除可回溯到规则 id、版本、命中字段/输入值与理由；规则目录版本进入快照；规则目录/评测/案例确定性测试通过。"
+    "evidence":
+      "location": |-
+        tests/unit/test_rule_evaluator.py；tests/unit/test_rules_catalog.py；tests/cases/test_recommendation_flow.py；docs/evidence/reliability.md §6
+      "test_run_id": "t4-20261216-full-2050; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "规则/案例测试执行（t4）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "规则版本化目录与快照一致性由目录测试与复算覆盖。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-TIER-001"
+    "category": "tiers_no_solution"
+    "title": "三档方案（经济/均衡/高质量）来自同一输入/规则/目录快照，且非复制换名"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.3 首版输出"
+        "lines": "81-90"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.5.1 三档方案生成口径"
+        "lines": "262-270"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "README.md"
+        "section": "4.8 多目标评分、三档方案与推荐报告（阶段 6）"
+        "lines": "448-494"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；可行候选足够生成三档的画像/案例。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_tier_selection.py tests/unit/test_recommendation_engine.py tests/cases/test_case_scenarios.py -q
+    "steps":
+      - "对可行画像生成推荐，检查 economy / balanced / high_quality 三档。"
+      - "比较三档的模型/硬件/成本/性能/理由差异，验证均绑定同一输入、规则、目录与价格快照版本。"
+    "expected_result": "输出经济、均衡、高质量三档；差异有成本、性能、扩展性、风险等明确依据，不能只是复制换名； 三档引用同一输入/规则/目录/价格快照；排序遵守画像优先级。"
+    "actual_result": |-
+      passed：三档生成、差异依据、同快照引用、排序遵守画像优先级经引擎/档位/案例测试与演练 1 验证；正式目录为空时三档显式 not_generated（不复制换名）。
+    "evidence":
+      "location": |-
+        tests/unit/test_tier_selection.py；tests/unit/test_recommendation_engine.py；tests/cases/test_case_scenarios.py；docs/evidence/e2e-drills.md §3.1；docs/evidence/release-candidate.md §4.3
+      "test_run_id": "t6-20261216-clean-2118; t5-20261216-drills-5"
+      "trace_id": "report_73dc48c5749c62a1e413ef5006a57969"
+    "status": "passed"
+    "owner_role": "推荐引擎/演练测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      观察 OBS-E2E-01：演练 1 客户端未挂载价格目录时 soft_scores 为空、成本 unknown，三档未伪造；若下一轮展示价格/软评分需需求确认。
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-TIER-002"
+    "category": "tiers_no_solution"
+    "title": "不足三档时逐档说明未生成原因与解除条件"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.5.1 三档方案生成口径"
+        "lines": "262-270"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；构造仅够 1–2 档或某档缺失的画像/目录快照。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_tier_selection.py tests/unit/test_recommendation_engine.py -q
+    "steps":
+      - "构造高资源需求或价格缺失导致某档无法生成的输入。"
+      - "检查输出中实际方案与未生成档位的逐档原因、解除条件。"
+    "expected_result": "只输出实际可行档位（可少于三档），每个未生成档位给出不可行原因（规则 id/资源/预算/目录依据）与解除条件； 不得用同方案重复填充三档，也不得隐藏缺失档位。"
+    "actual_result": |-
+      passed：可行档位不足三档时逐档给出 not_generated 原因（规则/资源/预算/目录）与解除条件；演练 3 与发布验证的 no_solution/空目录场景均显式 not_generated，不重复填充、不隐藏缺失档。
+    "evidence":
+      "location": |-
+        tests/unit/test_tier_selection.py；tests/unit/test_recommendation_engine.py；docs/evidence/e2e-drills.md §3.3；docs/evidence/release-candidate.md §4.3
+      "test_run_id": "t6-20261216-clean-2118; t5-20261216-drills-5"
+      "trace_id": "report_3f0a94055026c56113540e8f030956aa; report_59d6b62c2225ca6486bbe8d73144145f"
+    "status": "passed"
+    "owner_role": "推荐引擎/发布验证执行（t6）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "正式目录无价格时 unknown 为预期（见 ACC-CALC-006）；真实价格需后续补充并重新验证。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-TIER-003"
+    "category": "tiers_no_solution"
+    "title": "无合适方案时输出结论与解除条件，不选最高分违规方案"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.3 首版输出"
+        "lines": "81-90"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.8 多目标评分"
+        "lines": "321-332"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.4 端到端"
+        "lines": "659-673"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.4 无可行方案场景"
+        "lines": "833-848"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；可构造真实硬约束冲突导致无可行候选的输入。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/e2e/test_recommendations_api.py tests/cases/test_recommendation_flow.py tests/cases/test_case_scenarios.py -q
+    "steps":
+      - "构造硬约束无法同时满足的输入（预算/显存/数据出域等）。"
+      - "生成推荐，检查结论类型、已满足与未满足约束、解除条件及是否产生无效推荐。"
+    "expected_result": |-
+      输出 no_suitable_solution（无合适方案）结论，列出已满足/未满足约束、冲突与可解除条件； 不得从违规方案中选择最高分或输出看似可行的推荐；不落库无效推荐或标记为不可推荐。
+    "actual_result": |-
+      passed：case_10/演练 3 输出 no_suitable_solution，列出已满足/未满足约束、冲突与解除条件；偏好重排仍不出方案；不选最高分违规方案、不落库无效推荐；报告仍生成并标 no_solution。
+    "evidence":
+      "location": |-
+        tests/e2e/test_recommendations_api.py；tests/cases/test_recommendation_flow.py；tests/cases/test_case_scenarios.py；tests/drills/test_pilot_drills.py（DRILL3）；docs/evidence/e2e-drills.md §3.3
+      "test_run_id": "t5-20261216-drills-5; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": |-
+        draft_id=wizd_b2b93b20f5610e4fa1020a8a9ba8ef47; snapshot_reordered=wiz_40a53d75ce0f741b21fc194bfdb9fe3e_r1; recommendation_reordered=rec_b38525e99d7c2fc4bfd8f78f1244532a; report_id=report_59d6b62c2225ca6486bbe8d73144145f
+    "status": "passed"
+    "owner_role": "推荐/演练测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "无合适方案不等于推荐失败：报告保留 13 节结构与排除原因，消费者可据此调整输入。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-TIER-004"
+    "category": "tiers_no_solution"
+    "title": "不推荐方案及排除原因/规则 id 完整输出"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.3 首版输出"
+        "lines": "81-90"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.9 推荐报告"
+        "lines": "334-350"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.3 标准案例回归"
+        "lines": "647-657"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；存在被硬约束排除的候选方案。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_recommendation_engine.py tests/cases/test_recommendation_flow.py -q
+    "steps":
+      - "运行含排除候选的推荐，检查不推荐方案清单。"
+      - "核对每个不推荐项的原因、命中规则 id 与输入依据。"
+    "expected_result": "所有被排除/不推荐的候选方案可被查看，逐项给出排除原因与规则 id（或资源/目录依据）； 不出现无理由排除或隐藏排除；推荐结果与不推荐清单一致、可追溯。"
+    "actual_result": |-
+      passed：被排除/不推荐候选逐项给出排除原因与规则 id（或资源/目录依据），推荐结果与不推荐清单一致；引擎与推荐流程用例通过；演练 3 验证 excluded_options 可查看。
+    "evidence":
+      "location": |-
+        tests/unit/test_recommendation_engine.py；tests/cases/test_recommendation_flow.py；docs/evidence/e2e-drills.md §3.3
+      "test_run_id": "t6-20261216-clean-2118; t5-20261216-drills-5"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "推荐引擎/案例测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "排除原因可在推荐/报告字段及案例硬断言中追溯；无隐藏排除。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-001"
+    "category": "workload_document_cost_scoring"
+    "title": "负载换算公式与边界：请求量/平均QPS/峰值QPS/并发/P95/Tokens"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.2 负载换算器"
+        "lines": "183-203"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.1 单元测试"
+        "lines": "629-636"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；负载画像与公式注册表版本可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_workload_profiling.py tests/unit/test_wizard_formula_contract.py -q
+    "steps":
+      - "覆盖零使用、未知时段、跨天/月换算、极端峰值、P95 与平均/峰值系数等边界。"
+      - "核对请求量、平均 QPS、峰值 QPS、并发与 Tokens 的公式、版本与结果。"
+    "expected_result": |-
+      公式按版本化定义计算且与契约一致；边界输入得到明确结果或显式错误/unknown，不静默产生 0 或负值； 平均值/峰值/P95/并发/Token 口径清晰，假设可见。
+    "actual_result": |-
+      passed：负载换算公式版本化并与契约一致；零使用、未知时段、极端峰值、P95、并发、Tokens、跨天等边界由 tests/unit/test_workload_profiling.py 等用例覆盖，不静默产生 0/负值；假设可见。
+    "evidence":
+      "location": |-
+        tests/unit/test_workload_profiling.py；tests/unit/test_wizard_formula_contract.py；docs/evidence/reliability.md §6
+      "test_run_id": "t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "计算/契约测试执行；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "公式与峰值系数版本随快照/报告保存；估算口径不冒充实测。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-002"
+    "category": "workload_document_cost_scoring"
+    "title": "未知使用量/时段不按 0 请求处理；输出区间、假设与版本化峰值系数"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.2 负载换算器"
+        "lines": "183-203"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.1.1 输入三态、缺省与矛盾处理"
+        "lines": "54-66"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；构造未知使用量、未知时段、区间输入的负载画像。"
+    "command": ".venv/Scripts/python.exe -m pytest tests/unit/test_workload_profiling.py -q"
+    "steps":
+      - "将使用量或时段设为 unknown / 区间输入，运行负载换算。"
+      - "检查输出是否保留 unknown/区间并展示假设与峰值系数版本。"
+    "expected_result": |-
+      未知使用量或时段不被当作 0 请求；结果以区间/条件化方案或显式 unknown 输出，展示假设与版本化峰值系数； 明确需要补充确认的字段；不得用 0 得出“无需资源”的错误结论。
+    "actual_result": |-
+      passed：未知使用量/时段不按 0 请求处理；输出区间/条件化方案或显式 unknown，展示假设与版本化峰值系数；演练 1 中成本/软评分为显式 unknown，未给出“无需资源”结论。
+    "evidence":
+      "location": |-
+        tests/unit/test_workload_profiling.py；docs/evidence/e2e-drills.md §3.1、§4.2；docs/evidence/privacy-boundary.md §1.1（unknown 保守语义）
+      "test_run_id": "t5-20261216-drills-5; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "计算/演练测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      观察 OBS-E2E-01：向导默认未挂载价格目录快照时 soft_scores 为空、成本 unknown，属显式 unknown 口径；若需展示价格/软评分须另行需求确认。
+    "follow_up_issue_ids":
+      - "OBS-E2E-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-003"
+    "category": "workload_document_cost_scoring"
+    "title": "本地文档分析器：只读、零外调、不记录正文/完整路径，失败/加密/未知不按 0"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.3 本地文档分析器"
+        "lines": "205-230"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.5 隐私测试"
+        "lines": "675-681"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "README.md"
+        "section": "4.5 文档分析器与画像导入"
+        "lines": "201-260"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项"
+        "lines": "963-1006"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；本地脱敏样本目录（含正常/损坏/加密/扫描件/超大等）。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_document_analyzer.py tests/unit/test_stage5_acceptance.py tests/e2e/test_document_analysis_flow.py -q
+    "steps":
+      - "运行本地分析器与验收测试，覆盖正常文档、损坏/加密/扫描件/不支持格式、空文件与超大文件。"
+      - "检查输出以聚合统计为主、不含正文/完整路径，且无外部网络调用；检查失败与未知的计数。"
+    "expected_result": |-
+      分析器只读扫描、零外调；结果不记录文档正文、完整路径或敏感文件名；解析失败、加密、扫描件、未知格式单独计数， 不按 0 页/0 token 处理；不执行宏或外部 OCR；不修改源目录。
+    "actual_result": |-
+      passed：分析器只读扫描、零外调、不记录正文/完整路径/敏感文件名；失败/加密/扫描件/未知单独计数不按 0；t3 修复 office_parser.py:105-113 的 UTF-16/32 编码 DTD 绕过并补 4 编码参数化回归；演练 1 显式记录 2 个失败文件（partial_failure）；恶意语料隔离且不改源目录。
+    "evidence":
+      "location": |-
+        tests/unit/test_document_analyzer.py；tests/unit/test_stage5_acceptance.py；tests/e2e/test_document_analysis_flow.py；tests/security/test_file_security.py；docs/evidence/injection-file-api.md §1.2、§2；docs/evidence/e2e-drills.md §3.1、§3.5
+      "test_run_id": |-
+        t3-20261216-security-29; t5-20261216-drills-5; t8-20261216-targeted-103; t6-20261216-clean-2118
+      "trace_id": "analysis_id=analysis-fe4e77035912; analysis_trace_id=trace-fe4e77035912dcf1"
+    "status": "passed"
+    "owner_role": "文档分析/安全测试执行（t3/t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "无外部 OCR 组件，不执行宏或外部 OCR；NA-002（外部 OCR）保持 pending_user_confirmation，未记作已实现。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-004"
+    "category": "workload_document_cost_scoring"
+    "title": "文档画像导入契约校验；实测与手工估算分字段；旧快照 stale"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.3 本地文档分析器"
+        "lines": "205-230"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "README.md"
+        "section": "5. API 概览"
+        "lines": "560-633"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；示例/脱敏文档画像 JSON 与测试宿主可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_document_profile_contract.py tests/unit/test_document_analysis.py tests/e2e/test_document_analysis_api.py -q
+    "steps":
+      - "导入脱敏 DocumentProfile JSON，验证 schema 校验与保存/读取；"
+      - "构造只有手工估算区间、无样本的画像，检查字段来源标记；再导入新快照检查旧快照 stale。"
+    "expected_result": |-
+      导入经 schema 校验，未知字段/非法值被拒绝；实测值、手工估算、缺省与 unknown 分字段保留并可区分； 新快照生成后旧文档画像/推荐显式 stale；原始文档不出内网。
+    "actual_result": |-
+      passed：导入经严格 schema 校验（未知字段/非法值拒绝）；实测值、手工估算、缺省与 unknown 分字段保留并可区分；新快照后旧画像显式 stale；原始文档不出内网；t3 API 输入测试与 t8 复跑通过。
+    "evidence":
+      "location": |-
+        tests/unit/test_document_profile_contract.py；tests/unit/test_document_analysis.py；tests/e2e/test_document_analysis_api.py；tests/security/test_api_inputs.py；docs/evidence/injection-file-api.md §1.3
+      "test_run_id": "t3-20261216-security-29; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "文档契约/安全测试执行（t3）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "导入 JSON 大小/深度/重复键/NaN 等安全边界见 ACC-SEC-008。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-005"
+    "category": "workload_document_cost_scoring"
+    "title": "成本计算：区间/一次性/月度/单位任务/币种换算/预算判定，未知价格不写 0"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.7 成本计算器"
+        "lines": "291-319"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.1 单元测试"
+        "lines": "629-636"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；成本快照与 test-only 价格夹具可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_cost_engine.py tests/unit/test_recommendation_budget.py tests/unit/test_stage6_contracts.py -q
+    "steps":
+      - "覆盖一次性/月度/单位任务成本、区间上下界、币种换算、预算上限判定与未计入项。"
+      - "构造未知价格与价格不适用场景，检查输出为 unknown/null 而非 0。"
+    "expected_result": |-
+      成本输出包含区间、币种与换算假设、一次性/月度/单位任务成本、预算判定、来源、公式、价格快照版本与未计入项； 未知价格不被写成 0、不沿用过期价格；预算超出时明确标为不可行或待确认。
+    "actual_result": |-
+      passed：成本输出包含区间、币种与换算假设、一次性/月度/单位任务成本、预算判定、来源、公式、价格快照版本与未计入项；未知价格不写 0、不沿用过期价格；预算超出明确不可行/待确认；成本/预算/契约测试通过。
+    "evidence":
+      "location": |-
+        tests/unit/test_cost_engine.py；tests/unit/test_recommendation_budget.py；tests/unit/test_stage6_contracts.py；docs/evidence/e2e-drills.md §3.1
+      "test_run_id": "t6-20261216-clean-2118; t5-20261216-drills-5"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "成本/契约测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "正式目录无价格时保持 unknown，见 ACC-CALC-006；成本为估算且带假设，不是报价承诺。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-006"
+    "category": "workload_document_cost_scoring"
+    "title": "正式目录无价格时成本保持 unknown；test-only 夹具明示不当真实报价"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.6 模型与硬件目录"
+        "lines": "272-289"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.7 成本计算器"
+        "lines": "291-319"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "15.4 对版本的影响"
+        "lines": "776-781"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项"
+        "lines": "963-1006"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；正式 catalogs 与 tests/fixtures/stage6/test_only_catalogs 均可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_stage6_contracts.py tests/unit/test_cost_engine.py tests/unit/test_catalog_loader_and_snapshot.py -q
+    "steps":
+      - "以正式目录生成推荐，检查价格为空时的成本字段。"
+      - "检查 test-only 夹具名称、文档与报告/输出中是否明示仅用于测试、不可作为真实报价。"
+    "expected_result": |-
+      正式目录价格缺失时成本为 unknown/null 并给出待补充说明，不编造价格；test-only 夹具在文件/测试/报告中明确标记， 不被当作真实市场报价；目录快照版本与来源可见。
+    "actual_result": |-
+      passed：正式目录价格缺失时成本为 unknown/null 并给出待补充说明，不编造价格；test-only 夹具在文件/测试中明确标记；演练 1 与发布验证确认 no_suitable_solution、三档 not_generated，未把测试夹具当市场报价。
+    "evidence":
+      "location": |-
+        tests/unit/test_stage6_contracts.py；tests/unit/test_cost_engine.py；tests/fixtures/stage6/test_only_catalogs/；docs/evidence/e2e-drills.md §3.1、§4.2；docs/evidence/release-candidate.md §4.3
+      "test_run_id": "t6-20261216-clean-2118; t5-20261216-drills-5"
+      "trace_id": "report_3f0a94055026c56113540e8f030956aa"
+    "status": "passed"
+    "owner_role": "成本/发布验证执行（t6/t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "无真实价格来源，不伪造市场报价；若下一轮提供正式价格目录，需重跑推荐/报告并复核 unknown 字段。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-007"
+    "category": "workload_document_cost_scoring"
+    "title": "多目标评分：四维权重、硬约束不参与加权、未知不虚假最优、排序确定性"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.8 多目标评分"
+        "lines": "321-332"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.1 单元测试"
+        "lines": "629-636"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.4 无可行方案场景"
+        "lines": "833-848"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；评分引擎与画像偏好权重可配置。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_scoring_engine.py tests/unit/test_tier_selection.py -q
+    "steps":
+      - "变更画像四维权重/偏好，检查评分与排序变化及权重来源；"
+      - "构造含 unknown 指标与平分的候选，检查是否虚假最优、排序是否确定。"
+    "expected_result": |-
+      四维评分按画像权重与规则计算并可解释；硬约束在评分前排除、不被加权分值抵消；未知指标不被当作满分/最优； 同分有确定 tie-break，结果可复现；不同偏好产生合理排序差异。
+    "actual_result": |-
+      passed：四维评分/权重、硬约束评分前排除、未知不虚假最优、同分 tie-break、偏好排序差异由评分/档位/案例测试覆盖；风险/成本偏好不能突破出域禁令（t2 覆盖）。
+    "evidence":
+      "location": |-
+        tests/unit/test_scoring_engine.py；tests/unit/test_tier_selection.py；tests/security/test_acl_and_safeguard_boundary.py
+      "test_run_id": "t6-20261216-clean-2118; t2-20261216-security-54"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "评分/安全测试执行（t2）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "评分可解释且与硬约束分开；未引入 LLM。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-008"
+    "category": "workload_document_cost_scoring"
+    "title": "目录快照版本化；缺失/过期/未知模型降级为 unknown 或低置信度"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.6 模型与硬件目录"
+        "lines": "272-289"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.2 模型与硬件目录"
+        "lines": "802-813"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；目录、快照与模板夹具可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_catalog_loader_and_snapshot.py tests/unit/test_rules_catalog.py tests/unit/test_architecture_templates.py -q
+    "steps":
+      - "加载正式/测试目录与快照，检查版本、来源、校验和引用；"
+      - "注入缺失、过期、未知模型或低置信度数据，检查降级输出。"
+    "expected_result": |-
+      目录加载/保存带版本与校验，所有引用（规则/目录/价格/协议）落在快照中并可校验；缺失/过期/未知模型降级为 unknown 或低置信度并提示补充确认，不补 0、不沿用旧值、不伪造目录内容。
+    "actual_result": |-
+      passed：目录加载/保存带版本与校验，规则/目录/价格/协议引用落入快照；缺失/过期/未知模型降级 unknown 或低置信度并提示确认，不补 0、不沿用旧值、不伪造目录内容；目录/规则/架构模板测试通过。
+    "evidence":
+      "location": |-
+        tests/unit/test_catalog_loader_and_snapshot.py；tests/unit/test_rules_catalog.py；tests/unit/test_architecture_templates.py；docs/evidence/release-candidate.md §4.2
+      "test_run_id": "t6-20261216-clean-2118"
+      "trace_id": |-
+        catalog_snapshot_id=catalog-snapshot-initial; content_digest=sha256:d9288421fe4a10674e548f8b358545a83e9d084db3dbf2afd95a450665f47eaa
+    "status": "passed"
+    "owner_role": "目录/契约测试执行；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "正式目录快照初始态（hardware/models/pricing 均 1.0.0，内容为空/待补充）；无外调。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-CALC-009"
+    "category": "workload_document_cost_scoring"
+    "title": "所有估算数字带区间、来源、公式、假设与置信度；报告可见"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.2 系统自动推导"
+        "lines": "68-79"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "6. 核心数据对象"
+        "lines": "352-388"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；完整推荐/报告流水线可运行。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_workload_profiling.py tests/unit/test_cost_engine.py tests/unit/test_report_engine.py -q
+    "steps":
+      - "生成含负载、成本、容量与 PoC 状态的推荐与报告，抽查每个数字。"
+      - "核对区间、来源、公式/版本、假设与置信度字段是否齐全。"
+    "expected_result": |-
+      负载、成本、容量、评分等估算数字均带区间/假设/来源/公式与置信度；无法确定处明确 unknown 与待确认； 不把估算或样本实测写成实测事实；报告与 JSON 字段一致。
+    "actual_result": |-
+      passed：负载、成本、容量、评分等估算数字带区间/假设/来源/公式/置信度；无法确定处显式 unknown 与待确认；报告与 JSON 字段一致；演练 1/证据记录软评分为空且未伪造；无越界合规结论。
+    "evidence":
+      "location": |-
+        tests/unit/test_workload_profiling.py；tests/unit/test_cost_engine.py；tests/unit/test_report_engine.py；docs/evidence/e2e-drills.md §3.1、§4.2；docs/evidence/release-candidate.md §5
+      "test_run_id": "t5-20261216-drills-5; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "计算/报告/演练测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "证据类为 estimate；估算/演练数据不写成实测事实；人工抽查随 e2e 证据记录，不作合规确认。"
+    "follow_up_issue_ids": []
+    "evidence_class": "estimate"
+    "not_applicable_candidate": null
+  - "id": "ACC-REPORT-001"
+    "category": "report_export"
+    "title": "推荐报告 13 节结构完整、三档差异/成本/评分/追溯/待确认/风险/PoC 步骤齐全，Schema 校验通过"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.9 推荐报告"
+        "lines": "334-350"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.4 端到端"
+        "lines": "659-673"
+      - "document": "README.md"
+        "section": "4.8 多目标评分、三档方案与推荐报告（阶段 6）"
+        "lines": "448-494"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；已有不可变快照与推荐记录。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_report_engine.py tests/contracts/test_report_contract.py tests/unit/test_report_export.py -q
+    "steps":
+      - "生成报告并通过 report contract 校验；"
+      - "逐节核对 13 节内容与推荐/成本/评分/排除/待确认/风险/PoC 信息。"
+    "expected_result": |-
+      Report 按 13 节顺序生成且通过契约校验；三档方案差异明确；成本/评分/规则依据/不可推荐方案与原因/待确认/ 风险/假设/来源/快照版本/PoC 实测状态齐全；不出现无来源数字或越界合规结论。
+    "actual_result": |-
+      passed：Report 13 节顺序与 report 契约校验通过；三档差异、成本、评分、规则依据、不可推荐方案原因、待确认、风险、假设、来源、快照版本、PoC 状态齐全；发布验证报告 report_3f0a… 为 13 节；无无来源数字或越界合规结论。
+    "evidence":
+      "location": |-
+        tests/unit/test_report_engine.py；tests/contracts/test_report_contract.py；tests/unit/test_report_export.py；docs/evidence/release-candidate.md §4.3
+      "test_run_id": "t6-20261216-clean-2118"
+      "trace_id": "report_3f0a94055026c56113540e8f030956aa; rep-d9287168a83f43424f9f68160879"
+    "status": "passed"
+    "owner_role": "报告契约/发布验证执行（t6）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "发布验证报告为 example 画像的 no_solution 场景；PoC 校准报告见 ACC-POC-002/003。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-REPORT-002"
+    "category": "report_export"
+    "title": "JSON 导出为纯 Report JSON、可回读并通过 report_export Schema 校验"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.9 推荐报告"
+        "lines": "334-350"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.4 端到端"
+        "lines": "659-673"
+      - "document": "README.md"
+        "section": "5. API 概览"
+        "lines": "560-633"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；报告已生成并可下载。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_report_export.py tests/e2e/test_report_api.py -q
+    "steps":
+      - "导出 JSON 报告并重新解析，校验为纯 Report JSON（无 HTML 包装、无多余元数据混入）。"
+      - "核对快照版本与报告字段一致、可复算状态字段存在。"
+    "expected_result": |-
+      JSON 导出可直接解析并通过 report_export schema 校验；字段与生成时 Report 一致，快照/规则/目录版本一致； 不夹带 HTML、不混入可执行内容或未声明字段。
+    "actual_result": |-
+      passed：JSON 导出可直接解析并通过 report_export schema 校验；字段与生成 Report 一致，快照/规则/目录版本一致；不夹带 HTML/可执行内容；发布验证两轮 JSON 导出核心摘要一致。
+    "evidence":
+      "location": |-
+        tests/unit/test_report_export.py；tests/e2e/test_report_api.py；docs/evidence/release-candidate.md §4.3、§5
+      "test_run_id": "t6-20261216-clean-2118; t8-20261216-targeted-103"
+      "trace_id": |-
+        report_3f0a94055026c56113540e8f030956aa; json_export_core_sha256=a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb
+    "status": "passed"
+    "owner_role": "报告导出/发布验证执行（t6）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      两轮原始导出字节的唯一差异是契约内嵌的 created_at 墙钟时间（report_engine.py:716），已在 release-candidate.md §5 说明，未改产品契约。
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-REPORT-003"
+    "category": "report_export"
+    "title": "HTML 报告默认转义：脚本/事件属性/javascript:/恶意远程资源不执行、不加载"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "8. 推荐技术栈"
+        "lines": "434-450"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.5 隐私测试"
+        "lines": "675-681"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；可注入恶意文本的画像/项目名称/企业别名/选项/设备/文件名/错误原因/目录文本样本。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_html_safety.py tests/unit/test_report_export.py tests/unit/test_wizard_web.py tests/security -q
+    "steps":
+      - "在项目名称、企业别名、其它选项、自定义设备、文件名、错误原因、目录文本中注入 <script>、事件属性、javascript:、恶意远程资源。"
+      - "生成 HTML 报告与结果页面，检查转义、CSP 与 JSON 导出。"
+    "expected_result": |-
+      所有注入文本按文本转义，不产生可执行脚本/事件属性/ javascript: 链接或恶意远程资源标签；页面使用 CSP， 默认不加载外部资源；JSON 保持结构化、不混入可执行 HTML；注入样本不导致服务崩溃或数据泄露。
+    "actual_result": |-
+      passed：HTML 转义与 CSP default-src 'none' 经静态/API/CLI 测试；注入脚本/事件属性/javascript:/远程资源不产生可执行标记、不加载远程资源；负控（monkeypatch 转义函数）先红后绿；t8 复跑 103 passed。
+    "evidence":
+      "location": |-
+        tests/security/test_html_injection.py；tests/security/test_pages_injection.py；tests/unit/test_html_safety.py；tests/unit/test_report_export.py；tests/security/test_negative_controls.py；docs/evidence/injection-file-api.md §1.1、§3
+      "test_run_id": "t3-20261216-security-29; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "安全测试执行（t3）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "仅静态/JSON 断言，无真实浏览器 DOM/CSP 执行验证（OBS-BROWSER-01）；负控证明转义函数承重。"
+    "follow_up_issue_ids":
+      - "OBS-BROWSER-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-REPORT-004"
+    "category": "report_export"
+    "title": "报告过期/stale 处理、下载 409 与 allow_stale、缺失/损坏快照 fail-closed"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "README.md"
+        "section": "5. API 概览"
+        "lines": "560-633"
+      - "document": "README.md"
+        "section": "7. 数据与 SQLite"
+        "lines": "654-725"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；已有报告、可变输入与新快照生成路径。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/e2e/test_report_api.py tests/unit/test_report_store.py tests/unit/test_recompute.py -q
+    "steps":
+      - "生成报告后修改输入/生成新快照，读取报告 stale 标志并尝试下载；"
+      - "分别以 allow_stale 缺失/存在、快照缺失/损坏/篡改场景验证。"
+    "expected_result": |-
+      过期报告显式标记 stale 且不冒充最新；默认下载被拒绝（409 或定义错误码），显式 allow_stale 才放行并保留过期标识； 快照缺失/损坏/篡改报告生成与下载 fail-closed，不返回成功或空白报告。
+    "actual_result": |-
+      passed：演练 2 过期报告默认下载/manifest 409 report_stale、allow_stale=200 且保留 x-report-stale；t12 修复 freshness 读取失败静默降级（现 500 可 trace，负控 3 failed/1 passed）；t11 修复存储宽泛兜底（负控 4 failed/1 passed）；缺快照复算 409 且不改报告。
+    "evidence":
+      "location": |-
+        tests/e2e/test_report_api.py；tests/unit/test_report_store.py；tests/unit/test_recompute.py；tests/unit/test_report_store_failclosed.py；tests/drills/test_pilot_drills.py（DRILL2）；docs/evidence/reliability.md §3、§11、§12；docs/evidence/e2e-drills.md §3.2
+      "test_run_id": |-
+        t5-20261216-drills-5; t11-20261216-full-2055; t12-20261216-full-2059; t8-20261216-targeted-103
+      "trace_id": |-
+        report_v1=report_e23c83d168f47771067597ceea6f8844; report_v2=report_12d035e6f511cd1900e0dd68d4762eea
+    "status": "passed"
+    "owner_role": "报告存储/可靠性/演练测试执行（t5/t11/t12）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      OBS-REL-01：API 层存储错误统一 500 internal_error（可 trace），CLI 为 storage_error/io_error；是否新增存储错误码属契约决策；t11/t12 负控旧代码后已还原（源码 sha256 一致）。
+    "follow_up_issue_ids":
+      - "OBS-REL-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-REPORT-005"
+    "category": "report_export"
+    "title": "报告/错误响应/日志不泄露密钥、完整路径、敏感原文或项目提示词；错误不回显输入"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.5 隐私测试"
+        "lines": "675-681"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；构造含 API Key 形态字符串、绝对路径、敏感文本、项目提示词的输入。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_logging.py tests/unit/test_errors.py tests/security -q
+    "steps":
+      - "以敏感输入触发校验错误、服务器错误、报告生成与日志输出；"
+      - "检查响应体、错误 detail、HTML/JSON 报告与日志是否泄露敏感内容。"
+    "expected_result": |-
+      报告、错误响应与日志不包含密钥、完整路径、敏感原文或项目提示词；错误仅返回通用固定文案与错误码/trace_id， 不回显输入值；敏感内容不出现在异常栈对客户端的响应中。
+    "actual_result": |-
+      passed：报告/错误响应/访问日志不含请求密钥、完整路径、敏感原文或项目提示词；422 仅字段级、404 不回显任意路径秘密、500 通用文案无堆栈/路径；数据库与报告导出不存请求秘密；t2/t3 测试通过。
+    "evidence":
+      "location": |-
+        tests/security/test_log_data_minimization.py；tests/security/test_api_inputs.py；tests/unit/test_logging.py；tests/unit/test_errors.py；docs/evidence/privacy-boundary.md §1.4；docs/evidence/injection-file-api.md §1.3
+      "test_run_id": "t2-20261216-security-54; t3-20261216-security-29; t8-20261216-targeted-103"
+      "trace_id": "trace-priv-log-001; trace-priv-404; trace-priv-500"
+    "status": "passed"
+    "owner_role": "安全测试执行（t2/t3）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      OBS-SEC-03：404 company_profile_not_found 按既有契约回显调用方传入的 profile_trace_id（资源定位元数据）；OBS-SEC-04：请求日志记录 URL path（不含查询串）。
+    "follow_up_issue_ids":
+      - "OBS-SEC-03"
+      - "OBS-SEC-04"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-REPORT-006"
+    "category": "report_export"
+    "title": "真机浏览器打开 HTML 报告：无脚本执行、无外部资源请求、注入文本按文本显示"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "8. 推荐技术栈"
+        "lines": "434-450"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "README.md"
+        "section": "4.8 多目标评分、三档方案与推荐报告（阶段 6）"
+        "lines": "448-494"
+    "acceptance_type": "manual_check"
+    "precondition": "离线环境；本地服务仅监听 127.0.0.1；浏览器已打开开发者工具网络与 console。"
+    "command": ""
+    "steps":
+      - "用含注入文本的脱敏样本生成 HTML 报告并在真实浏览器打开。"
+      - "查看页面显示、源码、console 与网络面板，确认无脚本执行、无外部资源请求、上下文无未转义 HTML。"
+    "expected_result": |-
+      浏览器中注入内容以纯文本显示；无 JS 弹窗/执行、无 console 报错、无外部网络请求；页面结构与样式正常； 记录浏览器版本、报告路径/run id 与观察结果。
+    "actual_result": |-
+      pending：未执行真实浏览器人工检查；t3/t5 仅做静态断言、JS 汇审计与 JSON 响应断言，无浏览器 DOM/CSP 执行验证；t8 复跑 103 passed 不等于真机检查。
+    "evidence":
+      "location": |-
+        docs/evidence/injection-file-api.md §5；docs/evidence/e2e-drills.md §4.2；tests/security/test_html_injection.py（静态替代）
+      "test_run_id": null
+      "trace_id": null
+    "status": "pending"
+    "owner_role": "端到端工程师或有条件的人工检查（待执行）；docs 记录"
+    "notes": |-
+      需记录浏览器版本、报告路径/run id 与观察结果（无 JS 执行/console 报错、无外部请求、注入文本按文本显示）；解除条件见 BROWSER-BLOCK-01；真机检查不由静态断言替代。
+    "follow_up_issue_ids":
+      - "BROWSER-BLOCK-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-POC-001"
+    "category": "poc_calibration"
+    "title": "PoC 协议/评测集/指标契约完整；失败、超时、空结果不被按 0 处理"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 7：PoC 基准测试与校准"
+        "lines": "602-613"
+      - "document": "README.md"
+        "section": "4.9 PoC 基准测试与校准（阶段 7）"
+        "lines": "495-559"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项（阶段 7 扩展）"
+        "lines": "998-1005"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；阶段 7 契约、指标与本地模拟运行器可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_stage7_contracts.py tests/unit/test_stage7_metrics.py tests/unit/test_stage7_runtime.py tests/e2e/test_benchmark_api.py -q
+    "steps":
+      - "校验 PoC 协议/评测集/指标/来源/可比性契约；"
+      - "运行/导入失败、超时、空结果、部分完成测量，检查记录与状态。"
+    "expected_result": |-
+      PoC 协议含 ground truth/评测集、指标、P50/P95、并发条件、成功/失败任务、成本、通过阈值与环境/样本/版本； 失败/超时/空结果被记录为失败或未完成，不转换为 0，不污染指标统计；原始测量可追溯。
+    "actual_result": |-
+      passed：PoC 协议/评测集/指标（P50/P95、并发、成功/失败任务、成本、阈值、环境/样本/版本）契约与运行测试通过；失败/超时/空结果记录为失败或未完成，不转 0、不污染指标；演练 4 以合成数据验证导入/校准链路。真实 GPU/生产压测未做（NA-006 候选待确认）。
+    "evidence":
+      "location": |-
+        tests/unit/test_stage7_contracts.py；tests/unit/test_stage7_metrics.py；tests/unit/test_stage7_runtime.py；tests/e2e/test_benchmark_api.py；docs/evidence/reliability.md §4；docs/evidence/e2e-drills.md §3.4
+      "test_run_id": "t6-20261216-clean-2118; t5-20261216-drills-5"
+      "trace_id": "run-cal-1; trace-import-1; calver-1"
+    "status": "passed"
+    "owner_role": "PoC/可靠性/演练测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      NA-006（真实 GPU/生产压测与精确延迟成本实测）保持 pending_user_confirmation，未标 not_applicable；本项通过范围是协议/指标/运行不变量与离线演练。
+    "follow_up_issue_ids": []
+    "evidence_class": "poc_measured"
+    "not_applicable_candidate": "NA-006"
+  - "id": "ACC-POC-002"
+    "category": "poc_calibration"
+    "title": "实测替代估算仅在指标/条件/口径一致时成立，估算与实测区分并可 trace_id 回溯"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 7：PoC 基准测试与校准"
+        "lines": "602-613"
+      - "document": "README.md"
+        "section": "4.9 PoC 基准测试与校准（阶段 7）"
+        "lines": "495-559"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项（阶段 7 扩展）"
+        "lines": "998-1005"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；已有与当前负载/模型/条件可比的合格 PoC 观测与映射。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_stage7_calibration.py tests/unit/test_stage7_qa.py tests/unit/test_stage7_metrics.py -q
+    "steps":
+      - "构造指标/条件/口径一致与不一致的 PoC 实测，检查映射与校准结果；"
+      - "通过 trace_id 回溯观测/来源/环境/原始测量，并核对报告对估算与实测的区分。"
+    "expected_result": |-
+      仅当指标、条件、口径一致且来源为真实实测时实测值替代对应估算字段；不一致时保持估算并说明原因； 报告明确区分估算与 PoC 实测，所有校准值和原始测量可通过 trace_id 回溯，估算与实测不混淆。
+    "actual_result": |-
+      passed：实测替代估算仅在指标/条件/口径一致且来源合格时生效；不一致保持估算并说明原因；报告区分 estimate 与 poc_measured，provenance 可回溯 run-cal-1/trace-import-1；演练 4 覆盖新推荐/新报告 provenance 与基线报告不可变。
+    "evidence":
+      "location": |-
+        tests/unit/test_stage7_calibration.py；tests/unit/test_stage7_qa.py；tests/unit/test_stage7_metrics.py；tests/drills/test_pilot_drills.py（DRILL4）；docs/evidence/e2e-drills.md §3.4
+      "test_run_id": "t5-20261216-drills-5; t6-20261216-clean-2118"
+      "trace_id": |-
+        run-cal-1; trace-import-1; calver-1; new_report_id=rep-d9287168a83f43424f9f68160879; mapping_id=map-1
+    "status": "passed"
+    "owner_role": "PoC/校准/演练测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "演练 4 使用合成数据，仅验证链路与口径，不构成真实样本实测；报告标明来源。"
+    "follow_up_issue_ids": []
+    "evidence_class": "poc_measured"
+    "not_applicable_candidate": null
+  - "id": "ACC-POC-003"
+    "category": "poc_calibration"
+    "title": "校准合格条件：simulated 永不校准、外部真实需 complete/pass、拒绝不归零、只追加不篡改"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 7：PoC 基准测试与校准"
+        "lines": "602-613"
+      - "document": "README.md"
+        "section": "4.9 PoC 基准测试与校准（阶段 7）"
+        "lines": "495-559"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项（阶段 7 扩展）"
+        "lines": "998-1005"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；模拟运行（simulated）与外部真实导入（external_real）观测夹具可用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_stage7_qa.py tests/e2e/test_benchmark_api.py tests/unit/test_stage7_calibration.py -q
+    "steps":
+      - "以 simulated 观测、未完成/失败/口径不一致的外部观测请求校准；"
+      - "检查拒绝原因、原估算是否保持、校准记录是否只追加、旧报告/推荐是否被改写。"
+    "expected_result": |-
+      simulated 来源永不用于校准；仅满足合格条件（如来源为 external_real、状态 complete、通过阈值、口径一致）的 实测可校准；不合格请求被拒绝且保留原因，原估算不变（不归零、不清空）；校准只追加新记录，不篡改旧估算/旧报告/旧推荐。
+    "actual_result": |-
+      passed：simulated 来源永不校准；仅 external_real+complete+pass+可比条件（cond-hardware satisfied）合格可校准；partial/failed/invalid 拒绝且原估算不变（不归零）；校准只追加（calver-1），基线报告不可变（总数 2）；t5 演练 4 与 stage7 QA/校准测试通过。
+    "evidence":
+      "location": |-
+        tests/unit/test_stage7_qa.py；tests/unit/test_stage7_calibration.py；tests/e2e/test_benchmark_api.py；tests/drills/test_pilot_drills.py（DRILL4）；docs/evidence/e2e-drills.md §3.4；docs/evidence/reliability.md §4
+      "test_run_id": "t5-20261216-drills-5; t6-20261216-clean-2118"
+      "trace_id": |-
+        simulated_version_id=calver-sim; calibration_version_id=calver-1; run_id=run-cal-1; baseline_report_id=report_40102d96eabe8ea9c99fc8f6445390c0; benchmark_trace_id=trace-import-1
+    "status": "passed"
+    "owner_role": "PoC/校准测试执行（t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "合格条件以阶段 7 实现与契约（app 0.1.0/benchmark 1.0.0）为准，证据列明；拒绝路径不覆盖估算。"
+    "follow_up_issue_ids": []
+    "evidence_class": "poc_measured"
+    "not_applicable_candidate": null
+  - "id": "ACC-POC-004"
+    "category": "poc_calibration"
+    "title": "PoC 默认零外调：模拟适配器零网络、ExternalRealAdapter 默认禁用且未授权 fail-closed、CLI 不注入外部 transport"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项（阶段 7 扩展）"
+        "lines": "998-1005"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；socket/网络访问监控或 monkeypatch 负控可用；未配置外部服务凭据。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_stage7_runtime.py tests/unit/test_stage7_cli.py tests/unit/test_stage7_qa.py tests/security -q
+    "steps":
+      - "默认配置下运行模拟 PoC、CLI 与外部导入流程，监控任何网络 socket/HTTP 调用；"
+      - "尝试启用 ExternalRealAdapter 但未提供授权/配置，检查是否 fail-closed 且不发起外调；"
+      - "使用故意放开网络的变异负控验证测试能变红。"
+    "expected_result": |-
+      默认配置零外部网络请求；ExternalRealAdapter 默认禁用，未授权/缺配置时明确拒绝或报错（fail-closed）， 不以模拟结果冒充实测；CLI 从不注入外部 transport；外部导入为离线脱敏数据且不落答案正文；负控可使测试变红。
+    "actual_result": |-
+      passed：默认零外调（静态无网络/子进程导入、全流程 socket 守卫 0 外调、模拟适配器零网络）；ExternalRealAdapter 默认禁用、授权不全或无 transport 时 fail-closed；CLI 仅在完整显式授权时构建且 transport 恒 None；t2/t3/t4 测试通过。真实外部服务接入未做（EXT-BLOCK-01，NA-005 候选待确认）。
+    "evidence":
+      "location": |-
+        tests/security/test_offline_zero_external.py；tests/security/test_external_service_boundary.py；tests/unit/test_stage7_runtime.py；tests/unit/test_stage7_cli.py；tests/unit/test_stage7_qa.py；tests/unit/test_reliability.py；docs/evidence/privacy-boundary.md §1.3；docs/evidence/e2e-drills.md §4.3
+      "test_run_id": |-
+        t2-20261216-security-54; t8-20261216-targeted-103; t4-20261216-full-2050; t6-20261216-clean-2118
+      "trace_id": |-
+        offline_guard.attempts=[]（0 次尝试）; privacy-blocked-e2e-001; privacy-unknown-branch-e2e-001
+    "status": "passed"
+    "owner_role": "安全/PoC/可靠性测试执行（t2/t4）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      NA-005（真实外部服务 PoC 探针）保持 pending_user_confirmation；OBS-SEC-02：ExternalRealAdapter 无内置 transport，真实外发路径离线不可测，以 fail-closed 等价覆盖。
+    "follow_up_issue_ids":
+      - "EXT-BLOCK-01"
+      - "OBS-SEC-02"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": "NA-005"
+  - "id": "ACC-POC-005"
+    "category": "poc_calibration"
+    "title": "固定复算命令：相同输入/规则/目录/价格/公式/协议快照得到一致结果，退出码符合约定"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "README.md"
+        "section": "4.7 报告、导出与复算（阶段 6）"
+        "lines": "315-447"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；已生成报告与完整快照引用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_recompute.py tests/e2e/test_report_api.py tests/unit/test_stage7_cli.py -q
+    "steps":
+      - "通过固定命令/API 对报告执行复算，与原始成本、排序、排除项逐项比对；"
+      - "验证 matched=0、mismatched=1、error=2 退出码与错误报告行为。"
+    "expected_result": |-
+      相同输入、规则、目录、价格、公式与协议快照下复算结果一致（matched）；任何差异明确报 mismatched 并指出字段； 缺失快照/错误输入返回 error 退出码，不伪报成功。
+    "actual_result": |-
+      passed：固定 CLI 复算在相同快照下 matched（比较 3300 字段、0 差异，仅忽略 $.created_at）；mismatched 退出码 1、显式错误退出码 2；REL-01 修复后 DB 不可用/损坏返回 storage_error/io_error、退出码 2、stderr JSON、无 traceback；演练 1/4 子进程复算两次 stdout 逐字节一致。
+    "evidence":
+      "location": |-
+        tests/unit/test_recompute.py；tests/unit/test_reliability.py；tests/unit/test_stage7_cli.py；tests/e2e/test_report_api.py；docs/evidence/release-candidate.md §4.3、§5；docs/evidence/reliability.md §2；docs/evidence/e2e-drills.md §3.1、§3.4
+      "test_run_id": |-
+        t4-20261216-full-2050; t5-20261216-drills-5; t6-20261216-clean-2118; t12-20261216-full-2059; t8-20261216-targeted-103
+      "trace_id": "run-cal-1; calver-1; trace-import-1"
+    "status": "passed"
+    "owner_role": "复算/可靠性/发布验证执行（t6）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "CLI 退出码契约由 t4 修复 REL-01 并回归；t6 两轮复算 matched；无隐藏外调。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-001"
+    "category": "privacy_security_abnormal"
+    "title": "默认零外调负控：未授权场景不发起任何外部网络请求"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.5 隐私测试"
+        "lines": "675-681"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境（禁网/受控网络）；socket/HTTP 客户端监控或 monkeypatch 负控可用。"
+    "command": ".venv/Scripts/python.exe -m pytest tests/security -q"
+    "steps":
+      - "运行画像评估、向导、文档分析、推荐、报告、PoC、校准全流程并监控网络调用；"
+      - "做故意放开网络的变异负控，确认测试会失败，恢复后通过。"
+    "expected_result": "在默认配置与未授权场景下，全流程外部网络请求数为 0；任何外部调用尝试被拒或测试捕获；负控能变红证明 检测有效；不存在隐藏 LLM/云服务/遥测调用。"
+    "actual_result": |-
+      passed：静态审计 app/ 与 tools/ 无网络/子进程导入；全流程 socket 守卫 0 外调尝试；外部适配器默认禁用/未授权 fail-closed；t2 54 例、t8 103 例复跑通过；证据记录负控与守卫。
+    "evidence":
+      "location": |-
+        tests/security/test_offline_zero_external.py；tests/security/test_external_service_boundary.py；tests/unit/test_stage7_runtime.py；tests/unit/test_reliability.py（test_full_api_flow_opens_no_network_socket）；docs/evidence/privacy-boundary.md §1.3；docs/evidence/e2e-drills.md §1
+      "test_run_id": |-
+        t2-20261216-security-54; t4-20261216-full-2050; t5-20261216-drills-5; t8-20261216-targeted-103; t6-20261216-clean-2118
+      "trace_id": |-
+        offline_guard.attempts=[]; privacy-blocked-e2e-001; privacy-unknown-branch-e2e-001
+    "status": "passed"
+    "owner_role": "安全/可靠性/演练测试执行（t2/t4/t5）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      OBS-SEC-01：offline_guard 仅放行回环本地 IPC；OBS-SEC-02：ExternalRealAdapter 无内置传输，真实外发路径离线不可测，以 fail-closed 等价覆盖。
+    "follow_up_issue_ids":
+      - "OBS-SEC-01"
+      - "OBS-SEC-02"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-002"
+    "category": "privacy_security_abnormal"
+    "title": "日志最小化：仅 method/path(不含查询串)/status/duration_ms/trace_id，不含请求体、别名、项目名、路径、原文、密钥"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.5 隐私测试"
+        "lines": "675-681"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；日志捕获（caplog/临时日志文件）与含敏感字段的请求样本。"
+    "command": ".venv/Scripts/python.exe -m pytest tests/unit/test_logging.py tests/security -q"
+    "steps":
+      - "以含查询串、请求体、企业别名、项目名、敏感原文、完整路径、API Key 的请求运行服务；"
+      - "检查访问日志/错误日志/异常栈内容；验证 uvicorn --no-access-log 启动方式。"
+    "expected_result": |-
+      应用请求日志只含 method、path（不含查询串）、status、duration_ms、trace_id；不记录请求体、查询串、请求头、 企业别名/项目名、敏感原文、完整路径/文件名、密钥；异常日志最小化且客户端响应不泄露内部细节。
+    "actual_result": |-
+      passed：请求日志仅 method/path（不含查询串）/status/duration_ms/trace_id；非法 X-Request-ID 被替换且不回显；422 仅字段级、404 不回显任意路径秘密、500 通用错误体无堆栈/路径；DB/报告导出不存请求秘密；测试通过。
+    "evidence":
+      "location": |-
+        tests/security/test_log_data_minimization.py；tests/unit/test_logging.py；docs/evidence/privacy-boundary.md §1.4
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103"
+      "trace_id": "trace-priv-log-001; trace-priv-404; trace-priv-500"
+    "status": "passed"
+    "owner_role": "安全测试执行（t2）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      OBS-SEC-04：请求日志记录 URL path 元数据（既有契约，不含查询串/请求体/头）；OBS-SEC-03：404 profile_trace_id 回显属既有契约。
+    "follow_up_issue_ids":
+      - "OBS-SEC-03"
+      - "OBS-SEC-04"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-003"
+    "category": "privacy_security_abnormal"
+    "title": "数据出域四类分别授权：false 与 unknown 都不视为允许；区域限制/本地处理授权不能替代外部分析授权"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.1.1 输入三态、缺省与矛盾处理"
+        "lines": "54-66"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.5 权限、隐私与审计"
+        "lines": "850-870"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.8 人工复核与合规表述"
+        "lines": "915-928"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.2 规则测试"
+        "lines": "638-645"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；可分别设置原始文档、检索片段、用户问题、模型输出出域字段与区域/本地处理授权字段的画像。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/contracts/test_company_profile_assessment.py tests/security -q
+    "steps":
+      - "逐一把出域字段设为 false/unknown/true，交叉设置外部服务区域、本地处理授权与外部模型/分析授权；"
+      - "检查评估与推荐中公共 API/外部服务的可行性结论与待确认项。"
+    "expected_result": |-
+      原始文档、检索片段、用户问题（提示词）、模型输出四类数据分别判定是否允许出域；false 与 unknown 均不解释为允许； 外部服务区域限制不能覆盖数据出域禁令；本地处理授权不能替代外部分析授权；true 但无相应授权时仍按授权边界处理。
+    "actual_result": |-
+      passed：四类出域字段分别判定；false 与 unknown 均不视作允许；区域限制/本地处理授权不能覆盖禁令；unrestricted+false 为硬冲突 blocked；本地处理确认不外推外部分析授权；t2 测试通过。
+    "evidence":
+      "location": |-
+        tests/security/test_privacy_data_egress.py；tests/contracts/test_company_profile_assessment.py；docs/evidence/privacy-boundary.md §1.1
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": "privacy-unknown-branch-e2e-001"
+    "status": "passed"
+    "owner_role": "安全测试执行（t2）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "授权边界的合规结论最终由企业安全/法务确认（ACC-COMP-001）；系统只执行边界判定。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-004"
+    "category": "privacy_security_abnormal"
+    "title": "权限与风险：部门/角色/个人/文档级 ACL 检索前过滤，审计/引用/人工复核不可绕过"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.4 硬约束规则引擎"
+        "lines": "232-249"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.5 权限、隐私与审计"
+        "lines": "850-870"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.2 规则测试"
+        "lines": "638-645"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；权限场景标准案例与 ACL 规则夹具。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/cases/test_case_scenarios.py tests/cases/test_recommendation_flow.py tests/security -q
+    "steps":
+      - "构造部门/角色/个人/文档级权限场景与风险等级场景；"
+      - "检查推荐方案中的检索前 ACL 过滤、引用、审计与人工复核要求是否强制且不可被加分项抵消。"
+    "expected_result": "权限场景方案必须包含检索前 ACL 过滤（不在检索后依赖展示层过滤）；高风险场景必须包含引用、审计与人工复核； 硬约束不因评分高而被忽略；权限未知不假定无权限。"
+    "actual_result": |-
+      passed：部门/角色/个人/文档级 ACL 粒度场景要求检索前过滤组件；高风险三保障不可绕过；错误风险/成本偏好不能抵消硬约束；unknown ACL 保守确认；t2 与案例测试通过。
+    "evidence":
+      "location": |-
+        tests/security/test_acl_and_safeguard_boundary.py；tests/cases/test_case_scenarios.py；tests/cases/test_recommendation_flow.py；docs/evidence/privacy-boundary.md §1.2
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "安全/案例测试执行（t2/t4）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "方案输出含 ACL/审计/引用/人工复核约束，不代表生产权限已配置或人工已审批。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-005"
+    "category": "privacy_security_abnormal"
+    "title": "外部 OCR / 大模型 / 监控服务分别核验授权边界；无对应组件时记录事实并保持 NA 候选待确认"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.8 人工复核与合规表述"
+        "lines": "915-928"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；代码与依赖清单可静态检查，运行时可监控网络/进程调用。"
+    "command": ".venv/Scripts/python.exe -m pytest tests/security -q"
+    "steps":
+      - "盘点代码/配置/依赖中的外部 OCR、大模型、监控/遥测服务引用与 HTTP 客户端调用；"
+      - "对存在的外部组件验证独立授权与默认禁用；对不存在的组件记录事实并关联 NA 候选。"
+    "expected_result": |-
+      外部 OCR、外部模型/分析、监控服务各自按企业授权字段与边界判定；不存在未经授权的外部调用；当前架构中无外部 OCR/监控现成组件的事实被记录（关联 NA-002/NA-003），对应验收是否 not_applicable 保持待用户确认； 不凭空编造 OCR/监控开关或伪造授权。
+    "actual_result": |-
+      passed：外部 OCR/大模型/监控分别按企业外部服务授权与区域边界判定；无授权/授权冲突/unknown fail-closed；架构目录外部组件仅为模型服务；无外部 OCR/监控组件的事实已记录（OBS-SEC-05，NA-002/NA-003 待确认）；未编造开关。
+    "evidence":
+      "location": |-
+        tests/security/test_external_service_boundary.py；tests/security/test_privacy_data_egress.py；docs/evidence/privacy-boundary.md §1.1、§2；docs/evidence/injection-file-api.md §5
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "安全测试执行（t2）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      NA-002/NA-003 保持 pending_user_confirmation，未标 not_applicable；真实外部 OCR/LLM/监控对接未做（EXT-BLOCK-01）。
+    "follow_up_issue_ids":
+      - "OBS-SEC-05"
+      - "EXT-BLOCK-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": "NA-002"
+  - "id": "ACC-SEC-006"
+    "category": "privacy_security_abnormal"
+    "title": "注入防护：项目名/别名/其它选项/自定义设备/文件名/错误原因/目录文本均不可注入脚本、事件属性、javascript: 或远程资源"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 6：报告与导出"
+        "lines": "580-600"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；可控注入文本样本与 HTML 报告/结果页面生成路径。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_html_safety.py tests/security -q
+    "steps":
+      - "在所列全部字段注入 <script>、事件属性、javascript: 链接、远程图片/iframe 等；"
+      - "生成 HTML 报告、结果页面与错误页，检查内容、CSP 与 JSON 导出。"
+    "expected_result": |-
+      HTML 中所有用户输入/目录文本被转义，不作为可信 HTML 渲染；不产生可执行脚本、事件属性或 javascript: URL； 不加载恶意远程资源；错误原因展示也转义；JSON 导出保持结构化且无脚本执行面；服务不崩溃。
+    "actual_result": |-
+      passed：HTML 中项目名/别名/选项/设备/文件名/错误原因/目录文本全部转义；无脚本/事件属性/javascript:/远程资源；JSON 保持结构化；静态 JS 汇审计与 API 测试通过；负控（替换转义函数）能变红后恢复；t8 复跑 103 passed。
+    "evidence":
+      "location": |-
+        tests/security/test_html_injection.py；tests/security/test_pages_injection.py；tests/security/test_negative_controls.py；tests/unit/test_html_safety.py；docs/evidence/injection-file-api.md §1.1、§3
+      "test_run_id": "t3-20261216-security-29; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "安全测试执行（t3）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "OBS-BROWSER-01：无真实浏览器 DOM/CSP 执行验证（见 ACC-REPORT-006）。"
+    "follow_up_issue_ids":
+      - "OBS-BROWSER-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-007"
+    "category": "privacy_security_abnormal"
+    "title": "文件与路径安全：路径穿越、符号链接/junction、越权读取、只读、资源上限拒绝"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.3 本地文档分析器"
+        "lines": "205-230"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；临时目录夹具可创建符号链接/junction、越界路径、超限文件与只读目录。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_document_analyzer.py tests/security -q
+    "steps":
+      - "对文档分析器/导入入口提交 ../ 路径、绝对路径、工作区外路径、符号链接/junction、越权文件、超大文件/文件数超限、只读目录；"
+      - "检查拒绝行为、错误信息与是否发生越权读取或修改。"
+    "expected_result": |-
+      越界/路径穿越/符号链接或 junction 越权/未授权路径被拒绝且不泄露真实路径内容；只读目录不被写入； 超大/超数量资源按上限拒绝并明确报错；错误不回显敏感绝对路径；失败被计数而非静默忽略。
+    "actual_result": |-
+      passed：路径穿越/输出落在输入目录/输出覆盖输入拒绝；符号链接/junction/深度逃逸拒绝；ZIP 炸弹/加密/损坏/伪装/宏/公式/脚本/远程 HTML 不泄露；只读语料不被修改；t3 7 个文件安全测试（含参数化）与 t8 复跑通过。
+    "evidence":
+      "location": |-
+        tests/security/test_file_security.py；tests/security/test_negative_controls.py；tests/unit/test_document_analyzer.py；docs/evidence/injection-file-api.md §1.2、§2、§3
+      "test_run_id": "t3-20261216-security-29; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "安全测试执行（t3）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "office_parser.py:105-113 修复 UTF-16/32 编码 DTD 绕过（4 编码参数化回归）；输出目录包含负控可红。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-008"
+    "category": "privacy_security_abnormal"
+    "title": "导入 JSON 安全：大小/嵌套深度/schema 校验/未知字段/重复键/NaN 被拒绝或规范化"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.8 人工复核与合规表述"
+        "lines": "915-928"
+      - "document": "README.md"
+        "section": "5. API 概览"
+        "lines": "560-633"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；构造超限、深嵌套、未知字段、重复键、NaN/Infinity、类型错误 JSON 样本。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_request_limits.py tests/unit/test_document_profile_contract.py tests/security -q
+    "steps":
+      - "向画像/文档画像/推荐/导入端点提交各种恶意或非法 JSON；"
+      - "检查状态码、统一错误结构、是否发生部分写入与错误回显。"
+    "expected_result": |-
+      超限返回 413，超深/非法/未知字段/NaN/重复键等按统一 422 validation_error 拒绝且不回显输入值；schema 校验严格； 不产生部分写入或字段被静默改写；合法未知字段处理符合契约。
+    "actual_result": |-
+      passed（按既有契约范围）：依赖请求限制层的接口对超大/超深/超长数组字符串返回 413/422；NaN/Infinity/未知字段/非法枚举/负数/倒置范围返回 422 且不反射恶意值；非法 trace_id/重复提交/非法状态迁移/缺失/blocked 快照按统一错误拒绝；类 SQL 查询参数化。
+    "evidence":
+      "location": |-
+        tests/security/test_api_inputs.py；tests/unit/test_request_limits.py；tests/unit/test_document_profile_contract.py；docs/evidence/injection-file-api.md §1.3、§5
+      "test_run_id": "t3-20261216-security-29; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "安全测试执行（t3）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      OBS-SEC-07：全局请求体上限未覆盖非向导接口（既有契约），非向导 5MB body 被 Schema 422 拒绝；若要求所有写接口 413 需另行评审并修改既有契约测试。
+    "follow_up_issue_ids":
+      - "OBS-SEC-07"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-009"
+    "category": "privacy_security_abnormal"
+    "title": "API 异常处理与暴露面：错误不回显输入、500 固定文案、/docs 等关闭、仅本机监听、错误码约定"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "README.md"
+        "section": "5. API 概览"
+        "lines": "560-633"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+      - "document": "README.md"
+        "section": "12. 故障排查"
+        "lines": "1007-1027"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；本地 FastAPI 测试宿主可注入故障/非法请求。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_errors.py tests/unit/test_health.py tests/e2e/test_company_profiles_api.py tests/security -q
+    "steps":
+      - "触发 404/405/409/413/422/500 等错误并检查统一错误结构与 trace_id；"
+      - "访问 /docs、/redoc、/openapi.json；检查默认监听地址与认证/限流边界说明；核对错误不回显输入。"
+    "expected_result": |-
+      错误响应结构统一、含错误码与 trace_id，不回显请求输入或内部异常；未预期异常返回 500 通用文案； /docs、/redoc、/openapi.json 不可用（按设计返回 404）；默认只绑定本机回环地址；文档明确本地开发无认证/ 授权/HTTPS/限流/CSRF 的边界，不宣称生产安全；未授权/不存在/冲突行为符合契约。
+    "actual_result": |-
+      passed：错误统一 JSON 外壳含 code/message/details/trace_id，不回显输入/堆栈/路径/SQL；500 通用文案；/docs、/redoc、/openapi.json 关闭（release 检查 /docs 关闭且 /wizard 可达）；默认仅监听 127.0.0.1；README/部署文档明确无认证/授权/HTTPS/限流/CSRF 的本地开发定位；404/冲突行为符合契约。
+    "evidence":
+      "location": |-
+        tests/security/test_api_inputs.py；tests/unit/test_errors.py；tests/unit/test_health.py；tests/e2e/test_company_profiles_api.py；docs/evidence/injection-file-api.md §1.3；docs/evidence/release-candidate.md §3、§4.3；docs/deployment-operations.md；README.md §6
+      "test_run_id": "t3-20261216-security-29; t6-20261216-clean-2118; t8-20261216-targeted-103"
+      "trace_id": "trace-priv-404; trace-priv-500"
+    "status": "passed"
+    "owner_role": "安全/发布验证执行（t3/t6）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "无认证等为明确边界，不宣称生产安全；OBS-SEC-03/04 为既有契约细节。"
+    "follow_up_issue_ids":
+      - "OBS-SEC-03"
+      - "OBS-SEC-04"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-010"
+    "category": "privacy_security_abnormal"
+    "title": "异常不得静默成功：DB/目录/规则/价格/快照/文档/PoC/报告/复算失败均 fail-closed，无隐藏 LLM 调用"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项"
+        "lines": "963-1006"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；可用只读目录、故障注入、受控临时路径、损坏快照/文档/PoC 结果模拟，不破坏真实数据。"
+    "command": ".venv/Scripts/python.exe -m pytest tests/security -q"
+    "steps":
+      - |-
+        故障注入：数据库不可用/写入失败、目录/规则/价格/快照缺失或损坏、文档解析部分失败、成本项未知/价格不适用、PoC 中断/超时/部分完成/无效结果、报告生成失败/复算快照缺失；
+      - "检查各入口是否 fail-closed、错误码/trace 是否可追踪、是否出现隐藏 LLM 调用或静默成功。"
+    "expected_result": |-
+      所有故障路径明确报错或返回显式 unknown/blocked，不静默成功、不以 0/空结果冒充成功、不生成可误导的报告/推荐； 错误可追踪；无隐藏 LLM 调用；数据库可恢复性不被测试破坏；可选项（大模型解释器）未实现以事实记录并保留 NA 候选。
+    "actual_result": |-
+      passed（故障注入类，非真实硬件故障）：DB 不可用/写入失败 500 原子且可重试无孤儿、缺快照复算 409 不改报告、读取失败不再静默回退（t11/t12）、PoC partial/failed 保留、校准拒绝不归零、报告/复算失败显式、无隐藏 LLM/网络导入；t4/t11/t12/t8 测试通过。真实 ENOSPC 未复现。
+    "evidence":
+      "location": |-
+        tests/unit/test_reliability.py；tests/unit/test_report_store_failclosed.py；tests/security/test_offline_zero_external.py；tests/unit/test_stage7_runtime.py；tests/unit/test_stage7_calibration.py；docs/evidence/reliability.md §3、§4、§11、§12；docs/evidence/privacy-boundary.md §1.3
+      "test_run_id": |-
+        t4-20261216-full-2050; t11-20261216-full-2055; t12-20261216-full-2059; t8-20261216-targeted-103; t6-20261216-clean-2118
+      "trace_id": |-
+        API 存储错误 trace_id 与 X-Request-ID 相同（见 tests/unit/test_reliability.py 与 reliability.md §3）
+    "status": "passed"
+    "owner_role": "可靠性/安全测试执行（t4/t11/t12）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      OBS-REL-01（API 存储错误统一 500 internal_error，可 trace）；OBS-REL-02（真实 ENOSPC 未复现，以 SQLite 写失败注入/不可打开 DB 等价覆盖）；OBS-REL-03（首轮 3 个 recommendation_engine 瞬时失败已保留记录，重跑与全量通过）；NA-001 待确认。
+    "follow_up_issue_ids":
+      - "OBS-REL-01"
+      - "OBS-REL-02"
+      - "OBS-REL-03"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-011"
+    "category": "privacy_security_abnormal"
+    "title": "数据不可变与损坏/篡改行 fail-closed；SQL 参数化；快照不可更新/删除"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.6 模型与硬件目录"
+        "lines": "272-289"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "README.md"
+        "section": "7. 数据与 SQLite"
+        "lines": "654-725"
+      - "document": "README.md"
+        "section": "8. 契约与版本化数据"
+        "lines": "726-764"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；临时 SQLite 数据库可直接检查/篡改副本。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_db.py tests/unit/test_recommendation_store.py tests/unit/test_report_store.py tests/unit/test_stage7_runtime.py -q
+    "steps":
+      - "验证快照/推荐/报告/校准/观测表的不可变约束与触发器；直接 UPDATE/DELETE 应被拒绝；"
+      - "篡改或损坏数据库备份中的行/快照后读取，检查 fail-closed；检查 SQL 使用参数化。"
+    "expected_result": |-
+      不可变记录（快照、建议、报告、校准、基准观测等）通过约束/触发器防止改写删除；损坏或篡改数据被检测并 拒绝用于生成或复算（fail-closed）；数据库写入原子，失败不留下半写入；查询参数化，无字符串拼接注入。
+    "actual_result": |-
+      passed：快照/建议/报告/校准/基准观测不可变（触发器/约束拒绝 UPDATE/DELETE）；损坏/篡改行 fail-closed；写入原子、失败无半写入/孤儿；查询参数化（t3 类 SQL 注入用例）；t4/t11/t12 故障注入回归通过。
+    "evidence":
+      "location": |-
+        tests/unit/test_db.py；tests/unit/test_recommendation_store.py；tests/unit/test_report_store.py；tests/unit/test_report_store_failclosed.py；tests/unit/test_stage7_runtime.py；tests/security/test_api_inputs.py；docs/evidence/reliability.md §3、§11、§12
+      "test_run_id": |-
+        t4-20261216-full-2050; t11-20261216-full-2055; t12-20261216-full-2059; t8-20261216-targeted-103; t6-20261216-clean-2118
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "数据库/可靠性/安全测试执行（t4/t11/t12）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "不可变约束由数据库触发器保障（既有契约）；t11/t12 收窄存储层静默 except，旧代码负控可红。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-SEC-012"
+    "category": "privacy_security_abnormal"
+    "title": "外部监控/遥测/审计外发组件核验：无外发组件、无隐藏遥测，记录事实并保持 NA-003 候选待确认"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；依赖/配置/代码可静态检查，运行时可监控网络与子进程/遥测调用。"
+    "command": ".venv/Scripts/python.exe -m pytest tests/security -q"
+    "steps":
+      - "盘点依赖与代码中的 APM、监控、遥测、日志外发、审计上报组件与 HTTP 客户端调用；"
+      - "运行主流程并监控外发行为，核对审计/追踪数据仅落本机 SQLite 与本地日志；记录事实并关联 NA-003 候选。"
+    "expected_result": |-
+      当前架构中无外部监控/遥测/审计外发组件，默认配置下无任何遥测或日志外发请求；审计与追踪数据仅保存在本机； 若未来加入此类组件必须单独授权并重新验收；是否将相关验收标为 not_applicable 保持待用户确认，不擅自生效。
+    "actual_result": |-
+      passed（事实核验）：app/tools 静态无遥测/隐式更新/网络/子进程导入；静态资源仅同源相对资源；默认配置无遥测或日志外发；审计与追踪仅本机；无外部监控/审计外发组件（OBS-SEC-05）；NA-003 候选保持待确认。
+    "evidence":
+      "location": |-
+        tests/security/test_offline_zero_external.py；tests/security/test_privacy_data_egress.py；docs/evidence/privacy-boundary.md §1.3、§2；docs/evidence/release-candidate.md §4.5
+      "test_run_id": "t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118"
+      "trace_id": "offline_guard.attempts=[]"
+    "status": "passed"
+    "owner_role": "安全测试执行（t2）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "NA-003 保持 pending_user_confirmation，未标 not_applicable；若未来加入外部监控/审计组件，须单独授权并重新验收。"
+    "follow_up_issue_ids":
+      - "OBS-SEC-05"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": "NA-003"
+  - "id": "ACC-OPS-001"
+    "category": "reproducibility_ops"
+    "title": "相同输入/规则/目录/价格/公式/协议快照下核心结论与报告可复现（重复运行一致）"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.6 Planner 自身安全与可复算性"
+        "lines": "683-690"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；固定版本代码、规则目录、目录快照、价格快照与演示输入。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_recompute.py tests/unit/test_stage7_contracts.py tests/e2e/test_report_api.py -q
+    "steps":
+      - "在相同快照下重复执行推荐/报告生成（含 docs/demo_stage6.py 等演示路径），比较成本、三档、排序、排除项与报告 digest/导出字节；"
+      - "改变无关时间/运行顺序，确认结果不受非确定性因素影响（时间戳字段按契约排除）。"
+    "expected_result": |-
+      相同输入/规则/目录/价格/公式/协议快照重复运行得到相同核心结论与一致报告内容/digest； 排序确定、无随机性与未固定字典顺序导致的差异；复算 matched。
+    "actual_result": |-
+      passed：两轮独立临时库+uvicorn 127.0.0.1 流程得到相同 recommendation_id/report_id/核心摘要（recommendation_body_sha256=4e8c74…、report_core_sha256=a4ccecf2…、HTML 规范化摘要 d542b993…）；JSON 导出核心摘要一致；唯一差异为契约内嵌 created_at；固定复算 matched（3300 字段、0 差异）；演练子进程两次 stdout 一致。
+    "evidence":
+      "location": |-
+        docs/evidence/release-candidate.md §4.3、§5；docs/evidence/release-candidate-run.json reproducibility；docs/evidence/e2e-drills.md §3.1、§3.4；tests/unit/test_recompute.py
+      "test_run_id": "t6-20261216-release-37; t6-20261216-clean-2118; t5-20261216-drills-5"
+      "trace_id": |-
+        rec_79e2b0eafcd1de0c2e91475fceabe8ef; report_3f0a94055026c56113540e8f030956aa; report_core_sha256=a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb
+    "status": "passed"
+    "owner_role": "发布验证执行（t6）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      OBS-DIGEST-01（已由 t13 刷新关闭，t18 重跑后保持关闭）：复现性验证的 release_input_digest 在 t6 记录为 sha256:48abe4a726061df662cc34c2f0f46b65619be58032140c2dc2b942bc26b60e71（271 文件/188.87s 为历史）；t13 文档定稿后重跑为 sha256:5b7e259f69405917ea1e4194749394b45fdf51f3a2015a45eb061761bc780fa8（generated_at 2026-12-16T07:37:24Z、干净副本 278 文件、全量 2118 passed/183.33s，同为历史）；t18 在 README 冻结后重跑为 sha256:53ce0fdb96689f65e1135f872c94eb5dfb3efae8a7b72d25d945dd27cec8a8b0（generated_at 2026-12-16T08:03:51.838239+00:00、干净副本 279 文件、全量 2118 passed/167.66s，37/37）；README 已由 t17 定稿冻结，docs/ 不计入摘要但计入干净副本文件数；不改变本项已验证的相同输入复现结论。
+    "follow_up_issue_ids":
+      - "OBS-DIGEST-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-OPS-002"
+    "category": "reproducibility_ops"
+    "title": "干净环境/全新虚拟环境按 README 安装、初始化数据库、启动服务、健康检查、最小推荐、导出报告、复算"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "8. 推荐技术栈"
+        "lines": "434-450"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "README.md"
+        "section": "1. 环境要求"
+        "lines": "23-42"
+      - "document": "README.md"
+        "section": "2. 安装"
+        "lines": "44-76"
+      - "document": "README.md"
+        "section": "4. 快速开始"
+        "lines": "103-140"
+    "acceptance_type": "manual_check"
+    "precondition": "干净环境/全新虚拟环境；无开发者机器隐含缓存与环境变量；网络安装依赖若未获用户批准则记为待批准项，不伪造成功。"
+    "command": ""
+    "steps":
+      - "按 README 创建虚拟环境并按锁定依赖安装（离线优先；需联网的步骤记录为待批准项或已批准记录）；"
+      - "执行 python -m app.db.init_db、启动 uvicorn 并检查 /healthz；"
+      - "按 README 4.4–4.8 完成最小推荐、导出报告与固定命令复算；记录版本、命令、输出与失败点。"
+    "expected_result": |-
+      不依赖开发者机器隐含文件/环境变量/缓存、不需要未声明系统服务；初始化幂等且只打印数据库路径； 服务默认仅监听 127.0.0.1；/healthz 返回预期版本；示例数据不污染正式数据库；最小推荐/报告/复算按 README 可完成； 离线约束导致的待批准步骤被如实记录，不伪报已通过。
+    "actual_result": |-
+      blocked：离线等价验证通过（t18 在 README 冻结后干净副本 279 文件、全量 2118 passed/167.66s、37/37 通过，generated_at 2026-12-16T08:03:51.838239+00:00、release_input_digest sha256:53ce0fdb…；t13 的 278 文件/183.33s 与 t6 首轮 271 文件/188.87s 为历史；README 已冻结；全新 venv 离线重定位 site-packages+剥离环境，pip check 干净；init_db 幂等、契约 --check 0、demo rc 0、两轮端到端、复算 matched、默认库全零、仅 127.0.0.1）；但从零 pip install -r requirements-dev.txt 需访问 PyPI 未获批准（RC-BLOCK-01），带哈希完整传递依赖锁/wheelhouse 未生成（RC-BLOCK-02）。
+    "evidence":
+      "location": |-
+        docs/evidence/release-candidate.md §2–§7；docs/evidence/release-candidate-run.json（verdict=pass，37/37 checks，blocked_items RC-BLOCK-01/02）；docs/release-candidate.md §2；docs/deployment-operations.md
+      "test_run_id": "t6-20261216-release-37; t13-20261216-release-37; t18-20261216-release-37; t6-20261216-clean-2118; t18-20261216-clean-279"
+      "trace_id": null
+    "status": "blocked"
+    "owner_role": "发布验证执行（t6）；运维负责人真机确认（待）；docs 回填"
+    "notes": "不得以离线重定位替代项伪报从零安装通过；解除条件：用户批准一次性 PyPI 访问或提供离线 wheelhouse，之后补做并更新证据。"
+    "follow_up_issue_ids":
+      - "RC-BLOCK-01"
+      - "RC-BLOCK-02"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-OPS-003"
+    "category": "reproducibility_ops"
+    "title": "默认只监听 127.0.0.1；无认证/限流/HTTPS 的本地开发定位明确；数据/日志/输出目录行为清晰"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "5.3 本地文档分析器"
+        "lines": "205-230"
+      - "document": "README.md"
+        "section": "6. 日志、隐私与安全说明"
+        "lines": "634-653"
+      - "document": "README.md"
+        "section": "7. 数据与 SQLite"
+        "lines": "654-725"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项"
+        "lines": "963-1006"
+    "acceptance_type": "manual_check"
+    "precondition": "本地离线环境；README 与启动配置可用；可检查监听地址与目录行为。"
+    "command": ""
+    "steps":
+      - |-
+        按 README 启动服务，检查监听地址/端口与 /healthz；核对 README 第 6/11 节关于认证、授权、HTTPS、限流、CSRF 与本地开发边界的说明；
+      - "检查数据（RAG_PLANNER_DB_PATH）、日志、输出目录与示例数据隔离行为，确认不向公网暴露、不污染正式数据库。"
+    "expected_result": |-
+      默认只绑定 127.0.0.1（未指定 0.0.0.0）；README 明确本版本无认证/授权/HTTPS/限流/CSRF 且仅本地开发使用，不宣称生产安全； 数据/日志/输出目录行为与文档一致、路径可配置；文档不出现与实现矛盾的部署/安全承诺。
+    "actual_result": |-
+      passed：发布验证确认 uvicorn 仅绑定 127.0.0.1（日志 Uvicorn running on http://127.0.0.1:<port>，静态审计 wildcard_bind_references=<none>）；README §6、部署运维文档明确无认证/授权/HTTPS/限流/CSRF、本地开发单用户定位、数据/日志/输出目录与配置；与实现一致。
+    "evidence":
+      "location": |-
+        docs/evidence/release-candidate.md §3、§4.3、§4.5；docs/evidence/release-candidate-run.json static_audit；docs/deployment-operations.md；README.md §6、§3
+      "test_run_id": "t6-20261216-release-37"
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "发布验证与文档核对（t6/t7）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "manual_check 由发布验证记录与文档核对完成，非独立人工复核签名；不宣称生产安全。"
+    "follow_up_issue_ids": []
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-OPS-004"
+    "category": "reproducibility_ops"
+    "title": "全量回归通过、既有测试未删减未放宽断言、契约导出 --check 通过"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "11.3 标准案例回归"
+        "lines": "647-657"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "README.md"
+        "section": "9. 测试"
+        "lines": "765-811"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；已安装锁定测试依赖；阶段 8 新增测试就位。"
+    "command": ".venv/Scripts/python.exe -m pytest -q"
+    "steps":
+      - "运行全量 pytest；对比基线收集数与用例数，检查是否有删除/跳过/放宽断言；"
+      - "运行契约导出检查命令（按 README 9 的记录）确认退出码 0。"
+    "expected_result": |-
+      全量测试通过（或失败项如实记录并保持 failed）；测试用例数量不低于基线且无未说明的 skip/xfail； 既有断言未被放宽；契约导出与版本化数据 --check 通过；测试告警如实记录。
+    "actual_result": |-
+      passed：t18 在 README 冻结后干净副本（279 文件）全量 pytest 2118 passed/0 failed/1 第三方 warning（167.66s）；t13 干净副本（278 文件，183.33s）与 t10 独立复核连续两次全量 2118 passed（162.50s / 159.15s）、t8 复跑安全/演练/可靠性 103 passed（28.61s）为历史/复核节点；契约 --check rc=0；基线 2015+新增 103=2118，无删减/无放宽；t6 首轮 188.87s/271 文件为历史；首轮 3 个 recommendation_engine 瞬时失败如实保留记录、t10 两次全量未复现（OB-04，保留观察），t16 复核未改变该观察项结论。
+    "evidence":
+      "location": |-
+        docs/evidence/release-candidate.md §4.1；docs/evidence/reliability.md §1、§11、§12；docs/evidence/injection-file-api.md §4；docs/evidence/privacy-boundary.md §4；docs/evidence/e2e-drills.md §1；docs/release-candidate.md
+      "test_run_id": |-
+        t6-20261216-clean-2118; t8-20261216-targeted-103; t12-20261216-full-2059; t2-20261216-full-2113
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "全量回归/发布验证执行（t6/t12/t2）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": |-
+      OBS-REL-03 记录瞬时失败，t10 独立复核连续两次全量 2118 passed（162.50s / 159.15s）未复现、保留观察（OB-04）；OBS-DIGEST-01 已由 t13 刷新关闭，t18 在 README 冻结后重跑（新摘要 sha256:53ce0fdb…/279 文件/167.66s）后保持关闭（旧摘要 48abe4a7…/271/188.87s 与 t13 5b7e259f…/278/183.33s 仅历史）；t10/t16 两轮独立复核 verdict=needs_revision（产品/测试/安全/发布通过；IR-01/02/03 与 IR-05/06 已由 t15/t17–t19 修订）；t20 第 3 轮独立复核 verdict=pass，t14 已收口；t10 两次全量 2118 passed（162.50s/159.15s）未复现瞬时失败（OB-04，保留观察）。
+    "follow_up_issue_ids":
+      - "OBS-REL-03"
+      - "OBS-DIGEST-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": null
+  - "id": "ACC-OPS-005"
+    "category": "reproducibility_ops"
+    "title": "交付文档齐全一致：README、部署运维、试点操作、验收报告、人工确认清单、下一轮迭代清单"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.8 人工复核与合规表述"
+        "lines": "915-928"
+      - "document": "README.md"
+        "section": "10. 当前目录结构"
+        "lines": "812-962"
+    "acceptance_type": "manual_check"
+    "precondition": "阶段 8 文档任务产出就位；各证据文件可读。"
+    "command": ""
+    "steps":
+      - |-
+        逐项核对 README 更新、docs/deployment-operations.md、docs/pilot-operation-guide.md、docs/acceptance-report.md、docs/human-acceptance-checklist.md、docs/next-iteration-backlog.md、docs/acceptance-matrix.yaml 的存在性、相互引用与事实一致性；
+      - "核对文档与实际命令/版本/证据是否一致，确认不出现未经证实的合规或性能承诺。"
+    "expected_result": "所有交付文档存在且内容一致；命令、版本、证据位置可复核；人工确认项明确列为待人工角色确认； 验收结论基于事实与证据；不伪造确认/签名；文档间无冲突表述。"
+    "actual_result": |-
+      passed：README.md、docs/deployment-operations.md、docs/pilot-operation-guide.md 已由 t7 交付；docs/acceptance-report.md、docs/human-acceptance-checklist.md、docs/next-iteration-backlog.md 已由 t9 生成（413/162/158 行），链接已闭合；t10 独立复核 verdict=needs_revision（证据 docs/evidence/independent-review.md；产品/测试/安全/发布数据通过；IR-01/02/03 文档一致性需修订，IR-04 根目录未跟踪探针输出已由 captain 删除）→ t15 修订 IR-01/02/03 并重生成矩阵摘要；t16 第二轮独立复核 verdict=needs_revision（IR-05 发布摘要自引用、IR-06 收口轮次表述）→ t17 定稿冻结 README.md（sha256 e76b11d6…）、t18 在 README 冻结后重跑发布验证（37/37、digest sha256:53ce0fdb…、279 文件、167.66s）、t19 同步新摘要到 docs 并修正 IR-06 表述（未改 README）；t20 第三轮独立复核 verdict=pass（IR-05、IR-06 关闭；docs/evidence/independent-review.md 已追加复核第 3 轮记录）；t14 据 t20 收口：复核 t9 文档存在（413/162/158 行，本报告/人工清单/迭代清单已更新为 55 passed/5 pending/1 blocked）、矩阵校验器 rc=0、summary 与 YAML 一致（61 项：55 passed/5 pending/1 blocked/0 failed/0 not_applicable；4 项人工确认 pending；6 项 NA 候选 pending_user_confirmation），DOC-BLOCK-01 关闭；不代替人工签认。
+    "evidence":
+      "location": |-
+        README.md（已冻结，sha256 e76b11d6…）；docs/deployment-operations.md；docs/pilot-operation-guide.md；docs/acceptance-report.md；docs/human-acceptance-checklist.md；docs/next-iteration-backlog.md；docs/acceptance-matrix.yaml；docs/acceptance-matrix.summary.json；docs/evidence/independent-review.md（t10/t16 needs_revision、t20 verdict=pass）；docs/release-candidate.md；docs/evidence/release-candidate.md；docs/evidence/release-candidate-run.json；校验：.venv/Scripts/python.exe -X utf8 scripts/validate_acceptance_matrix.py --write-summary（rc=0）
+      "test_run_id": null
+      "trace_id": null
+    "status": "passed"
+    "owner_role": "docs 汇编（t7/t8/t15/t19/t14 收口）；独立评审人（t10/t16 needs_revision → t20 verdict=pass）；人工角色确认（待）"
+    "notes": "已收口：t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）后由 t14 将本项置为 passed；t10/t16 needs_revision 保留为历史；DOC-BLOCK-01 已关闭；t9 三份文档存在、链接闭合、统计更新为 55/5/1；t18 发布证据已刷新、OBS-DIGEST-01 保持关闭；4 项人工确认与 6 项 NA 候选未变，docs 不代替人工确认。"
+    "follow_up_issue_ids":
+      - "DOC-BLOCK-01"
+    "evidence_class": "human_review"
+    "not_applicable_candidate": null
+  - "id": "ACC-COMP-001"
+    "category": "compliance_human_confirmation"
+    "title": "合规表述不越界：系统不自行宣称合规/认证/数据一定安全/性能满足生产/推荐即采购；表述经企业安全/法务确认"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "15.3 证据局限"
+        "lines": "768-775"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "15.4 对版本的影响"
+        "lines": "776-781"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.5 权限、隐私与审计"
+        "lines": "850-870"
+    "acceptance_type": "human_confirmation"
+    "precondition": "验收报告/README/合规说明草案已准备；企业安全与法务人工角色在场；已区分系统验证事实与企业声明。"
+    "steps":
+      - "由企业安全/法务人工角色审阅合规表述与报告中的合规边界，核对是否有未经确认的合规/认证/数据安全/生产性能承诺；"
+      - "记录确认结论、确认人角色、日期、保留意见与待确认项到 docs/human-acceptance-checklist.md；不得由系统代签。"
+    "expected_result": |-
+      所有合规表述可追溯到企业确认或版本化规则来源，并明确由企业安全/法务确认而非系统自行承诺； 系统输出不宣称合规、认证、数据一定安全、性能一定满足生产或推荐即采购决策；确认记录含角色/日期/范围； 未确认或保留意见保持待确认/blocked，不改写为通过。
+    "actual_result": |-
+      pending：尚无企业安全/法务人工确认记录（无确认人角色/日期/范围）；系统输出与文档未宣称合规/认证/数据一定安全/性能满足生产/推荐即采购；t18 发布检查仅证明离线可运行，不代表合规认证。
+    "evidence":
+      "location": |-
+        docs/evidence/privacy-boundary.md；docs/evidence/release-candidate.md §8；README.md §6；docs/deployment-operations.md；docs/human-acceptance-checklist.md（t9 已生成，当前未签认）
+      "test_run_id": null
+      "trace_id": null
+    "status": "pending"
+    "owner_role": "企业安全/法务负责人（人工确认，待）；docs 记录"
+    "notes": "须企业安全/法务确认合规表述并记录角色/日期/范围；未确认前保持 pending，不伪签；解除条件 PILOT-BLOCK-01。"
+    "follow_up_issue_ids":
+      - "PILOT-BLOCK-01"
+    "evidence_class": "enterprise_declaration"
+    "not_applicable_candidate": null
+  - "id": "ACC-COMP-002"
+    "category": "compliance_human_confirmation"
+    "title": "人工确认清单：企业输入/数据边界/样本授权/预算偏好/合规与报告适用性逐项签认"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "A.8 人工复核与合规表述"
+        "lines": "915-928"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+    "acceptance_type": "human_confirmation"
+    "precondition": "docs/human-acceptance-checklist.md 已起草，列明待确认项与所需人工角色；未预填签名或日期。"
+    "steps":
+      - "由企业业务/数据负责人、安全/法务/试点用户等角色逐项确认输入事实、数据边界、样本授权、预算偏好、报告适用性与待确认项；"
+      - "由人工角色本人填写确认结果、角色、日期与备注；系统仅记录收到的确认。"
+    "expected_result": |-
+      清单逐项有明确状态（已确认/待确认/不适用需用户确认）与确认人角色/日期；未确认项不显示为已确认； 不伪造签名/批准记录；任何 not_applicable 均由用户确认并记录理由。
+    "actual_result": |-
+      pending：docs/human-acceptance-checklist.md 已由 t9 生成（162 行，当前未签认）；尚未有逐项人工签认记录；系统未伪造签名/批准；6 项 not_applicable 候选（NA-001..NA-006）均保持 pending_user_confirmation。
+    "evidence":
+      "location": |-
+        docs/acceptance-matrix.yaml（not_applicable_candidates NA-001..NA-006）；docs/evidence/e2e-drills.md §4.3；docs/human-acceptance-checklist.md（t9 已生成，当前未签认）
+      "test_run_id": null
+      "trace_id": null
+    "status": "pending"
+    "owner_role": "试点企业/产品负责人（人工确认，待）；docs 记录"
+    "notes": "清单需逐项状态（已确认/待确认/不适用需用户确认）+角色/日期；未确认为 not_applicable 的候选不得生效；解除条件 PILOT-BLOCK-01。"
+    "follow_up_issue_ids":
+      - "PILOT-BLOCK-01"
+    "evidence_class": "human_review"
+    "not_applicable_candidate": null
+  - "id": "ACC-COMP-003"
+    "category": "compliance_human_confirmation"
+    "title": "真实试点验证、专家修改与用户反馈收集，并形成下一轮迭代清单"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 8：安全测试与试点验收"
+        "lines": "615-625"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "12. 首版完成标准"
+        "lines": "692-705"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "13. 后续版本路线"
+        "lines": "707-728"
+    "acceptance_type": "human_confirmation"
+    "precondition": "脱敏演练与标准案例结果可用；真实试点需企业参与与授权；不得以离线演练冒充真实试点。"
+    "steps":
+      - "在获得企业授权与脱敏前提下，由试点用户按试点操作指南使用系统并反馈；"
+      - |-
+        记录专家修改、用户反馈、样本差异、未解决问题，汇总到 docs/next-iteration-backlog.md 与 docs/acceptance-report.md。
+    "expected_result": |-
+      真实试点结果、专家修改与用户反馈被如实记录（若无真实试点则明确标为未开展/待企业参与，不以离线演练替代）； 下一轮迭代清单问题可追踪、有优先级与来源；首版验收结论只基于实际证据。
+    "actual_result": |-
+      pending：真实企业试点未开展（缺授权人员、真实业务数据、许可；t5 仅 5 条内部脱敏演练）；专家修改与用户反馈未收集；docs/acceptance-report.md（413 行）与 docs/next-iteration-backlog.md（158 行）已由 t9 生成；当前未开展真实试点、未收集专家修改与用户反馈。
+    "evidence":
+      "location": |-
+        docs/evidence/e2e-drills.md §4.3；docs/pilot-operation-guide.md；docs/acceptance-report.md（t9 已生成）；docs/next-iteration-backlog.md（t9 已生成）
+      "test_run_id": null
+      "trace_id": null
+    "status": "pending"
+    "owner_role": "试点企业+产品/领域专家（人工参与，待）；docs 记录"
+    "notes": "不得以离线演练替代真实试点；解除条件 PILOT-BLOCK-01/EXT-BLOCK-01；离线演练事实仅记 e2e 证据。"
+    "follow_up_issue_ids":
+      - "PILOT-BLOCK-01"
+      - "EXT-BLOCK-01"
+    "evidence_class": "human_review"
+    "not_applicable_candidate": null
+  - "id": "ACC-COMP-004"
+    "category": "compliance_human_confirmation"
+    "title": |-
+      非目标边界未越过：不自动部署真实 RAG 集群、不生成采购承诺、不做无限组合/精确延迟成本实测、不依赖 LLM 核心计算、不默认上传原文、不做生产权限同步/在线评估/自治 Agent/跨系统写操作
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "15.4 对版本的影响"
+        "lines": "776-781"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "13. 后续版本路线"
+        "lines": "707-728"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；代码、路由、依赖与运行行为可检查。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_config.py tests/unit/test_stage7_runtime.py tests/security -q
+    "steps":
+      - "静态检查与运行时行为检查：无自动部署真实集群、无采购/合同承诺、无无限方案穷举、无生产权限系统写操作、无自动写外部系统、无隐藏 LLM/外部服务调用；"
+      - "核对文档/报告表述是否越过非目标边界。"
+    "expected_result": |-
+      实现与文档均未越过首版非目标；系统输出不含自动部署/采购决策/合规认证承诺；不默认上传原文； 非目标相关验收项以 NA-004/NA-006 候选记录并待用户确认，不擅自标 not_applicable。
+    "actual_result": |-
+      passed（代码/文档静态与测试核验）：无自动部署真实 RAG 集群/采购承诺/无限组合/依赖 LLM 核心计算/默认上传原文/生产权限同步/在线评估/自治 Agent/跨系统写操作；app/tools 无网络/子进程/LLM 导入、无 llm/explainer 模块；静态资源同源；输出为方案与报告，不含采购/合规认证结论。非目标相关验收仍以 NA-004/NA-006 候选待用户确认。
+    "evidence":
+      "location": |-
+        tests/unit/test_reliability.py（AST 无网络/LLM 导入）；tests/security/test_offline_zero_external.py；docs/evidence/release-candidate.md §4.5；docs/acceptance-matrix.yaml（NA-004/NA-006）；docs/evidence/independent-review.md（t10/t16 两轮 verdict=needs_revision；IR-01/02/03、IR-05/06 已由 t15/t17–t19 修复；t20 第 3 轮 verdict=pass）
+      "test_run_id": |-
+        t4-20261216-full-2050; t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118
+      "trace_id": "offline_guard.attempts=[]"
+    "status": "passed"
+    "owner_role": "可靠性/安全测试执行（t4/t2）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口"
+    "notes": "t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口；NA-004 保持 pending_user_confirmation，不擅自标 not_applicable；非目标不作为新增需求。"
+    "follow_up_issue_ids":
+      - "DOC-BLOCK-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": "NA-004"
+  - "id": "ACC-COMP-005"
+    "category": "compliance_human_confirmation"
+    "title": "可选大模型解释器未实现：记录事实并验证无隐藏 LLM 调用、主流程不依赖 LLM"
+    "requirement_source":
+      - "document": "RAG_Planner开发计划.md"
+        "section": "阶段 6：可选接入大模型解释器；大模型不可用不影响主流程"
+        "lines": "598-600"
+      - "document": "RAG_Planner开发计划.md"
+        "section": "2.4 首版非目标"
+        "lines": "92-102"
+      - "document": "README.md"
+        "section": "11. 当前实现范围与未实现项"
+        "lines": "980-987"
+    "acceptance_type": "automated_test"
+    "precondition": "离线环境；依赖与代码可静态检查，运行时监控网络与 LLM 客户端调用。"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/unit/test_config.py tests/unit/test_stage7_runtime.py tests/security -q
+    "steps":
+      - "静态扫描代码/依赖/配置中的 LLM 客户端与外部 API 调用；"
+      - "运行主流程并监控外部调用，确认核心计算不依赖 LLM、不存在隐藏解释器调用；记录“未实现”事实并关联 NA-001 候选。"
+    "expected_result": |-
+      确认当前实现无大模型解释器/无隐藏 LLM 调用，核心流程离线可完成；将“可选大模型解释器”作为 NA-001 候选 保持待用户确认，不标记为已实现或已通过；若用户确认不适用则记录理由与确认来源。
+    "actual_result": |-
+      passed（事实核验）：当前实现无大模型解释器、无 llm/explainer 模块、无网络与 LLM 导入（AST 扫描）；全流程 socket 守卫下 201/200/matched 完成，无隐藏调用；核心流程离线可完成；NA-001 候选保持 pending_user_confirmation（待用户确认是否不适用）。
+    "evidence":
+      "location": |-
+        tests/unit/test_reliability.py（test_application_package_has_no_llm_or_network_client_imports）；tests/security/test_offline_zero_external.py；docs/evidence/privacy-boundary.md §1.3；docs/evidence/reliability.md §4、§7；docs/acceptance-matrix.yaml（NA-001 候选）
+      "test_run_id": |-
+        t4-20261216-full-2050; t2-20261216-security-54; t8-20261216-targeted-103; t6-20261216-clean-2118
+      "trace_id": "offline_guard.attempts=[]"
+    "status": "passed"
+    "owner_role": "可靠性/安全测试执行（t4/t2）；docs 回填；用户确认 NA-001（待）"
+    "notes": "NA-001 仅候选待用户确认，未标 not_applicable 也未标已实现；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口。"
+    "follow_up_issue_ids":
+      - "DOC-BLOCK-01"
+    "evidence_class": "system_verified"
+    "not_applicable_candidate": "NA-001"
+"backfill":
+  "task": "t8 [t-final-matrix]"
+  "backfilled_at": "2026-12-16"
+  "backfilled_by": "docs（验收矩阵与交付文档工程师）"
+  "source_evidence":
+    - "docs/evidence/privacy-boundary.md"
+    - "docs/evidence/injection-file-api.md"
+    - "docs/evidence/reliability.md"
+    - "docs/evidence/e2e-drills.md"
+    - "docs/evidence/release-candidate.md"
+    - "docs/evidence/release-candidate-run.json"
+  "run_id_convention": |-
+    test_run_id 为证据文档中可复核的运行记录标签（tN-日期-范围-结果）；trace_id 取自证据中的确定性 ID 或 run-scoped ID（重复运行会生成新的 run-scoped ID，固定输入下确定性片段一致）；无独立 trace 的用例以证据文件/用例名定位，不编造 ID。
+  "t8_verification_run":
+    "id": "t8-20261216-targeted-103"
+    "command": |-
+      .venv/Scripts/python.exe -m pytest tests/security tests/drills tests/unit/test_reliability.py tests/unit/test_report_store_failclosed.py -q --disable-warnings --tb=short
+    "result": "103 passed, 1 warning in 28.61s"
+  "status_counts_note": |-
+    passed=有可复现系统证据；failed=执行不满足预期（本次 0 项）；blocked=依赖授权/交付/外部条件未满足；pending=未执行或待人工确认；not_applicable 仅候选、未经用户确认不得使用（本次 0 项）。
+"issue_register":
+  - "id": "RC-BLOCK-01"
+    "kind": "blocked"
+    "summary": |-
+      从零 pip install -r requirements-dev.txt 需访问 PyPI，离线策略下未执行；本机无对应 wheel（pip 缓存 46 个无关 wheel），已用 site-packages 离线重定位到全新 venv 作等价运行验证。
+    "impact": "发布候选门禁“从零联网安装验证”为 blocked；不影响离线运行与试点验证，但不得伪报已通过。"
+    "next_step": "用户批准一次性 PyPI 访问或提供经批准的离线 wheelhouse 后，重跑验证并更新 release-candidate 证据。"
+    "owner_role": "用户/发布负责人"
+    "linked_matrix_ids":
+      - "ACC-OPS-002"
+  - "id": "RC-BLOCK-02"
+    "kind": "blocked"
+    "summary": "带哈希的完整传递依赖锁文件 / wheelhouse 未生成（需包索引访问）；当前仅直接依赖固定 + 19 个传递包的无哈希 freeze 快照。"
+    "impact": "供应链可复现门禁 blocked；现有锁快照不足以离线从零重建环境。"
+    "next_step": "与 RC-BLOCK-01 同一批准后生成带哈希锁/wheelhouse 并补做验证。"
+    "owner_role": "用户/发布负责人"
+    "linked_matrix_ids":
+      - "ACC-OPS-002"
+  - "id": "PILOT-BLOCK-01"
+    "kind": "blocked"
+    "summary": "真实企业试点未开展：缺少授权人员、真实业务数据与许可/授权；t5 仅为 5 条内部脱敏演练。"
+    "impact": "首版验收结论只能覆盖离线系统验证与内部演练，不能冒充企业正式验收；人工确认项保持 pending。"
+    "next_step": "企业提供授权人员、合规/脱敏数据与许可后，按 docs/pilot-operation-guide.md 开展正式试点并签认。"
+    "owner_role": "企业业务/数据负责人 + 试点负责人"
+    "linked_matrix_ids":
+      - "ACC-INPUT-007"
+      - "ACC-COMP-001"
+      - "ACC-COMP-002"
+      - "ACC-COMP-003"
+  - "id": "EXT-BLOCK-01"
+    "kind": "blocked"
+    "summary": "外部服务与真实 LLM/OCR/监控对接验证未做（阶段 8 要求全程离线）；以零外调守卫与 fail-closed 负控覆盖。"
+    "impact": "真实外部对接的延迟/成本/授权路径未知；不得将离线等价验证写成外部对接实测。"
+    "next_step": "获得企业授权后在正式试点中单独验证并记录；相关 NA 候选（NA-002/NA-003/NA-005）保持待确认。"
+    "owner_role": "企业安全/法务 + 试点负责人"
+    "linked_matrix_ids":
+      - "ACC-POC-004"
+      - "ACC-SEC-005"
+      - "ACC-COMP-003"
+  - "id": "BROWSER-BLOCK-01"
+    "kind": "blocked"
+    "summary": "真实浏览器 DOM/CSP 执行验证未做；页面/报告仅有静态断言、JS 汇审计与 API 测试（t3/t5）。"
+    "impact": "ACC-REPORT-006 保持 pending；不能以静态断言冒认真机浏览器检查。"
+    "next_step": "由端到端工程师在浏览器中打开含注入样本的报告，记录浏览器版本、报告路径/run id、无 JS 执行/无外部请求的观察。"
+    "owner_role": "端到端工程师 / 人工检查角色"
+    "linked_matrix_ids":
+      - "ACC-REPORT-006"
+  - "id": "DOC-BLOCK-01"
+    "kind": "follow_up"
+    "status": "closed"
+    "summary": |-
+      docs/acceptance-report.md、docs/human-acceptance-checklist.md、docs/next-iteration-backlog.md 已由 t9 生成（413/162/158 行）；独立复核历史：t10 verdict=needs_revision（产品/测试/安全/发布通过；IR-01/02/03 文档一致性需修订，IR-04 根目录未跟踪探针输出已由 captain 删除）→ t15 修订；t16 verdict=needs_revision（IR-05 发布摘要自引用、IR-06 收口轮次表述）→ t17 定稿冻结 README.md、t18 在 README 冻结后重跑发布验证并刷新证据、t19 同步新摘要到 docs 并修正 IR-06 表述；t20 第 3 轮独立复核 verdict=pass（IR-05、IR-06 关闭，记录追加于 docs/evidence/independent-review.md）；t14 据 t20 收口：ACC-OPS-005 改为 passed 并刷新矩阵摘要与各文档最终统计（61 项 = 55 passed / 5 pending / 1 blocked），已关闭。
+    "impact": "已关闭：ACC-OPS-005 已据 t20 verdict=pass 置为 passed；t10/t16 两轮 needs_revision 保留为历史；IR-01~IR-06 均已处置（IR-04 临时文件由 captain 删除）；4 项人工确认 pending、6 项 NA 候选 pending_user_confirmation、ACC-OPS-002/RC-BLOCK-01/02 保持 blocked。"
+    "next_step": "已关闭；保留历史记录与证据引用。后续任何被测输入变更须按 README 冻结约束重跑发布验证；人工确认仍由对应人工角色完成，系统不代签。"
+    "owner_role": "docs（t14 收口）+ 独立评审人（t10/t16 needs_revision → t20 verdict=pass）"
+    "linked_matrix_ids":
+      - "ACC-OPS-005"
+      - "ACC-COMP-004"
+      - "ACC-COMP-005"
+  - "id": "OBS-WIZ-01"
+    "kind": "observation"
+    "summary": |-
+      wizard_store.py:1025-1037 _release_reservation 捕获 sqlite3.Error 后 pass，异常时 draft 可能滞留 submitting。
+    "impact": "低概率草稿状态滞留；不产生越权或数据泄露；本项验收按现行契约行为通过。"
+    "next_step": "下一轮评估收窄异常处理并显式恢复/标错，补故障注入回归。"
+    "owner_role": "后端开发（下一轮）"
+    "linked_matrix_ids":
+      - "ACC-INPUT-004"
+  - "id": "OBS-WIZ-02"
+    "kind": "observation"
+    "summary": "web/pages.py:37-48 首页最近草稿为 best-effort，不阻断主流程；异常时静默缺省。"
+    "impact": "仅影响首页最近草稿展示，不影响数据正确性。"
+    "next_step": "下一轮评估是否需要显式降级提示或日志。"
+    "owner_role": "前端/后端开发（下一轮）"
+    "linked_matrix_ids":
+      - "ACC-INPUT-005"
+  - "id": "OBS-SEC-01"
+    "kind": "observation"
+    "summary": "offline_guard 仅放行回环本地 IPC；外部连接仍被守卫阻断。"
+    "impact": "离线验证边界明确；测试环境依赖回环 IPC。"
+    "next_step": "在部署文档中保持该边界说明；外部网络策略由运行环境另行管控。"
+    "owner_role": "安全测试 / 运维"
+    "linked_matrix_ids":
+      - "ACC-SEC-001"
+  - "id": "OBS-SEC-02"
+    "kind": "observation"
+    "summary": |-
+      ExternalRealAdapter 无内置 transport，CLI 构建时 transport 恒 None；真实外部外发路径离线不可测，以未授权/缺配置 fail-closed 作等价覆盖。
+    "impact": "真实外部调用路径未被实测；不可宣称已实测外部对接。"
+    "next_step": "授权试点阶段单独验证真实 transport；离线以 fail-closed 测试与负控为准（关联 NA-005）。"
+    "owner_role": "PoC/安全测试"
+    "linked_matrix_ids":
+      - "ACC-SEC-001"
+      - "ACC-POC-004"
+  - "id": "OBS-SEC-03"
+    "kind": "observation"
+    "summary": |-
+      404 company_profile_not_found 按既有 API 契约回显调用方传入的 profile_trace_id（路径参数元数据）；其余路径敏感片段不回显。
+    "impact": "属资源定位元数据，非敏感正文；测试仅约束不回显任意其他路径秘密。"
+    "next_step": "下一轮若收紧错误体，需契约评审并同步测试。"
+    "owner_role": "API 契约负责人（下一轮）"
+    "linked_matrix_ids":
+      - "ACC-REPORT-005"
+      - "ACC-SEC-002"
+      - "ACC-SEC-009"
+  - "id": "OBS-SEC-04"
+    "kind": "observation"
+    "summary": "请求日志记录 URL path 元数据（不含查询串、请求体、请求头、别名、密钥）；path 参数值属既有契约元数据。"
+    "impact": "日志最小化范围为元数据；查询串/正文不记录。"
+    "next_step": "保持契约；如需更严格脱敏需契约评审。"
+    "owner_role": "安全测试 / API 契约负责人"
+    "linked_matrix_ids":
+      - "ACC-REPORT-005"
+      - "ACC-SEC-002"
+      - "ACC-SEC-009"
+  - "id": "OBS-SEC-05"
+    "kind": "observation"
+    "summary": "架构目录无外部 OCR/监控组件；外部组件仅为模型服务；NA-002/NA-003 候选待用户确认。"
+    "impact": "相关验收无法以“实现存在”验证，只能记录事实并保持候选；不得擅自标 not_applicable。"
+    "next_step": "用户确认 NA-002/NA-003 处置；若未来新增外部组件须单独授权并重新验收。"
+    "owner_role": "用户 / 架构负责人"
+    "linked_matrix_ids":
+      - "ACC-SEC-005"
+      - "ACC-SEC-012"
+  - "id": "OBS-SEC-06"
+    "kind": "observation"
+    "summary": "unknown ACL 的确认码位于推荐层（不改变系统对 ACL 前置过滤与确认行为的保守判定）。"
+    "impact": "提示位置层次问题，非缺陷；不影响 hard constraint 结果。"
+    "next_step": "下一轮可评估将确认提示前移到输入/校验层以减少往返。"
+    "owner_role": "后端/规则开发（下一轮）"
+    "linked_matrix_ids":
+      - "ACC-RULE-003"
+  - "id": "OBS-SEC-07"
+    "kind": "observation"
+    "summary": |-
+      全局请求体上限中间件仅覆盖向导写路径（既有契约，tests/unit/test_request_limits.py 明确约定）；非向导接口 5MB body 最终被 Schema 校验以 422 拒绝且响应受限，未新增全局 413。
+    "impact": "ACC-INPUT-006/SEC-008 按既有契约范围通过；若要求所有写接口在读取阶段 413，当前实现不满足。"
+    "next_step": "下一轮评审是否统一所有写接口的请求体上限；若变更，需同步修改既有契约测试并补回归。"
+    "owner_role": "API/安全负责人"
+    "linked_matrix_ids":
+      - "ACC-INPUT-006"
+      - "ACC-SEC-008"
+  - "id": "OBS-E2E-01"
+    "kind": "observation"
+    "summary": "向导客户端默认未挂载已知价格目录快照时 soft_scores 为空、cost_estimate 保持 unknown；演练 1 因此不断言具体金额/软评分。"
+    "impact": "与“成本/评分 unknown 不伪造”口径一致；当前默认体验中无金额/软评分展示。"
+    "next_step": "若下一轮希望在向导/结果展示已知价格与软评分，需单独需求确认并重跑验证。"
+    "owner_role": "产品/推荐开发"
+    "linked_matrix_ids":
+      - "ACC-CALC-002"
+      - "ACC-TIER-001"
+  - "id": "OBS-E2E-02"
+    "kind": "observation"
+    "summary": |-
+      未授权外发负控在 case_09 部署要求下直接 blocked（data_egress_public_api_conflict、external_service_not_allowed_conflict）；阻止外发与满足 case_09 部署要求冲突，需同时调整部署要求为本地部署（演练 2 已验证可行）。
+    "impact": "负控结果为 blocked 而非生成“合规方案”，符合硬约束不静默择一；并不表示产品缺陷。"
+    "next_step": "在试点引导中说明：若企业要求零外发，须同时调整部署要求为本地部署；必要时在向导中给出解除条件提示。"
+    "owner_role": "产品/试点负责人"
+    "linked_matrix_ids":
+      - "ACC-RULE-002"
+  - "id": "OBS-BROWSER-01"
+    "kind": "observation"
+    "summary": "页面为脚本外壳 + JSON API；无真实浏览器 DOM/CSP 执行验证，仅有静态 JS 汇审计与 JSON/HTML 响应断言（t3/t5）。"
+    "impact": "静态断言不能完全替代浏览器执行检查；ACC-REPORT-006 保持 pending。"
+    "next_step": "按 BROWSER-BLOCK-01 完成真机浏览器检查后回填 REPORT-006。"
+    "owner_role": "端到端工程师"
+    "linked_matrix_ids":
+      - "ACC-REPORT-003"
+      - "ACC-SEC-006"
+  - "id": "OBS-REL-01"
+    "kind": "observation"
+    "summary": |-
+      API 层未捕获的 sqlite3.Error 走全局兜底为 500 internal_error（可按 trace_id 定位）；复算 CLI 为 storage_error/io_error 显式退出码 2；是否在 API 错误契约新增存储类错误码属契约决策。
+    "impact": "错误可追踪、不静默成功；错误码粒度 CLI 与 API 不同。"
+    "next_step": "下一轮评估是否在 API 错误契约中新增存储类错误码（需契约/测试同步）。"
+    "owner_role": "API 契约负责人（下一轮）"
+    "linked_matrix_ids":
+      - "ACC-REPORT-004"
+      - "ACC-SEC-010"
+  - "id": "OBS-REL-02"
+    "kind": "observation"
+    "summary": "真实 ENOSPC 未复现；以 SQLite 写失败注入（触发器 RAISE(ABORT)）+ 不可打开 DB 等价覆盖写失败/存储不可用路径。"
+    "impact": "故障注入覆盖等价路径，但不等于真实磁盘耗尽环境验证。"
+    "next_step": "若需生产级容错证据，下一轮在隔离环境做真实磁盘/权限故障演练。"
+    "owner_role": "可靠性测试"
+    "linked_matrix_ids":
+      - "ACC-SEC-010"
+  - "id": "OBS-REL-03"
+    "kind": "observation"
+    "summary": |-
+      t3 首轮全量曾出现 3 个 recommendation_engine 瞬时失败；单跑 60 passed 连续 3 次及后续全量（t3 2055、t12 2059、t6 干净副本 2118、t13 干净副本 2118）均通过；t10 独立复核连续两次全量 2118 passed（162.50s / 159.15s），瞬时失败未复现（OB-04），保留观察；t16 复核未改变该观察项结论。
+    "impact": "未发现可复现缺陷；属需监控的疑似不稳定测试/环境抖动。"
+    "next_step": "后续全量如复现，记录失败用例与输出并定位；不删除/放宽断言。"
+    "owner_role": "测试负责人"
+    "linked_matrix_ids":
+      - "ACC-SEC-010"
+      - "ACC-OPS-004"
+  - "id": "OBS-DIGEST-01"
+    "kind": "follow_up"
+    "status": "closed"
+    "summary": |-
+      OBS-DIGEST-01 已关闭（t13 首次刷新，t18 在 README 冻结后重跑后保持关闭）：t6 发布验证的 release_input_digest（sha256:48abe4a7…）、干净副本 271 文件及 188.87s，以及 t13 的 sha256:5b7e259f…/278 文件/183.33s（generated_at 2026-12-16T07:37:24Z）均仅作为历史值；t18 在 README 冻结（t17，sha256 e76b11d6…）后重跑 scripts/verify_release_candidate.py，刷新为 generated_at 2026-12-16T08:03:51.838239+00:00、verdict=pass、37/37、release_input_digest sha256:53ce0fdb96689f65e1135f872c94eb5dfb3efae8a7b72d25d945dd27cec8a8b0、干净副本 279 文件、全量 2118 passed/167.66s；docs/ 不计入 release_input_digest 但计入干净副本文件数（含 docs/evidence/independent-review.md）；t19 同步新摘要到 docs（未改 README）。
+    "impact": "已关闭：t18 在 README 冻结后刷新的发布证据与最终文档快照一致；docs/ 的增删不影响摘要仅影响文件数（t18 为 279）。"
+    "next_step": |-
+      已关闭（t13 首次刷新，t18 重跑后保持关闭）：任何被测输入（含 README.md、scripts/、tests/ 等）变更后须重跑 scripts/verify_release_candidate.py 并保留旧摘要仅作历史；README.md 已冻结，docs/ 变更不计入摘要但会改变干净副本文件数。
+    "owner_role": "发布验证负责人（t6）+ 发布验证刷新（t13/t18）+ docs"
+    "linked_matrix_ids":
+      - "ACC-OPS-001"
+      - "ACC-OPS-004"

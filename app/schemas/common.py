@@ -170,7 +170,13 @@ def _strict_bool(value: Any) -> bool:
 
 
 StrictInt = Annotated[int, BeforeValidator(_strict_int)]
-FiniteNumber = Annotated[float, BeforeValidator(_strict_number), Field(allow_inf_nan=False)]
+# NOTE: keep this alias free of ``Field(...)`` metadata.  A ``FieldInfo``
+# instance inside an ``Annotated`` alias is shared by every field that uses the
+# alias, and Pydantic 2.10 mutates it when a field adds a default (for example
+# ``latency_base_ms: FiniteNumber = 20.0``), which would leak that default and
+# strip constraints onto unrelated fields.  Skips/NaN/Infinity are rejected by
+# the strict validator below at runtime.
+FiniteNumber = Annotated[float, BeforeValidator(_strict_number)]
 StrictBool = Annotated[bool, BeforeValidator(_strict_bool)]
 
 # ---------------------------------------------------------------------------
@@ -408,6 +414,8 @@ class SourceVersions(RootModel[dict[str, str]]):
 class CurrencySpec(StrictModel):
     """Currency selector: CNY, USD or OTHER with required free-text code."""
 
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
     code: CurrencyCode
     other_text: non_blank_text(20) | None = None
 
@@ -616,6 +624,8 @@ class RuleReference(StrictModel):
 
 class FormulaReference(StrictModel):
     """A calculation formula must always be referenced by id and version."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
 
     formula_id: ArtifactId
     formula_version: VersionString

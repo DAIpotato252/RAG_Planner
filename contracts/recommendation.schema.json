@@ -1,5 +1,230 @@
 {
   "$defs": {
+    "BenchmarkProvenance": {
+      "additionalProperties": false,
+      "description": "Traceable link from a calibrated recommendation/report to Stage-7 data.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "schema_id": {
+          "const": "https://rag-planner.local/contracts/benchmark_provenance.schema.json",
+          "default": "https://rag-planner.local/contracts/benchmark_provenance.schema.json",
+          "title": "Schema Id",
+          "type": "string"
+        },
+        "calibration_version_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Calibration Version Id",
+          "type": "string"
+        },
+        "calibration_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Calibration Ids",
+          "type": "array"
+        },
+        "mapping_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Mapping Id",
+          "type": "string"
+        },
+        "mapping_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Mapping Version",
+          "type": "string"
+        },
+        "baseline_report_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Baseline Report Id",
+          "type": "string"
+        },
+        "baseline_recommendation_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Baseline Recommendation Id",
+          "type": "string"
+        },
+        "target_template_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Template Id"
+        },
+        "run_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Run Ids",
+          "type": "array"
+        },
+        "benchmark_trace_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Benchmark Trace Ids",
+          "type": "array"
+        },
+        "baseline_metric_sources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MetricSource"
+          },
+          "title": "Baseline Metric Sources",
+          "type": "object"
+        },
+        "calibrated_metric_sources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MetricSource"
+          },
+          "title": "Calibrated Metric Sources",
+          "type": "object"
+        },
+        "metric_changes": {
+          "items": {
+            "$ref": "#/$defs/MetricProvenanceEntry"
+          },
+          "maxItems": 100,
+          "title": "Metric Changes",
+          "type": "array"
+        },
+        "ranking_impact": {
+          "$ref": "#/$defs/RankingImpact"
+        },
+        "notes": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "calibration_version_id",
+        "mapping_id",
+        "mapping_version",
+        "baseline_report_id",
+        "baseline_recommendation_id",
+        "run_ids",
+        "benchmark_trace_ids",
+        "ranking_impact"
+      ],
+      "title": "BenchmarkProvenance",
+      "type": "object"
+    },
+    "BudgetAssessment": {
+      "additionalProperties": false,
+      "description": "Budget verdict: a hard cap is satisfied only when the cost upper bound is\nexplicitly <= the budget lower bound.  A soft cap is retained and flagged\nwith overspend risk instead of being enforced.",
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            "one_time",
+            "monthly",
+            "annual"
+          ],
+          "title": "Period",
+          "type": "string"
+        },
+        "is_hard_cap": {
+          "title": "Is Hard Cap",
+          "type": "boolean"
+        },
+        "budget": {
+          "$ref": "#/$defs/MoneyRange"
+        },
+        "cost": {
+          "$ref": "#/$defs/MoneyRange"
+        },
+        "status": {
+          "$ref": "#/$defs/BudgetStatus"
+        },
+        "satisfied": {
+          "title": "Satisfied",
+          "type": "boolean"
+        },
+        "overspend_risk": {
+          "title": "Overspend Risk",
+          "type": "boolean"
+        },
+        "message": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "period",
+        "is_hard_cap",
+        "budget",
+        "cost",
+        "status",
+        "satisfied",
+        "overspend_risk",
+        "message"
+      ],
+      "title": "BudgetAssessment",
+      "type": "object"
+    },
+    "BudgetStatus": {
+      "enum": [
+        "within",
+        "exceeds",
+        "crosses",
+        "cost_unknown",
+        "budget_unknown"
+      ],
+      "title": "BudgetStatus",
+      "type": "string"
+    },
     "CandidateType": {
       "enum": [
         "architecture_template",
@@ -161,6 +386,122 @@
           "maxItems": 50,
           "title": "Notes",
           "type": "array"
+        },
+        "tax_inclusion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaxInclusion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cost_snapshot_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Snapshot Id"
+        },
+        "exchange_rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExchangeRateReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cost_items": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/CostItem"
+              },
+              "maxItems": 200,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Items"
+        },
+        "annual": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MoneyRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unit_task": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MoneyRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unit_task_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CostUnitTaskBasis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unit_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MoneyRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unit_request_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CostQuantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "budget_assessments": {
+          "items": {
+            "$ref": "#/$defs/BudgetAssessment"
+          },
+          "maxItems": 20,
+          "title": "Budget Assessments",
+          "type": "array"
         }
       },
       "required": [
@@ -183,6 +524,100 @@
         "notes"
       ],
       "title": "CostEstimate",
+      "type": "object"
+    },
+    "CostItem": {
+      "additionalProperties": false,
+      "description": "One traceable cost line item; unknown amounts keep null bounds.",
+      "properties": {
+        "item_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/CostCategory"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Label",
+          "type": "string"
+        },
+        "amount": {
+          "$ref": "#/$defs/MoneyRange"
+        },
+        "basis": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Basis",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Sources",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "catalog_item_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog Item Id"
+        },
+        "formula_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FormulaReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "item_id",
+        "category",
+        "label",
+        "amount",
+        "basis",
+        "confidence"
+      ],
+      "title": "CostItem",
       "type": "object"
     },
     "CostPeriodEstimate": {
@@ -208,6 +643,69 @@
       "title": "CostPeriodEstimate",
       "type": "object"
     },
+    "CostQuantity": {
+      "additionalProperties": false,
+      "description": "Caller-supplied usage/device quantity range with an explicit unit.\n\nA known quantity requires both bounds (0 <= lower <= upper).  An unknown\nquantity carries no bounds; it is never read as 0.",
+      "properties": {
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        },
+        "unit": {
+          "maxLength": 50,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "value_status",
+        "unit"
+      ],
+      "title": "CostQuantity",
+      "type": "object"
+    },
     "CostStatus": {
       "enum": [
         "unknown",
@@ -216,6 +714,50 @@
       ],
       "title": "CostStatus",
       "type": "string"
+    },
+    "CostUnitTaskBasis": {
+      "additionalProperties": false,
+      "description": "Definition and denominator for a per-successful-task unit cost.",
+      "properties": {
+        "definition": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Definition",
+          "type": "string"
+        },
+        "successful_tasks_per_month": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "definition",
+        "successful_tasks_per_month"
+      ],
+      "title": "CostUnitTaskBasis",
+      "type": "object"
     },
     "CurrencyCode": {
       "enum": [
@@ -253,6 +795,154 @@
         "code"
       ],
       "title": "CurrencySpec",
+      "type": "object"
+    },
+    "EstimateValue": {
+      "additionalProperties": false,
+      "description": "Original estimate (range or point) in an explicit unit.\n\n``value_status=\"unknown\"`` keeps ``lower``/``upper`` null; a known estimate\nrequires ``lower`` and, when ``upper`` is omitted, is treated as a point\nestimate (``upper == lower`` is not implied implicitly; callers that need a\nrange must supply both bounds).",
+      "properties": {
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        },
+        "unit": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CurrencySpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "value_status",
+        "unit"
+      ],
+      "title": "EstimateValue",
+      "type": "object"
+    },
+    "ExchangeRateReference": {
+      "additionalProperties": false,
+      "description": "Versioned exchange-rate reference used to convert between currencies.",
+      "properties": {
+        "exchange_rate_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Exchange Rate Id",
+          "type": "string"
+        },
+        "base_currency": {
+          "$ref": "#/$defs/CurrencySpec"
+        },
+        "quote_currency": {
+          "$ref": "#/$defs/CurrencySpec"
+        },
+        "rate": {
+          "$ref": "#/$defs/ExchangeRateValue"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "exchange_rate_id",
+        "base_currency",
+        "quote_currency",
+        "rate"
+      ],
+      "title": "ExchangeRateReference",
+      "type": "object"
+    },
+    "ExchangeRateValue": {
+      "additionalProperties": false,
+      "description": "A positive exchange rate, or explicitly unknown (``rate=null``).",
+      "properties": {
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate"
+        },
+        "unit": {
+          "const": "quote_per_base",
+          "default": "quote_per_base",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value_status"
+      ],
+      "title": "ExchangeRateValue",
       "type": "object"
     },
     "ExcludedCandidate": {
@@ -360,6 +1050,32 @@
       ],
       "title": "ExclusionReasonCode",
       "type": "string"
+    },
+    "FormulaReference": {
+      "additionalProperties": false,
+      "description": "A calculation formula must always be referenced by id and version.",
+      "properties": {
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "formula_id",
+        "formula_version"
+      ],
+      "title": "FormulaReference",
+      "type": "object"
     },
     "GeneratedSolution": {
       "additionalProperties": false,
@@ -529,6 +1245,248 @@
       "type": "string"
     },
     "JsonValue": {},
+    "MetricProvenanceEntry": {
+      "additionalProperties": false,
+      "description": "One mapped estimate field: calibration input, decision and result.",
+      "properties": {
+        "entry_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Id"
+        },
+        "estimate_field": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Estimate Field",
+          "type": "string"
+        },
+        "benchmark_metric": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Benchmark Metric"
+        },
+        "aggregate_statistic": {
+          "anyOf": [
+            {
+              "enum": [
+                "mean",
+                "p50",
+                "p95",
+                "p99",
+                "min",
+                "max",
+                "success_rate",
+                "value"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aggregate Statistic"
+        },
+        "estimate_domain": {
+          "anyOf": [
+            {
+              "enum": [
+                "latency",
+                "cost",
+                "throughput",
+                "quality",
+                "capacity"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimate Domain"
+        },
+        "source_before": {
+          "$ref": "#/$defs/MetricSource"
+        },
+        "source_after": {
+          "$ref": "#/$defs/MetricSource"
+        },
+        "unit": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "baseline_estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EstimateValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "measured": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MetricValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "calibrated_estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EstimateValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "applied": {
+          "default": false,
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "rejection_reason": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rejection Reason"
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Id"
+        },
+        "run_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "trace_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "estimate_field",
+        "source_before",
+        "source_after",
+        "unit",
+        "run_id",
+        "trace_id"
+      ],
+      "title": "MetricProvenanceEntry",
+      "type": "object"
+    },
+    "MetricSource": {
+      "description": "Where a displayed estimate value comes from.",
+      "enum": [
+        "estimate",
+        "document_sample",
+        "poc_measured"
+      ],
+      "title": "MetricSource",
+      "type": "string"
+    },
+    "MetricValue": {
+      "additionalProperties": false,
+      "description": "Scalar measurement with explicit known/unknown status and unit.\n\n* ``value_status=\"unknown\"`` -> ``value`` is ``null`` (never ``0``).\n* ``value_status=\"known\"`` -> ``value`` is a finite number; ``0`` is a\n  valid known value.",
+      "properties": {
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value_status",
+        "unit"
+      ],
+      "title": "MetricValue",
+      "type": "object"
+    },
     "MoneyRange": {
       "additionalProperties": false,
       "description": "Monetary range in the major currency unit with an explicit currency.\n\nReusable by cost estimates: ``value_status=\"unknown\"`` keeps ``lower`` and\n``upper`` null; known ranges carry non-negative finite bounds in the major\nunit of ``currency`` (CNY -> 元, USD -> 美元), never in 万.",
@@ -705,6 +1663,16 @@
       "title": "NoSolutionReason",
       "type": "object"
     },
+    "PreferenceDimension": {
+      "enum": [
+        "quality",
+        "cost",
+        "latency",
+        "ops_simplicity"
+      ],
+      "title": "PreferenceDimension",
+      "type": "string"
+    },
     "QualityGateReference": {
       "additionalProperties": false,
       "description": "Minimum quality gate that a generated solution must have passed.",
@@ -741,6 +1709,173 @@
       ],
       "title": "QualityGateVerdict",
       "type": "string"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "Single scalar quantity with explicit known/unknown status.",
+      "properties": {
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value_status",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "RankingImpact": {
+      "additionalProperties": false,
+      "description": "Whether calibration changed the recommendation ranking or tier selection.",
+      "properties": {
+        "affects_ranking": {
+          "title": "Affects Ranking",
+          "type": "boolean"
+        },
+        "summary": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Summary",
+          "type": "string"
+        },
+        "baseline_status": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Status"
+        },
+        "calibrated_status": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibrated Status"
+        },
+        "baseline_minimum_viable_tier": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Minimum Viable Tier"
+        },
+        "calibrated_minimum_viable_tier": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibrated Minimum Viable Tier"
+        },
+        "baseline_tier_templates": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Baseline Tier Templates",
+          "type": "object"
+        },
+        "calibrated_tier_templates": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Calibrated Tier Templates",
+          "type": "object"
+        },
+        "baseline_tier_statuses": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Baseline Tier Statuses",
+          "type": "object"
+        },
+        "calibrated_tier_statuses": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Calibrated Tier Statuses",
+          "type": "object"
+        },
+        "changed_fields": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Changed Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "affects_ranking",
+        "summary"
+      ],
+      "title": "RankingImpact",
+      "type": "object"
     },
     "RecommendationReferences": {
       "additionalProperties": false,
@@ -1005,6 +2140,209 @@
       "title": "RuleReference",
       "type": "object"
     },
+    "SoftScoreDimension": {
+      "additionalProperties": false,
+      "description": "One soft dimension: score, weight, basis, assumptions, sources, confidence.",
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/PreferenceDimension"
+        },
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "weight": {
+          "ge": 0,
+          "le": 1,
+          "title": "Weight",
+          "type": "number"
+        },
+        "basis": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Basis",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Sources",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "dimension",
+        "value_status",
+        "weight",
+        "basis",
+        "confidence"
+      ],
+      "title": "SoftScoreDimension",
+      "type": "object"
+    },
+    "SoftScoreProfile": {
+      "additionalProperties": false,
+      "description": "Soft scores for one subject under the versioned weight scheme.",
+      "properties": {
+        "subject_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "subject_type": {
+          "enum": [
+            "candidate",
+            "solution",
+            "tier"
+          ],
+          "title": "Subject Type",
+          "type": "string"
+        },
+        "scoring_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Scoring Version",
+          "type": "string"
+        },
+        "weight_scheme_id": {
+          "const": "preference_rank_weight_scheme",
+          "default": "preference_rank_weight_scheme",
+          "title": "Weight Scheme Id",
+          "type": "string"
+        },
+        "weight_scheme_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Weight Scheme Version",
+          "type": "string"
+        },
+        "preference_order": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PreferenceDimension"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preference Order"
+        },
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/SoftScoreDimension"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "weighted_score": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weighted Score"
+        },
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Notes",
+          "type": "array"
+        },
+        "tie_break_key": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tie Break Key"
+        }
+      },
+      "required": [
+        "subject_id",
+        "subject_type",
+        "dimensions",
+        "value_status",
+        "confidence"
+      ],
+      "title": "SoftScoreProfile",
+      "type": "object"
+    },
     "SolutionComponent": {
       "additionalProperties": false,
       "properties": {
@@ -1075,6 +2413,16 @@
       },
       "title": "SourceVersions",
       "type": "object"
+    },
+    "TaxInclusion": {
+      "description": "Whether an amount includes tax, excludes tax, or the basis is unknown.",
+      "enum": [
+        "included",
+        "excluded",
+        "unknown"
+      ],
+      "title": "TaxInclusion",
+      "type": "string"
     },
     "TierGenerationStatus": {
       "enum": [
@@ -1282,6 +2630,25 @@
         }
       ],
       "default": null
+    },
+    "soft_scores": {
+      "items": {
+        "$ref": "#/$defs/SoftScoreProfile"
+      },
+      "maxItems": 100,
+      "title": "Soft Scores",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BenchmarkProvenance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [
@@ -1353,7 +2720,7 @@
     },
     "tiers": "Always exactly economic, balanced and high_quality, each once. The order of the three entries is not significant; consumers must match by tier name. A generated tier carries a complete solution; a not_generated tier carries not_generated_reason and non-empty unlock_conditions. Generated solutions must not repeat the same canonical payload across tiers.",
     "quality_gate": "Every generated solution references the minimum quality gate id/version and verdict=passed; all generated tiers share the same gate id and version.",
-    "cost": "one_time and monthly are independent. status=unknown requires both periods to be value_status=unknown with null lower/upper (never 0); estimated/measured require at least one known period with finite non-negative ordered bounds in the major currency unit and the same currency across tiers. There is no total field, so an unknown cost cannot be summed into a fabricated amount. Every cost carries price_snapshot_id, formula id/version, region, tax basis, inclusion flags/categories, confidence and assumptions.",
+    "cost": "one_time and monthly are independent. status=unknown requires both periods to be value_status=unknown with null lower/upper (never 0); estimated/measured require at least one known period with finite non-negative ordered bounds in the major currency unit and the same currency across tiers. There is no total field, so an unknown cost cannot be summed into a fabricated amount. Every cost carries price_snapshot_id, formula id/version, region, tax basis, inclusion flags/categories, confidence and assumptions. Stage-6 additive fields (cost_items, annual, unit_task, unit_task_basis, exchange_rate, cost_snapshot_id, tax_inclusion) are optional; when status=unknown every provided annual/unit_task/cost item amount must also be value_status=unknown, all amounts share the cost currency, a unit_task requires unit_task_basis with a positive known successful_tasks_per_month, and a known unit_task cannot rest on an unknown denominator. There is still no total field.",
     "exclusion": "Excluded options carry candidate id/name/type, reason_code, message and the rule_id + rule_version that caused the exclusion.",
     "risk": "Risks use the stable risk_code vocabulary (plus summary/description/impact/severity/mitigation) so downstream reports and cases can assert on codes.",
     "unknown": "Unknown stays unknown. A cost with status=unknown has null amounts; it is never rendered as zero. Unknown data boundaries remain confirmations, never silent permission."

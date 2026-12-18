@@ -1,0 +1,7 @@
+{
+  "marker": "TEST-ONLY",
+  "stage": 6,
+  "purpose": "Synthetic pricing and hardware catalogs for cost-snapshot/unit tests only.",
+  "not_for_production": true,
+  "warning": "These prices are fabricated test fixtures. They are NOT real market prices and must never be loaded into production catalogs or production cost snapshots."
+}

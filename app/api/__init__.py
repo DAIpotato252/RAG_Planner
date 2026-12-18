@@ -1,1 +1,1 @@
-"""HTTP API routers (health and CompanyProfile snapshot endpoints)."""
+"""HTTP API routers (health, CompanyProfile snapshots, recommendations and wizard)."""

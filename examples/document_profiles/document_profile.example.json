@@ -1,0 +1,320 @@
+{
+  "envelope": {
+    "schema_version": "1.0.0",
+    "analysis_id": "analysis-20261215-0001",
+    "trace_id": "trace-stage5-example-0001",
+    "created_at": "2026-12-15T08:00:00Z",
+    "tool_version": "0.1.0",
+    "config_snapshot": {
+      "config_version": "1.0.0",
+      "seed": 20261215,
+      "max_scan_entries": 10000,
+      "max_selected_files": 100,
+      "max_file_size_bytes": 52428800,
+      "follow_symlinks": false,
+      "offline": true,
+      "external_calls_enabled": false
+    }
+  },
+  "sample": {
+    "source_mode": "directory",
+    "source_label": "kb_docs_sample",
+    "representativeness": "covers_main_types",
+    "selection_method": "stratified_sampling",
+    "read_only": true,
+    "include_subdirectories": true
+  },
+  "counts": {
+    "discovered": 8,
+    "selected": 5,
+    "succeeded": 3,
+    "failed": 1,
+    "skipped": 1
+  },
+  "format_distribution": [
+    {
+      "format": "pdf",
+      "file_count": 2,
+      "total_bytes": 8150000
+    },
+    {
+      "format": "word",
+      "file_count": 1,
+      "total_bytes": 2500000
+    },
+    {
+      "format": "excel",
+      "file_count": 1,
+      "total_bytes": 400000
+    },
+    {
+      "format": "txt_markdown",
+      "file_count": 1,
+      "total_bytes": 50000
+    }
+  ],
+  "sampling": {
+    "candidate_total": 6,
+    "sampled_total": 5,
+    "not_sampled_total": 1,
+    "not_sampled_reasons": [
+      "quota_reached"
+    ],
+    "strata": [
+      {
+        "stratum_id": "pdf",
+        "stratum_label": "pdf",
+        "candidate_count": 3,
+        "sampled_count": 2,
+        "not_sampled_count": 1,
+        "not_sampled_reason": "quota_reached"
+      },
+      {
+        "stratum_id": "office",
+        "stratum_label": "office documents",
+        "candidate_count": 2,
+        "sampled_count": 2,
+        "not_sampled_count": 0,
+        "not_sampled_reason": null
+      },
+      {
+        "stratum_id": "text",
+        "stratum_label": "plain text",
+        "candidate_count": 1,
+        "sampled_count": 1,
+        "not_sampled_count": 0,
+        "not_sampled_reason": null
+      }
+    ],
+    "stratification_keys": [
+      "extension",
+      "size_bucket"
+    ],
+    "seed": 20261215
+  },
+  "files": [
+    {
+      "extension": "pdf",
+      "detected_format": "pdf",
+      "size_bytes": 8000000,
+      "read_status": "parsed",
+      "failure_reason": null,
+      "metrics": {
+        "page_count_basis": "measured",
+        "page_count": 120,
+        "sheet_count_basis": "unknown",
+        "sheet_count": null,
+        "slide_count_basis": "unknown",
+        "slide_count": null,
+        "text_chars_basis": "measured",
+        "text_chars": 360000,
+        "text_density_basis": "measured",
+        "text_density_chars_per_page": 3000.0,
+        "language_basis": "measured",
+        "language_ratio": {
+          "chinese_percent": 85.0,
+          "english_percent": 15.0,
+          "other_percent": 0.0
+        },
+        "scan_basis": "measured",
+        "scan_classification": "text_based",
+        "table_count_basis": "measured",
+        "table_count": 12,
+        "image_count_basis": "measured",
+        "image_count": 3,
+        "complex_layout_basis": "measured",
+        "has_complex_layout": false
+      },
+      "page_sample": {
+        "strategy": "evenly_spaced",
+        "positions": [
+          1,
+          30,
+          60,
+          90,
+          120
+        ],
+        "seed": null
+      }
+    },
+    {
+      "extension": "pdf",
+      "detected_format": "pdf",
+      "size_bytes": 150000,
+      "read_status": "failed",
+      "failure_reason": "encrypted",
+      "metrics": null,
+      "page_sample": null
+    },
+    {
+      "extension": "docx",
+      "detected_format": "word",
+      "size_bytes": 2500000,
+      "read_status": "parsed",
+      "failure_reason": null,
+      "metrics": {
+        "page_count_basis": "measured",
+        "page_count": 42,
+        "sheet_count_basis": "unknown",
+        "sheet_count": null,
+        "slide_count_basis": "unknown",
+        "slide_count": null,
+        "text_chars_basis": "measured",
+        "text_chars": 98000,
+        "text_density_basis": "measured",
+        "text_density_chars_per_page": 2333.33,
+        "language_basis": "measured",
+        "language_ratio": {
+          "chinese_percent": 10.0,
+          "english_percent": 90.0,
+          "other_percent": 0.0
+        },
+        "scan_basis": "measured",
+        "scan_classification": "text_based",
+        "table_count_basis": "measured",
+        "table_count": 5,
+        "image_count_basis": "measured",
+        "image_count": 8,
+        "complex_layout_basis": "measured",
+        "has_complex_layout": true
+      },
+      "page_sample": {
+        "strategy": "head_middle_tail",
+        "positions": [
+          1,
+          21,
+          42
+        ],
+        "seed": null
+      }
+    },
+    {
+      "extension": "xlsx",
+      "detected_format": "excel",
+      "size_bytes": 400000,
+      "read_status": "parsed",
+      "failure_reason": null,
+      "metrics": {
+        "page_count_basis": "unknown",
+        "page_count": null,
+        "sheet_count_basis": "measured",
+        "sheet_count": 7,
+        "slide_count_basis": "unknown",
+        "slide_count": null,
+        "text_chars_basis": "measured",
+        "text_chars": 55000,
+        "text_density_basis": "unknown",
+        "text_density_chars_per_page": null,
+        "language_basis": "measured",
+        "language_ratio": {
+          "chinese_percent": 30.0,
+          "english_percent": 70.0,
+          "other_percent": 0.0
+        },
+        "scan_basis": "unknown",
+        "scan_classification": null,
+        "table_count_basis": "measured",
+        "table_count": 7,
+        "image_count_basis": "measured",
+        "image_count": 0,
+        "complex_layout_basis": "measured",
+        "has_complex_layout": false
+      },
+      "page_sample": null
+    },
+    {
+      "extension": "txt",
+      "detected_format": "txt_markdown",
+      "size_bytes": 50000,
+      "read_status": "skipped",
+      "failure_reason": "unsupported_format",
+      "metrics": null,
+      "page_sample": null
+    }
+  ],
+  "chunk_trial": {
+    "basis": "measured",
+    "parameters": {
+      "strategy": "fixed_chars",
+      "target_chars": 800,
+      "overlap_chars": 100
+    },
+    "sampled_file_count": 3,
+    "total_chunks": 900,
+    "chunks_per_file_mean": 300.0,
+    "length_chars": {
+      "min_chars": 220.0,
+      "p50_chars": 790.0,
+      "p90_chars": 800.0,
+      "mean_chars": 720.5,
+      "max_chars": 800.0
+    },
+    "token_estimate": {
+      "estimator": "heuristic_chars_per_token",
+      "chinese_chars_per_token": 1.5,
+      "english_chars_per_token": 4.0,
+      "total_tokens_lower": 400000,
+      "total_tokens_estimate": 520000,
+      "total_tokens_upper": 650000
+    }
+  },
+  "extrapolation": {
+    "formula_id": "doc_profile_volume_extrapolation",
+    "formula_version": "1.0.0",
+    "expression": "estimated_total_pages = sampled_mean_pages_per_file * candidate_files; token_total = total_chunks * mean_tokens_per_chunk",
+    "parameters": [
+      {
+        "name": "candidate_files",
+        "value": 6.0,
+        "unit": "files"
+      },
+      {
+        "name": "sampled_files",
+        "value": 5.0,
+        "unit": "files"
+      },
+      {
+        "name": "sampled_pages",
+        "value": 162.0,
+        "unit": "pages"
+      },
+      {
+        "name": "chunks_per_file",
+        "value": 300.0,
+        "unit": "chunks"
+      }
+    ],
+    "assumptions": [
+      "The selected strata cover the main document types in the source directory.",
+      "Parsed files without page counts are extrapolated from the observed mean pages per file."
+    ],
+    "coverage": {
+      "candidate_files": 6,
+      "sampled_files": 5,
+      "coverage_ratio": 0.8333
+    },
+    "confidence": "medium"
+  },
+  "limitations": [
+    {
+      "code": "scanned_pages_need_ocr",
+      "message": "Scanned images without OCR are not counted as text; token estimates exclude OCR output."
+    },
+    {
+      "code": "small_sample_extrapolation",
+      "message": "Extrapolation is based on a small sample and should be treated as a planning estimate."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "encrypted_file_skipped",
+      "message": "One encrypted PDF could not be parsed and was counted as failed.",
+      "severity": "medium"
+    },
+    {
+      "code": "files_excluded_before_sampling",
+      "message": "Three discovered files were excluded before stratified sampling by discovery rules.",
+      "severity": "low"
+    }
+  ]
+}

@@ -1,0 +1,636 @@
+{
+  "$defs": {
+    "CurrencyCode": {
+      "enum": [
+        "CNY",
+        "USD",
+        "OTHER"
+      ],
+      "title": "CurrencyCode",
+      "type": "string"
+    },
+    "CurrencySpec": {
+      "additionalProperties": false,
+      "description": "Currency selector: CNY, USD or OTHER with required free-text code.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/CurrencyCode"
+        },
+        "other_text": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other Text"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "CurrencySpec",
+      "type": "object"
+    },
+    "EstimateValue": {
+      "additionalProperties": false,
+      "description": "Original estimate (range or point) in an explicit unit.\n\n``value_status=\"unknown\"`` keeps ``lower``/``upper`` null; a known estimate\nrequires ``lower`` and, when ``upper`` is omitted, is treated as a point\nestimate (``upper == lower`` is not implied implicitly; callers that need a\nrange must supply both bounds).",
+      "properties": {
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        },
+        "unit": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CurrencySpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "value_status",
+        "unit"
+      ],
+      "title": "EstimateValue",
+      "type": "object"
+    },
+    "MetricProvenanceEntry": {
+      "additionalProperties": false,
+      "description": "One mapped estimate field: calibration input, decision and result.",
+      "properties": {
+        "entry_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Id"
+        },
+        "estimate_field": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Estimate Field",
+          "type": "string"
+        },
+        "benchmark_metric": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Benchmark Metric"
+        },
+        "aggregate_statistic": {
+          "anyOf": [
+            {
+              "enum": [
+                "mean",
+                "p50",
+                "p95",
+                "p99",
+                "min",
+                "max",
+                "success_rate",
+                "value"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aggregate Statistic"
+        },
+        "estimate_domain": {
+          "anyOf": [
+            {
+              "enum": [
+                "latency",
+                "cost",
+                "throughput",
+                "quality",
+                "capacity"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimate Domain"
+        },
+        "source_before": {
+          "$ref": "#/$defs/MetricSource"
+        },
+        "source_after": {
+          "$ref": "#/$defs/MetricSource"
+        },
+        "unit": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "baseline_estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EstimateValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "measured": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MetricValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "calibrated_estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EstimateValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "applied": {
+          "default": false,
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "rejection_reason": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rejection Reason"
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Id"
+        },
+        "run_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "trace_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "estimate_field",
+        "source_before",
+        "source_after",
+        "unit",
+        "run_id",
+        "trace_id"
+      ],
+      "title": "MetricProvenanceEntry",
+      "type": "object"
+    },
+    "MetricSource": {
+      "description": "Where a displayed estimate value comes from.",
+      "enum": [
+        "estimate",
+        "document_sample",
+        "poc_measured"
+      ],
+      "title": "MetricSource",
+      "type": "string"
+    },
+    "MetricValue": {
+      "additionalProperties": false,
+      "description": "Scalar measurement with explicit known/unknown status and unit.\n\n* ``value_status=\"unknown\"`` -> ``value`` is ``null`` (never ``0``).\n* ``value_status=\"known\"`` -> ``value`` is a finite number; ``0`` is a\n  valid known value.",
+      "properties": {
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value_status",
+        "unit"
+      ],
+      "title": "MetricValue",
+      "type": "object"
+    },
+    "RankingImpact": {
+      "additionalProperties": false,
+      "description": "Whether calibration changed the recommendation ranking or tier selection.",
+      "properties": {
+        "affects_ranking": {
+          "title": "Affects Ranking",
+          "type": "boolean"
+        },
+        "summary": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Summary",
+          "type": "string"
+        },
+        "baseline_status": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Status"
+        },
+        "calibrated_status": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibrated Status"
+        },
+        "baseline_minimum_viable_tier": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Minimum Viable Tier"
+        },
+        "calibrated_minimum_viable_tier": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibrated Minimum Viable Tier"
+        },
+        "baseline_tier_templates": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Baseline Tier Templates",
+          "type": "object"
+        },
+        "calibrated_tier_templates": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Calibrated Tier Templates",
+          "type": "object"
+        },
+        "baseline_tier_statuses": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Baseline Tier Statuses",
+          "type": "object"
+        },
+        "calibrated_tier_statuses": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Calibrated Tier Statuses",
+          "type": "object"
+        },
+        "changed_fields": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Changed Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "affects_ranking",
+        "summary"
+      ],
+      "title": "RankingImpact",
+      "type": "object"
+    },
+    "ValueStatus": {
+      "description": "Explicit known/unknown marker for non-tristate fields.",
+      "enum": [
+        "known",
+        "unknown"
+      ],
+      "title": "ValueStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Optional Stage-7 PoC provenance link attached to calibrated recommendations and reports. Only applied qualified real measurements are marked poc_measured; simulated runs are never applied.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "schema_id": {
+      "const": "https://rag-planner.local/contracts/benchmark_provenance.schema.json",
+      "default": "https://rag-planner.local/contracts/benchmark_provenance.schema.json",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "calibration_version_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Calibration Version Id",
+      "type": "string"
+    },
+    "calibration_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Calibration Ids",
+      "type": "array"
+    },
+    "mapping_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Mapping Id",
+      "type": "string"
+    },
+    "mapping_version": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+      "title": "Mapping Version",
+      "type": "string"
+    },
+    "baseline_report_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Baseline Report Id",
+      "type": "string"
+    },
+    "baseline_recommendation_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Baseline Recommendation Id",
+      "type": "string"
+    },
+    "target_template_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Template Id"
+    },
+    "run_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Run Ids",
+      "type": "array"
+    },
+    "benchmark_trace_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Benchmark Trace Ids",
+      "type": "array"
+    },
+    "baseline_metric_sources": {
+      "additionalProperties": {
+        "$ref": "#/$defs/MetricSource"
+      },
+      "title": "Baseline Metric Sources",
+      "type": "object"
+    },
+    "calibrated_metric_sources": {
+      "additionalProperties": {
+        "$ref": "#/$defs/MetricSource"
+      },
+      "title": "Calibrated Metric Sources",
+      "type": "object"
+    },
+    "metric_changes": {
+      "items": {
+        "$ref": "#/$defs/MetricProvenanceEntry"
+      },
+      "maxItems": 100,
+      "title": "Metric Changes",
+      "type": "array"
+    },
+    "ranking_impact": {
+      "$ref": "#/$defs/RankingImpact"
+    },
+    "notes": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "calibration_version_id",
+    "mapping_id",
+    "mapping_version",
+    "baseline_report_id",
+    "baseline_recommendation_id",
+    "run_ids",
+    "benchmark_trace_ids",
+    "ranking_impact"
+  ],
+  "title": "BenchmarkProvenance",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rag-planner.local/contracts/benchmark_provenance.schema.json",
+  "x-schema-version": "1.0.0"
+}

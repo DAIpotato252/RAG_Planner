@@ -70,6 +70,8 @@ from app.schemas.recommendation import (
     TierName,
     TierResult,
 )
+from app.schemas.scoring import SoftScoreProfile
+from app.schemas.benchmark_provenance import BenchmarkProvenance
 
 __all__ = [
     "CalculationSnapshot",
@@ -93,6 +95,7 @@ __all__ = [
     "RuleSnapshot",
     "SECTION_ORDER",
     "SectionCode",
+    "SoftScoreProfile",
     "SnapshotEnvelope",
     "export_report_schema",
 ]
@@ -509,11 +512,16 @@ class Report(StrictModel):
     traceability: ReportTraceability
     version_stamp: ReportVersionStamp
     display: ReportDisplay
+    soft_scores: list[SoftScoreProfile] = Field(default_factory=list, max_length=100)
+    provenance: BenchmarkProvenance | None = None
 
     # ---- cross-field checks -------------------------------------------------
     @model_validator(mode="after")
     def _check_consistency(self) -> "Report":
         # Trace ids and snapshot ids must agree everywhere.
+        score_keys = [(item.subject_type, item.subject_id) for item in self.soft_scores]
+        if len(score_keys) != len(set(score_keys)):
+            raise ValueError("soft_scores must not repeat subject_type + subject_id")
         refs = self.traceability.recommendation_references
         if self.traceability.recommendation_id != self.recommendation_id:
             raise ValueError("traceability.recommendation_id must equal recommendation_id")

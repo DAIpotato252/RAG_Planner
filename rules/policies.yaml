@@ -1,0 +1,141 @@
+schema_version: "1.0.0"
+catalog_type: policies
+catalog_version: "1.0.0"
+created_at: "2026-12-15T00:00:00Z"
+source_versions:
+  development_plan: "v0.3"
+  rules_schema: "1.0.0"
+  policy_schema: "1.0.0"
+  architecture_vocabulary: "1.0.0"
+assumptions:
+  - "本文件是阶段 3 的确定性策略规则：只依赖 CompanyProfile 的显式字段与规范化区间，不依赖大模型、文档分析结果或正式成本数据。"
+  - "策略规则命中时按 action 的排除/强制效果参与候选架构过滤与能力补齐；命中结果必须携带 rule_id、version、priority 与命中输入以便追溯。"
+  - "当条件求值为 unknown 时，策略规则不命中（不触发），也不把 unknown 当作允许；安全边界类的 unknown 由 constraints.yaml 中的 fail_closed 规则排除并要求确认。"
+  - "策略中的区间阈值是工程启发式默认值，仅覆盖高并发/零预算等已声明场景，不代表正式成本测算或容量评估。"
+confidence: medium
+rules:
+  - id: zero_hard_budget_cap
+    version: "1.0.0"
+    priority: 1000
+    kind: strategy_policy
+    category: budget
+    description: "一次性与月度预算都以硬上限且为零、并且没有可复用的既有设备时，任何依赖新增投入的架构都不可行。"
+    reason: "硬预算上限为零且无既有可复用设备时，无法承担任何模型调用或新增部署成本，推荐预算不可行（budget_exceeded）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章；阶段3策略规则"
+    when:
+      type: all
+      conditions:
+        - type: compare
+          field: budget_preferences.budget_is_hard_cap
+          op: is_true
+        - type: range_bound
+          field: budget_preferences.one_time_budget
+          bound: upper
+          op: less_or_equal
+          value: 0
+        - type: range_bound
+          field: budget_preferences.monthly_budget
+          bound: upper
+          op: less_or_equal
+          value: 0
+        - type: not
+          condition:
+            type: compare
+            field: deployment.device_path
+            op: equals
+            value: existing
+    action:
+      exclude_components:
+        - public_llm_api
+        - local_llm_inference
+      exclude_architectures:
+        - lightweight_api
+        - private_single_node
+        - hybrid
+        - distributed
+      reason_code: budget_exceeded
+      unlock_conditions:
+        - "确认可放宽硬预算上限（提高一次性或月度预算）后重新评估。"
+        - "确认存在可复用的既有 GPU/服务器设备后重新评估。"
+
+  - id: local_infrastructure_gpu_precondition
+    version: "1.0.0"
+    priority: 950
+    kind: strategy_policy
+    category: infrastructure
+    description: "本地/私有云部署且依赖既有服务器时，既有服务器清单必须明确存在且其中至少有一台具备可用 GPU，否则本地推理前置条件不满足。"
+    reason: "本地基础设施部署依赖既有 GPU 资源；服务器清单为空或没有可用 GPU 时，本地模型推理与单机/分布式私有架构不可行（gpu_unavailable）。"
+    source: "RAG_Planner开发计划.md 第5.4节、第7章；阶段3策略规则"
+    when:
+      type: all
+      conditions:
+        - type: compare
+          field: deployment.deployment_mode
+          op: in
+          value:
+            - enterprise_local
+            - private_cloud
+        - type: compare
+          field: deployment.device_path
+          op: equals
+          value: existing
+        - type: compare
+          field: deployment.servers
+          op: not_null
+        - type: compare
+          field: deployment.servers
+          op: none_match
+          element:
+            field: gpu.mode
+            op: in
+            value:
+              - catalog
+              - custom
+    action:
+      exclude_components:
+        - local_llm_inference
+      exclude_architectures:
+        - private_single_node
+        - distributed
+      reason_code: gpu_unavailable
+      unlock_conditions:
+        - "补充既有服务器的 GPU 配置（catalog 或 custom 模式）后重新评估本地部署。"
+        - "若允许使用外部服务或出域，可改为公共模型 API 方案后重新评估。"
+  - id: high_concurrency_requires_scalable_architecture
+    version: "1.0.0"
+    priority: 900
+    kind: strategy_policy
+    category: scalability
+    description: "高并发/高负载场景（明确的集中请求模式、或用户规模与人均问题量达到高并发阈值）要求可横向扩展的分布式架构。"
+    reason: "高并发场景下轻量 API 型、单机私有化与混合部署无法满足横向扩展与组件独立扩容要求，应排除并要求 distributed 扩展能力。"
+    source: "RAG_Planner开发计划.md 第5.5节、第7章；阶段3策略规则"
+    when:
+      type: any
+      conditions:
+        - type: compare
+          field: workload.request_concentration
+          op: equals
+          value: high
+        - type: range_bound
+          field: workload.daily_active_users
+          bound: lower
+          op: greater_or_equal
+          value: 1001
+        - type: range_bound
+          field: workload.questions_per_user_per_day
+          bound: lower
+          op: greater_or_equal
+          value: 21
+    action:
+      exclude_architectures:
+        - lightweight_api
+        - private_single_node
+        - hybrid
+      require_capabilities:
+        - horizontal_scaling
+        - independent_component_scaling
+      reason_code: other
+      unlock_conditions:
+        - "若实际并发或用户规模低于高并发阈值，请修正负载信息后重新评估。"
+        - "若确认需要支持高并发，请保留分布式部署与独立组件扩容要求后重新评估。"
+

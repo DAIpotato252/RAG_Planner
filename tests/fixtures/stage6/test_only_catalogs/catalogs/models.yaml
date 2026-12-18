@@ -1,0 +1,10 @@
+# TEST-ONLY fixture model catalog: empty, present so load_catalogs(root) works.
+schema_version: "1.0.0"
+catalog_version: "9.9.9-test"
+created_at: "2026-12-16T00:00:00Z"
+source_versions:
+  stage6_fixture: "test-only"
+assumptions:
+  - "TEST-ONLY: no model entries are needed for stage-6 cost snapshot tests."
+confidence: low
+items: []

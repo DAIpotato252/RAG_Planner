@@ -32,6 +32,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import (
     AfterValidator,
+    ConfigDict,
     Field,
     StringConstraints,
     field_validator,
@@ -50,6 +51,7 @@ from app.schemas.common import (
     IssueSeverity,
     JsonObject,
     MoneyRange,
+    Quantity,
     RuleReference,
     SourceVersions,
     StrictBool,
@@ -64,13 +66,19 @@ from app.schemas.common import (
     ensure_unique,
     non_blank_text,
 )
+from app.schemas.scoring import SoftScoreProfile
+from app.schemas.benchmark_provenance import BenchmarkProvenance
 
 __all__ = [
     "ComponentType",
     "CostCategory",
     "CostEstimate",
+    "CostItem",
     "CostPeriodEstimate",
     "CostStatus",
+    "CostUnitTaskBasis",
+    "ExchangeRateReference",
+    "ExchangeRateValue",
     "ExcludedCandidate",
     "ExcludedOption",
     "ExclusionReasonCode",
@@ -91,6 +99,7 @@ __all__ = [
     "TierGenerationStatus",
     "TierName",
     "TierResult",
+    "TaxInclusion",
     "export_recommendation_schema",
 ]
 
@@ -249,6 +258,90 @@ class CostPeriodEstimate(StrictModel):
     amount: MoneyRange
 
 
+class TaxInclusion(str, Enum):
+    """Whether an amount includes tax, excludes tax, or the basis is unknown."""
+
+    INCLUDED = "included"
+    EXCLUDED = "excluded"
+    UNKNOWN = "unknown"
+
+
+class ExchangeRateValue(StrictModel):
+    """A positive exchange rate, or explicitly unknown (``rate=null``)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    value_status: ValueStatus
+    rate: Annotated[FiniteNumber, Field(gt=0)] | None = None
+    unit: Literal["quote_per_base"] = "quote_per_base"
+
+    @model_validator(mode="after")
+    def _check_rate(self) -> "ExchangeRateValue":
+        if self.value_status is ValueStatus.UNKNOWN:
+            if self.rate is not None:
+                raise ValueError("value_status=unknown requires rate=null")
+        elif self.rate is None:
+            raise ValueError("value_status=known requires a positive rate")
+        return self
+
+
+class ExchangeRateReference(StrictModel):
+    """Versioned exchange-rate reference used to convert between currencies."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    exchange_rate_id: ArtifactId
+    base_currency: CurrencySpec
+    quote_currency: CurrencySpec
+    rate: ExchangeRateValue
+    effective_date: non_blank_text(32) | None = None
+    source: non_blank_text(500) | None = None
+
+
+class CostItem(StrictModel):
+    """One traceable cost line item; unknown amounts keep null bounds."""
+
+    item_id: ArtifactId
+    category: CostCategory
+    label: non_blank_text(200)
+    amount: MoneyRange
+    basis: non_blank_text(500)
+    assumptions: list[non_blank_text(500)] = Field(default_factory=list, max_length=50)
+    sources: list[non_blank_text(500)] = Field(default_factory=list, max_length=50)
+    confidence: Confidence
+    catalog_item_id: ArtifactId | None = None
+    formula_ref: FormulaReference | None = None
+
+
+class CostUnitTaskBasis(StrictModel):
+    """Definition and denominator for a per-successful-task unit cost."""
+
+    definition: non_blank_text(300)
+    successful_tasks_per_month: Quantity
+    assumptions: list[non_blank_text(500)] = Field(default_factory=list, max_length=50)
+    sources: list[non_blank_text(500)] = Field(default_factory=list, max_length=50)
+
+    @model_validator(mode="after")
+    def _check_quantity(self) -> "CostUnitTaskBasis":
+        quantity = self.successful_tasks_per_month
+        if quantity.unit != "successful_tasks_per_month":
+            raise ValueError(
+                "successful_tasks_per_month.unit must be 'successful_tasks_per_month'"
+            )
+        if (
+            quantity.value_status is ValueStatus.KNOWN
+            and (quantity.value is None or quantity.value <= 0)
+        ):
+            raise ValueError("successful_tasks_per_month must be positive when known")
+        return self
+
+
+# Imported after ExchangeRateReference/CostItem are defined: costing.py defines
+# the budget contracts before importing ExchangeRateReference, breaking the
+# costing <-> recommendation import cycle.
+from app.schemas.costing import BudgetAssessment, BudgetStatus, CostQuantity  # noqa: E402
+
+
 class CostEstimate(StrictModel):
     """Traceable cost range for a generated solution.
 
@@ -275,6 +368,18 @@ class CostEstimate(StrictModel):
     confidence: Confidence
     assumptions: list[non_blank_text(500)] = Field(max_length=50)
     notes: list[non_blank_text(500)] = Field(max_length=50)
+    tax_inclusion: TaxInclusion | None = None
+    cost_snapshot_id: ArtifactId | None = None
+    exchange_rate: ExchangeRateReference | None = None
+    cost_items: list[CostItem] | None = Field(default=None, max_length=200)
+    annual: MoneyRange | None = None
+    unit_task: MoneyRange | None = None
+    unit_task_basis: CostUnitTaskBasis | None = None
+    unit_request: MoneyRange | None = None
+    unit_request_basis: CostQuantity | None = None
+    budget_assessments: list[BudgetAssessment] = Field(
+        default_factory=list, max_length=20
+    )
 
     @field_validator("included_categories", "excluded_categories")
     @classmethod
@@ -305,6 +410,83 @@ class CostEstimate(StrictModel):
             if all(p.value_status is ValueStatus.UNKNOWN for p in periods):
                 raise ValueError(
                     "status=estimated|measured requires at least one known cost period"
+                )
+        if self.cost_items is not None:
+            ensure_unique([item.item_id for item in self.cost_items])
+        extended_amounts: list[tuple[str, MoneyRange]] = []
+        if self.annual is not None:
+            extended_amounts.append(("annual", self.annual))
+        if self.unit_task is not None:
+            extended_amounts.append(("unit_task", self.unit_task))
+        if self.unit_request is not None:
+            extended_amounts.append(("unit_request", self.unit_request))
+        if self.cost_items is not None:
+            extended_amounts.extend(
+                (f"cost_items[{index}].amount", item.amount)
+                for index, item in enumerate(self.cost_items)
+            )
+        for name, amount in extended_amounts:
+            if amount.currency != self.currency:
+                raise ValueError(f"{name}.currency must equal cost currency")
+            if (
+                self.status is CostStatus.UNKNOWN
+                and amount.value_status is not ValueStatus.UNKNOWN
+            ):
+                raise ValueError(
+                    f"status=unknown requires {name} to be value_status=unknown"
+                )
+        if self.unit_task is not None:
+            if self.unit_task_basis is None:
+                raise ValueError("unit_task requires unit_task_basis")
+            if (
+                self.unit_task_basis.successful_tasks_per_month.value_status
+                is ValueStatus.UNKNOWN
+                and self.unit_task.value_status is ValueStatus.KNOWN
+            ):
+                raise ValueError(
+                    "a known unit_task requires a known successful_tasks_per_month"
+                )
+        if self.unit_request is not None:
+            if self.unit_request.value_status is ValueStatus.KNOWN:
+                basis = self.unit_request_basis
+                if basis is None:
+                    raise ValueError("a known unit_request requires unit_request_basis")
+                if basis.value_status is ValueStatus.UNKNOWN:
+                    raise ValueError(
+                        "a known unit_request requires a known unit_request_basis"
+                    )
+                if basis.lower is None or basis.lower <= 0:
+                    raise ValueError(
+                        "a known unit_request requires unit_request_basis with a "
+                        "positive lower bound"
+                    )
+                if basis.upper is None or basis.upper <= 0:
+                    raise ValueError(
+                        "a known unit_request requires unit_request_basis with a "
+                        "positive upper bound"
+                    )
+        for index, assessment in enumerate(self.budget_assessments):
+            if assessment.budget.currency != self.currency:
+                raise ValueError(
+                    f"budget_assessments[{index}].budget.currency must equal cost currency"
+                )
+            if assessment.cost.currency != self.currency:
+                raise ValueError(
+                    f"budget_assessments[{index}].cost.currency must equal cost currency"
+                )
+            if assessment.status is BudgetStatus.WITHIN:
+                if not assessment.satisfied:
+                    raise ValueError(
+                        f"budget_assessments[{index}] status=within requires satisfied=True"
+                    )
+            elif assessment.satisfied:
+                raise ValueError(
+                    f"budget_assessments[{index}] satisfied=True is only allowed when status=within"
+                )
+            if assessment.overspend_risk == assessment.satisfied:
+                raise ValueError(
+                    f"budget_assessments[{index}].overspend_risk must be the negation "
+                    "of satisfied (soft/hard budget overspend risk is retained)"
                 )
         return self
 
@@ -536,11 +718,16 @@ class Recommendation(StrictModel):
     missing_information: list[Issue] = Field(max_length=100)
     warnings: list[Issue] = Field(max_length=100)
     no_solution: NoSolution | None = None
+    soft_scores: list[SoftScoreProfile] = Field(default_factory=list, max_length=100)
+    provenance: BenchmarkProvenance | None = None
 
     @model_validator(mode="after")
     def _check_consistency(self) -> "Recommendation":
         if self.references.input_trace_id != self.trace_id:
             raise ValueError("references.input_trace_id must equal trace_id")
+        score_keys = [(item.subject_type, item.subject_id) for item in self.soft_scores]
+        if len(score_keys) != len(set(score_keys)):
+            raise ValueError("soft_scores must not repeat subject_type + subject_id")
 
         tier_names = [tier.tier for tier in self.tiers]
         # Plan 5.5.1 fixes the set of three tiers, not their array order:
@@ -664,7 +851,13 @@ RECOMMENDATION_SEMANTICS: dict[str, Any] = {
         "the major currency unit and the same currency across tiers. There is no total "
         "field, so an unknown cost cannot be summed into a fabricated amount. Every cost "
         "carries price_snapshot_id, formula id/version, region, tax basis, inclusion "
-        "flags/categories, confidence and assumptions."
+        "flags/categories, confidence and assumptions. Stage-6 additive fields "
+        "(cost_items, annual, unit_task, unit_task_basis, exchange_rate, "
+        "cost_snapshot_id, tax_inclusion) are optional; when status=unknown every "
+        "provided annual/unit_task/cost item amount must also be value_status=unknown, "
+        "all amounts share the cost currency, a unit_task requires unit_task_basis with "
+        "a positive known successful_tasks_per_month, and a known unit_task cannot rest "
+        "on an unknown denominator. There is still no total field."
     ),
     "exclusion": (
         "Excluded options carry candidate id/name/type, reason_code, message and the "

@@ -69,6 +69,53 @@ def test_init_db_is_idempotent_and_preserves_rows(tmp_db_path: Path) -> None:
     ]
 
 
+def test_init_db_adds_stage5_document_analysis_schema_to_existing_db(
+    tmp_db_path: Path,
+) -> None:
+    """A pre-stage-5 database gains the additive analysis table on next boot.
+
+    Existing rows (here a saved CompanyProfile) survive, and the new table
+    carries its index plus the no-update/no-delete immutability triggers.
+    """
+    init_db(tmp_db_path)
+    with open_connection(tmp_db_path) as connection:
+        connection.execute(
+            "INSERT INTO company_profiles ("
+            "trace_id, schema_version, validation_status, created_at, saved_at, "
+            "profile_json, assessment_json) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                "trace-old-db",
+                "1.0.0",
+                "ready",
+                "2026-01-01T00:00:00Z",
+                "2026-01-01T00:00:01Z",
+                '{"trace_id": "trace-old-db"}',
+                '{"validation_status": "ready"}',
+            ),
+        )
+        # Simulate a stage-4 database that predates the stage-5 migration.
+        connection.execute("DROP TABLE document_analysis_records")
+
+    init_db(tmp_db_path)
+    init_db(tmp_db_path)
+
+    with open_connection(tmp_db_path) as connection:
+        objects = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type IN ('table', 'index', 'trigger')"
+            ).fetchall()
+        }
+        old_rows = connection.execute(
+            "SELECT trace_id FROM company_profiles"
+        ).fetchall()
+    assert "document_analysis_records" in objects
+    assert "idx_document_analysis_draft" in objects
+    assert "trg_document_analysis_no_update" in objects
+    assert "trg_document_analysis_no_delete" in objects
+    assert [row["trace_id"] for row in old_rows] == ["trace-old-db"]
+
+
 def test_validation_status_check_constraint(tmp_db_path: Path) -> None:
     init_db(tmp_db_path)
     base = (

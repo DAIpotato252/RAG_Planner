@@ -1,0 +1,508 @@
+{
+  "summary_version": "1.1.0",
+  "matrix_version": "1.1.0",
+  "project": "RAG_Planner",
+  "stage": 8,
+  "generated_at": "2026-12-16",
+  "generated_by": "docs（验收矩阵与交付文档工程师）",
+  "source": "docs/acceptance-matrix.yaml",
+  "validation": {
+    "passed": true,
+    "error_count": 0,
+    "errors": [],
+    "warning_count": 0,
+    "warnings": []
+  },
+  "totals": {
+    "items": 61,
+    "not_applicable_candidates": 6,
+    "categories": 9
+  },
+  "by_status": {
+    "passed": 55,
+    "pending": 5,
+    "blocked": 1
+  },
+  "by_acceptance_type": {
+    "automated_test": 53,
+    "human_confirmation": 4,
+    "manual_check": 4
+  },
+  "by_evidence_class": {
+    "system_verified": 52,
+    "poc_measured": 3,
+    "human_review": 3,
+    "enterprise_declaration": 2,
+    "estimate": 1
+  },
+  "by_category": [
+    {
+      "id": "input_wizard_snapshot",
+      "name": "企业输入、八步向导与不可变快照",
+      "count": 7
+    },
+    {
+      "id": "constraints_unknown",
+      "name": "硬约束与 unknown",
+      "count": 8
+    },
+    {
+      "id": "tiers_no_solution",
+      "name": "三档方案及无合适方案",
+      "count": 4
+    },
+    {
+      "id": "workload_document_cost_scoring",
+      "name": "负载、文档分析、成本与评分",
+      "count": 9
+    },
+    {
+      "id": "report_export",
+      "name": "HTML / JSON 报告",
+      "count": 6
+    },
+    {
+      "id": "poc_calibration",
+      "name": "PoC 与校准",
+      "count": 5
+    },
+    {
+      "id": "privacy_security_abnormal",
+      "name": "权限 / 隐私 / 安全 / 异常",
+      "count": 12
+    },
+    {
+      "id": "reproducibility_ops",
+      "name": "可复现性、安装部署与操作说明",
+      "count": 5
+    },
+    {
+      "id": "compliance_human_confirmation",
+      "name": "合规边界与人工确认",
+      "count": 5
+    }
+  ],
+  "execution_state": {
+    "items_pending": 5,
+    "items_with_actual_result_pending": 0,
+    "items_with_test_run_id": 55,
+    "items_with_trace_id": 31,
+    "items_with_follow_up_issue": 29,
+    "human_confirmation_items": 4
+  },
+  "not_applicable_candidates": [
+    {
+      "id": "NA-001",
+      "title": "可选大模型解释器（超时/不可用降级、解释文本生成）",
+      "proposed_status": "not_applicable",
+      "status": "pending_user_confirmation",
+      "user_confirmed": false,
+      "linked_matrix_ids": [
+        "ACC-COMP-005",
+        "ACC-SEC-010"
+      ]
+    },
+    {
+      "id": "NA-002",
+      "title": "外部 OCR 服务的授权边界与调用路径",
+      "proposed_status": "not_applicable",
+      "status": "pending_user_confirmation",
+      "user_confirmed": false,
+      "linked_matrix_ids": [
+        "ACC-SEC-005",
+        "ACC-CALC-003"
+      ]
+    },
+    {
+      "id": "NA-003",
+      "title": "外部监控 / 审计服务的外发组件",
+      "proposed_status": "not_applicable",
+      "status": "pending_user_confirmation",
+      "user_confirmed": false,
+      "linked_matrix_ids": [
+        "ACC-SEC-012",
+        "ACC-SEC-001",
+        "ACC-SEC-002"
+      ]
+    },
+    {
+      "id": "NA-004",
+      "title": "生产权限系统实时同步、在线持续评估平台、自治 Agent、跨系统自动写操作",
+      "proposed_status": "not_applicable",
+      "status": "pending_user_confirmation",
+      "user_confirmed": false,
+      "linked_matrix_ids": [
+        "ACC-COMP-004"
+      ]
+    },
+    {
+      "id": "NA-005",
+      "title": "接入真实外部服务的 PoC 真实探针（ExternalRealAdapter 实测）",
+      "proposed_status": "not_applicable",
+      "status": "pending_user_confirmation",
+      "user_confirmed": false,
+      "linked_matrix_ids": [
+        "ACC-POC-004",
+        "ACC-SEC-001"
+      ]
+    },
+    {
+      "id": "NA-006",
+      "title": "真实 GPU / 生产负载压测与精确延迟、成本实测",
+      "proposed_status": "not_applicable",
+      "status": "pending_user_confirmation",
+      "user_confirmed": false,
+      "linked_matrix_ids": [
+        "ACC-POC-001",
+        "ACC-COMP-004"
+      ]
+    }
+  ],
+  "human_confirmation_items": [
+    {
+      "id": "ACC-INPUT-007",
+      "title": "试点企业输入口径与样本代表性的人工确认",
+      "status": "pending",
+      "owner_role": "企业业务/数据负责人（人工确认，待企业参与）；docs 记录"
+    },
+    {
+      "id": "ACC-COMP-001",
+      "title": "合规表述不越界：系统不自行宣称合规/认证/数据一定安全/性能满足生产/推荐即采购；表述经企业安全/法务确认",
+      "status": "pending",
+      "owner_role": "企业安全/法务负责人（人工确认，待）；docs 记录"
+    },
+    {
+      "id": "ACC-COMP-002",
+      "title": "人工确认清单：企业输入/数据边界/样本授权/预算偏好/合规与报告适用性逐项签认",
+      "status": "pending",
+      "owner_role": "试点企业/产品负责人（人工确认，待）；docs 记录"
+    },
+    {
+      "id": "ACC-COMP-003",
+      "title": "真实试点验证、专家修改与用户反馈收集，并形成下一轮迭代清单",
+      "status": "pending",
+      "owner_role": "试点企业+产品/领域专家（人工参与，待）；docs 记录"
+    }
+  ],
+  "manual_check_items": [
+    {
+      "id": "ACC-REPORT-006",
+      "title": "真机浏览器打开 HTML 报告：无脚本执行、无外部资源请求、注入文本按文本显示",
+      "status": "pending",
+      "owner_role": "端到端工程师或有条件的人工检查（待执行）；docs 记录",
+      "notes": "需记录浏览器版本、报告路径/run id 与观察结果（无 JS 执行/console 报错、无外部请求、注入文本按文本显示）；解除条件见 BROWSER-BLOCK-01；真机检查不由静态断言替代。"
+    },
+    {
+      "id": "ACC-OPS-002",
+      "title": "干净环境/全新虚拟环境按 README 安装、初始化数据库、启动服务、健康检查、最小推荐、导出报告、复算",
+      "status": "blocked",
+      "owner_role": "发布验证执行（t6）；运维负责人真机确认（待）；docs 回填",
+      "notes": "不得以离线重定位替代项伪报从零安装通过；解除条件：用户批准一次性 PyPI 访问或提供离线 wheelhouse，之后补做并更新证据。"
+    },
+    {
+      "id": "ACC-OPS-003",
+      "title": "默认只监听 127.0.0.1；无认证/限流/HTTPS 的本地开发定位明确；数据/日志/输出目录行为清晰",
+      "status": "passed",
+      "owner_role": "发布验证与文档核对（t6/t7）；docs 回填；t10/t16 两轮独立复核 verdict=needs_revision（IR-01/02/03 已由 t15 修订，IR-05/06 已由 t17/t18/t19 修复）→ t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）；t14 已收口",
+      "notes": "manual_check 由发布验证记录与文档核对完成，非独立人工复核签名；不宣称生产安全。"
+    },
+    {
+      "id": "ACC-OPS-005",
+      "title": "交付文档齐全一致：README、部署运维、试点操作、验收报告、人工确认清单、下一轮迭代清单",
+      "status": "passed",
+      "owner_role": "docs 汇编（t7/t8/t15/t19/t14 收口）；独立评审人（t10/t16 needs_revision → t20 verdict=pass）；人工角色确认（待）",
+      "notes": "已收口：t20 第 3 轮独立复核 verdict=pass（IR-05/06 关闭）后由 t14 将本项置为 passed；t10/t16 needs_revision 保留为历史；DOC-BLOCK-01 已关闭；t9 三份文档存在、链接闭合、统计更新为 55/5/1；t18 发布证据已刷新、OBS-DIGEST-01 保持关闭；4 项人工确认与 6 项 NA 候选未变，docs 不代替人工确认。"
+    }
+  ],
+  "pending_items": [
+    {
+      "id": "ACC-INPUT-007",
+      "title": "试点企业输入口径与样本代表性的人工确认",
+      "status": "pending",
+      "acceptance_type": "human_confirmation",
+      "actual_result": "pending：未取得试点企业人工确认（无确认人角色/日期/范围记录）；t5 仅为内部脱敏演练，系统不代签、不将演练样本冒充企业样本。",
+      "follow_up_issue_ids": [
+        "PILOT-BLOCK-01"
+      ]
+    },
+    {
+      "id": "ACC-REPORT-006",
+      "title": "真机浏览器打开 HTML 报告：无脚本执行、无外部资源请求、注入文本按文本显示",
+      "status": "pending",
+      "acceptance_type": "manual_check",
+      "actual_result": "pending：未执行真实浏览器人工检查；t3/t5 仅做静态断言、JS 汇审计与 JSON 响应断言，无浏览器 DOM/CSP 执行验证；t8 复跑 103 passed 不等于真机检查。",
+      "follow_up_issue_ids": [
+        "BROWSER-BLOCK-01"
+      ]
+    },
+    {
+      "id": "ACC-OPS-002",
+      "title": "干净环境/全新虚拟环境按 README 安装、初始化数据库、启动服务、健康检查、最小推荐、导出报告、复算",
+      "status": "blocked",
+      "acceptance_type": "manual_check",
+      "actual_result": "blocked：离线等价验证通过（t18 在 README 冻结后干净副本 279 文件、全量 2118 passed/167.66s、37/37 通过，generated_at 2026-12-16T08:03:51.838239+00:00、release_input_digest sha256:53ce0fdb…；t13 的 278 文件/183.33s 与 t6 首轮 271 文件/188.87s 为历史；README 已冻结；全新 venv 离线重定位 site-packages+剥离环境，pip check 干净；init_db 幂等、契约 --check 0、demo rc 0、两轮端到端、复算 matched、默认库全零、仅 127.0.0.1）；但从零 pip install -r requirements-dev.txt 需访问 PyPI 未获批准（RC-BLOCK-01），带哈希完整传递依赖锁/wheelhouse 未生成（RC-BLOCK-02）。",
+      "follow_up_issue_ids": [
+        "RC-BLOCK-01",
+        "RC-BLOCK-02"
+      ]
+    },
+    {
+      "id": "ACC-COMP-001",
+      "title": "合规表述不越界：系统不自行宣称合规/认证/数据一定安全/性能满足生产/推荐即采购；表述经企业安全/法务确认",
+      "status": "pending",
+      "acceptance_type": "human_confirmation",
+      "actual_result": "pending：尚无企业安全/法务人工确认记录（无确认人角色/日期/范围）；系统输出与文档未宣称合规/认证/数据一定安全/性能满足生产/推荐即采购；t18 发布检查仅证明离线可运行，不代表合规认证。",
+      "follow_up_issue_ids": [
+        "PILOT-BLOCK-01"
+      ]
+    },
+    {
+      "id": "ACC-COMP-002",
+      "title": "人工确认清单：企业输入/数据边界/样本授权/预算偏好/合规与报告适用性逐项签认",
+      "status": "pending",
+      "acceptance_type": "human_confirmation",
+      "actual_result": "pending：docs/human-acceptance-checklist.md 已由 t9 生成（162 行，当前未签认）；尚未有逐项人工签认记录；系统未伪造签名/批准；6 项 not_applicable 候选（NA-001..NA-006）均保持 pending_user_confirmation。",
+      "follow_up_issue_ids": [
+        "PILOT-BLOCK-01"
+      ]
+    },
+    {
+      "id": "ACC-COMP-003",
+      "title": "真实试点验证、专家修改与用户反馈收集，并形成下一轮迭代清单",
+      "status": "pending",
+      "acceptance_type": "human_confirmation",
+      "actual_result": "pending：真实企业试点未开展（缺授权人员、真实业务数据、许可；t5 仅 5 条内部脱敏演练）；专家修改与用户反馈未收集；docs/acceptance-report.md（413 行）与 docs/next-iteration-backlog.md（158 行）已由 t9 生成；当前未开展真实试点、未收集专家修改与用户反馈。",
+      "follow_up_issue_ids": [
+        "PILOT-BLOCK-01",
+        "EXT-BLOCK-01"
+      ]
+    }
+  ],
+  "issue_register_totals": {
+    "total": 22,
+    "by_kind": {
+      "observation": 15,
+      "blocked": 5,
+      "follow_up": 2
+    }
+  },
+  "issue_register": [
+    {
+      "id": "RC-BLOCK-01",
+      "kind": "blocked",
+      "summary": "从零 pip install -r requirements-dev.txt 需访问 PyPI，离线策略下未执行；本机无对应 wheel（pip 缓存 46 个无关 wheel），已用 site-packages 离线重定位到全新 venv 作等价运行验证。",
+      "owner_role": "用户/发布负责人",
+      "linked_matrix_ids": [
+        "ACC-OPS-002"
+      ]
+    },
+    {
+      "id": "RC-BLOCK-02",
+      "kind": "blocked",
+      "summary": "带哈希的完整传递依赖锁文件 / wheelhouse 未生成（需包索引访问）；当前仅直接依赖固定 + 19 个传递包的无哈希 freeze 快照。",
+      "owner_role": "用户/发布负责人",
+      "linked_matrix_ids": [
+        "ACC-OPS-002"
+      ]
+    },
+    {
+      "id": "PILOT-BLOCK-01",
+      "kind": "blocked",
+      "summary": "真实企业试点未开展：缺少授权人员、真实业务数据与许可/授权；t5 仅为 5 条内部脱敏演练。",
+      "owner_role": "企业业务/数据负责人 + 试点负责人",
+      "linked_matrix_ids": [
+        "ACC-INPUT-007",
+        "ACC-COMP-001",
+        "ACC-COMP-002",
+        "ACC-COMP-003"
+      ]
+    },
+    {
+      "id": "EXT-BLOCK-01",
+      "kind": "blocked",
+      "summary": "外部服务与真实 LLM/OCR/监控对接验证未做（阶段 8 要求全程离线）；以零外调守卫与 fail-closed 负控覆盖。",
+      "owner_role": "企业安全/法务 + 试点负责人",
+      "linked_matrix_ids": [
+        "ACC-POC-004",
+        "ACC-SEC-005",
+        "ACC-COMP-003"
+      ]
+    },
+    {
+      "id": "BROWSER-BLOCK-01",
+      "kind": "blocked",
+      "summary": "真实浏览器 DOM/CSP 执行验证未做；页面/报告仅有静态断言、JS 汇审计与 API 测试（t3/t5）。",
+      "owner_role": "端到端工程师 / 人工检查角色",
+      "linked_matrix_ids": [
+        "ACC-REPORT-006"
+      ]
+    },
+    {
+      "id": "DOC-BLOCK-01",
+      "kind": "follow_up",
+      "summary": "docs/acceptance-report.md、docs/human-acceptance-checklist.md、docs/next-iteration-backlog.md 已由 t9 生成（413/162/158 行）；独立复核历史：t10 verdict=needs_revision（产品/测试/安全/发布通过；IR-01/02/03 文档一致性需修订，IR-04 根目录未跟踪探针输出已由 captain 删除）→ t15 修订；t16 verdict=needs_revision（IR-05 发布摘要自引用、IR-06 收口轮次表述）→ t17 定稿冻结 README.md、t18 在 README 冻结后重跑发布验证并刷新证据、t19 同步新摘要到 docs 并修正 IR-06 表述；t20 第 3 轮独立复核 verdict=pass（IR-05、IR-06 关闭，记录追加于 docs/evidence/independent-review.md）；t14 据 t20 收口：ACC-OPS-005 改为 passed 并刷新矩阵摘要与各文档最终统计（61 项 = 55 passed / 5 pending / 1 blocked），已关闭。",
+      "owner_role": "docs（t14 收口）+ 独立评审人（t10/t16 needs_revision → t20 verdict=pass）",
+      "linked_matrix_ids": [
+        "ACC-OPS-005",
+        "ACC-COMP-004",
+        "ACC-COMP-005"
+      ]
+    },
+    {
+      "id": "OBS-WIZ-01",
+      "kind": "observation",
+      "summary": "wizard_store.py:1025-1037 _release_reservation 捕获 sqlite3.Error 后 pass，异常时 draft 可能滞留 submitting。",
+      "owner_role": "后端开发（下一轮）",
+      "linked_matrix_ids": [
+        "ACC-INPUT-004"
+      ]
+    },
+    {
+      "id": "OBS-WIZ-02",
+      "kind": "observation",
+      "summary": "web/pages.py:37-48 首页最近草稿为 best-effort，不阻断主流程；异常时静默缺省。",
+      "owner_role": "前端/后端开发（下一轮）",
+      "linked_matrix_ids": [
+        "ACC-INPUT-005"
+      ]
+    },
+    {
+      "id": "OBS-SEC-01",
+      "kind": "observation",
+      "summary": "offline_guard 仅放行回环本地 IPC；外部连接仍被守卫阻断。",
+      "owner_role": "安全测试 / 运维",
+      "linked_matrix_ids": [
+        "ACC-SEC-001"
+      ]
+    },
+    {
+      "id": "OBS-SEC-02",
+      "kind": "observation",
+      "summary": "ExternalRealAdapter 无内置 transport，CLI 构建时 transport 恒 None；真实外部外发路径离线不可测，以未授权/缺配置 fail-closed 作等价覆盖。",
+      "owner_role": "PoC/安全测试",
+      "linked_matrix_ids": [
+        "ACC-SEC-001",
+        "ACC-POC-004"
+      ]
+    },
+    {
+      "id": "OBS-SEC-03",
+      "kind": "observation",
+      "summary": "404 company_profile_not_found 按既有 API 契约回显调用方传入的 profile_trace_id（路径参数元数据）；其余路径敏感片段不回显。",
+      "owner_role": "API 契约负责人（下一轮）",
+      "linked_matrix_ids": [
+        "ACC-REPORT-005",
+        "ACC-SEC-002",
+        "ACC-SEC-009"
+      ]
+    },
+    {
+      "id": "OBS-SEC-04",
+      "kind": "observation",
+      "summary": "请求日志记录 URL path 元数据（不含查询串、请求体、请求头、别名、密钥）；path 参数值属既有契约元数据。",
+      "owner_role": "安全测试 / API 契约负责人",
+      "linked_matrix_ids": [
+        "ACC-REPORT-005",
+        "ACC-SEC-002",
+        "ACC-SEC-009"
+      ]
+    },
+    {
+      "id": "OBS-SEC-05",
+      "kind": "observation",
+      "summary": "架构目录无外部 OCR/监控组件；外部组件仅为模型服务；NA-002/NA-003 候选待用户确认。",
+      "owner_role": "用户 / 架构负责人",
+      "linked_matrix_ids": [
+        "ACC-SEC-005",
+        "ACC-SEC-012"
+      ]
+    },
+    {
+      "id": "OBS-SEC-06",
+      "kind": "observation",
+      "summary": "unknown ACL 的确认码位于推荐层（不改变系统对 ACL 前置过滤与确认行为的保守判定）。",
+      "owner_role": "后端/规则开发（下一轮）",
+      "linked_matrix_ids": [
+        "ACC-RULE-003"
+      ]
+    },
+    {
+      "id": "OBS-SEC-07",
+      "kind": "observation",
+      "summary": "全局请求体上限中间件仅覆盖向导写路径（既有契约，tests/unit/test_request_limits.py 明确约定）；非向导接口 5MB body 最终被 Schema 校验以 422 拒绝且响应受限，未新增全局 413。",
+      "owner_role": "API/安全负责人",
+      "linked_matrix_ids": [
+        "ACC-INPUT-006",
+        "ACC-SEC-008"
+      ]
+    },
+    {
+      "id": "OBS-E2E-01",
+      "kind": "observation",
+      "summary": "向导客户端默认未挂载已知价格目录快照时 soft_scores 为空、cost_estimate 保持 unknown；演练 1 因此不断言具体金额/软评分。",
+      "owner_role": "产品/推荐开发",
+      "linked_matrix_ids": [
+        "ACC-CALC-002",
+        "ACC-TIER-001"
+      ]
+    },
+    {
+      "id": "OBS-E2E-02",
+      "kind": "observation",
+      "summary": "未授权外发负控在 case_09 部署要求下直接 blocked（data_egress_public_api_conflict、external_service_not_allowed_conflict）；阻止外发与满足 case_09 部署要求冲突，需同时调整部署要求为本地部署（演练 2 已验证可行）。",
+      "owner_role": "产品/试点负责人",
+      "linked_matrix_ids": [
+        "ACC-RULE-002"
+      ]
+    },
+    {
+      "id": "OBS-BROWSER-01",
+      "kind": "observation",
+      "summary": "页面为脚本外壳 + JSON API；无真实浏览器 DOM/CSP 执行验证，仅有静态 JS 汇审计与 JSON/HTML 响应断言（t3/t5）。",
+      "owner_role": "端到端工程师",
+      "linked_matrix_ids": [
+        "ACC-REPORT-003",
+        "ACC-SEC-006"
+      ]
+    },
+    {
+      "id": "OBS-REL-01",
+      "kind": "observation",
+      "summary": "API 层未捕获的 sqlite3.Error 走全局兜底为 500 internal_error（可按 trace_id 定位）；复算 CLI 为 storage_error/io_error 显式退出码 2；是否在 API 错误契约新增存储类错误码属契约决策。",
+      "owner_role": "API 契约负责人（下一轮）",
+      "linked_matrix_ids": [
+        "ACC-REPORT-004",
+        "ACC-SEC-010"
+      ]
+    },
+    {
+      "id": "OBS-REL-02",
+      "kind": "observation",
+      "summary": "真实 ENOSPC 未复现；以 SQLite 写失败注入（触发器 RAISE(ABORT)）+ 不可打开 DB 等价覆盖写失败/存储不可用路径。",
+      "owner_role": "可靠性测试",
+      "linked_matrix_ids": [
+        "ACC-SEC-010"
+      ]
+    },
+    {
+      "id": "OBS-REL-03",
+      "kind": "observation",
+      "summary": "t3 首轮全量曾出现 3 个 recommendation_engine 瞬时失败；单跑 60 passed 连续 3 次及后续全量（t3 2055、t12 2059、t6 干净副本 2118、t13 干净副本 2118）均通过；t10 独立复核连续两次全量 2118 passed（162.50s / 159.15s），瞬时失败未复现（OB-04），保留观察；t16 复核未改变该观察项结论。",
+      "owner_role": "测试负责人",
+      "linked_matrix_ids": [
+        "ACC-SEC-010",
+        "ACC-OPS-004"
+      ]
+    },
+    {
+      "id": "OBS-DIGEST-01",
+      "kind": "follow_up",
+      "summary": "OBS-DIGEST-01 已关闭（t13 首次刷新，t18 在 README 冻结后重跑后保持关闭）：t6 发布验证的 release_input_digest（sha256:48abe4a7…）、干净副本 271 文件及 188.87s，以及 t13 的 sha256:5b7e259f…/278 文件/183.33s（generated_at 2026-12-16T07:37:24Z）均仅作为历史值；t18 在 README 冻结（t17，sha256 e76b11d6…）后重跑 scripts/verify_release_candidate.py，刷新为 generated_at 2026-12-16T08:03:51.838239+00:00、verdict=pass、37/37、release_input_digest sha256:53ce0fdb96689f65e1135f872c94eb5dfb3efae8a7b72d25d945dd27cec8a8b0、干净副本 279 文件、全量 2118 passed/167.66s；docs/ 不计入 release_input_digest 但计入干净副本文件数（含 docs/evidence/independent-review.md）；t19 同步新摘要到 docs（未改 README）。",
+      "owner_role": "发布验证负责人（t6）+ 发布验证刷新（t13/t18）+ docs",
+      "linked_matrix_ids": [
+        "ACC-OPS-001",
+        "ACC-OPS-004"
+      ]
+    }
+  ]
+}

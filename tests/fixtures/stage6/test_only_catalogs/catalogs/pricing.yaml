@@ -1,0 +1,276 @@
+# TEST-ONLY fixture catalog: fabricated prices, never for production.
+schema_version: "1.0.0"
+catalog_version: "9.9.9-test"
+created_at: "2026-12-16T00:00:00Z"
+source_versions:
+  stage6_fixture: "test-only"
+assumptions:
+  - "TEST-ONLY: synthetic prices for stage-6 cost snapshot and unit tests; not real market quotes."
+confidence: low
+items:
+  - id: stage6-test-llm-tokens
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/llm-tokens"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_1m_tokens"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 2.0-4.0 CNY per 1M tokens; not a real quote."
+    price:
+      status: known
+      lower: 2.0
+      upper: 4.0
+  - id: stage6-test-gpu-hour
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/gpu-hour"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "USD"
+    price_unit: "per_hour"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 0.5-1.0 USD per hour; not a real quote."
+    price:
+      status: known
+      lower: 0.5
+      upper: 1.0
+  - id: stage6-test-unknown-price
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/unknown"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_1m_tokens"
+    confidence: low
+    notes:
+      - "TEST-ONLY item with deliberately unknown price: bounds stay null, never 0."
+    price:
+      status: unknown
+      lower: null
+      upper: null
+  # --- phase-6 cost-engine fixture rows (all TEST-ONLY synthetic prices) ---
+  - id: stage6-test-gpu-purchase
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/gpu-purchase"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_unit"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 8000-12000 CNY per GPU unit; not a real quote."
+    price:
+      status: known
+      lower: 8000.0
+      upper: 12000.0
+    cost_type: "one_time_hardware"
+    price_kind: "purchase"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-construction-service
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/construction-service"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_project"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 5000-8000 CNY per construction project."
+    price:
+      status: known
+      lower: 5000.0
+      upper: 8000.0
+    cost_type: "one_time_construction"
+    price_kind: "purchase"
+    tax_inclusion: "included"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-gpu-hour-opportunity
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/gpu-hour-opportunity"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_hour"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic opportunity cost: 0.8-1.2 CNY per GPU hour."
+    price:
+      status: known
+      lower: 0.8
+      upper: 1.2
+    cost_type: "cloud_compute"
+    price_kind: "opportunity_cost"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-cloud-storage-gb-month
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/cloud-storage-gb-month"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_gb_month"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 0.2-0.4 CNY per GB-month."
+    price:
+      status: known
+      lower: 0.2
+      upper: 0.4
+    cost_type: "cloud_storage"
+    price_kind: "cloud_recurring"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-cloud-network-gb
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/cloud-network-gb"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "USD"
+    price_unit: "per_gb"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 0.05-0.10 USD per GB egress."
+    price:
+      status: known
+      lower: 0.05
+      upper: 0.10
+    cost_type: "cloud_network"
+    price_kind: "cloud_recurring"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-llm-input-tokens
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/llm-input-tokens"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_1m_tokens"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 2.0-4.0 CNY per 1M input tokens."
+    price:
+      status: known
+      lower: 2.0
+      upper: 4.0
+    cost_type: "model_api_input_tokens"
+    price_kind: "api_usage"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-llm-output-tokens
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/llm-output-tokens"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_1m_tokens"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 8.0-16.0 CNY per 1M output tokens."
+    price:
+      status: known
+      lower: 8.0
+      upper: 16.0
+    cost_type: "model_api_output_tokens"
+    price_kind: "api_usage"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-llm-cached-input-tokens
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/llm-cached-input-tokens"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_1m_tokens"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 0.5-1.0 CNY per 1M cached input tokens."
+    price:
+      status: known
+      lower: 0.5
+      upper: 1.0
+    cost_type: "model_api_cached_input_tokens"
+    price_kind: "api_usage"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-retrieval-requests
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/retrieval-requests"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_1k_requests"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 0.10-0.20 CNY per 1K retrieval requests."
+    price:
+      status: known
+      lower: 0.10
+      upper: 0.20
+    cost_type: "retrieval"
+    price_kind: "api_usage"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-operations-month
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/operations-month"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_month"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic price: 500-1000 CNY per month operations."
+    price:
+      status: known
+      lower: 500.0
+      upper: 1000.0
+    cost_type: "operations"
+    price_kind: "cloud_recurring"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"
+  - id: stage6-test-electricity-kwh
+    version: "1.0.0"
+    effective_date: "2026-12-16"
+    source_url: "https://example.invalid/test-only/pricing/electricity-kwh"
+    license: "TEST-ONLY"
+    region: "test-only"
+    currency: "CNY"
+    price_unit: "per_kwh"
+    confidence: low
+    notes:
+      - "TEST-ONLY synthetic electricity price: 0.5-0.8 CNY per kWh."
+    price:
+      status: known
+      lower: 0.5
+      upper: 0.8
+    cost_type: "energy"
+    price_kind: "other"
+    tax_inclusion: "excluded"
+    published_date: "2026-12-01"
+    retrieved_date: "2026-12-15"

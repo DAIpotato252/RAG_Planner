@@ -1,0 +1,276 @@
+{
+  "$defs": {
+    "FormulaDefinition": {
+      "additionalProperties": false,
+      "description": "A versioned, deterministic formula definition with an explicit unknown policy.",
+      "properties": {
+        "formula_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+          "title": "Formula Version",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Description",
+          "type": "string"
+        },
+        "expression": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Expression",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/FormulaInput"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Inputs",
+          "type": "array"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/FormulaOutput"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Outputs",
+          "type": "array"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "unknown_policy": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Unknown Policy",
+          "type": "string"
+        },
+        "deterministic": {
+          "const": true,
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "formula_id",
+        "formula_version",
+        "title",
+        "description",
+        "expression",
+        "inputs",
+        "outputs",
+        "unknown_policy"
+      ],
+      "title": "FormulaDefinition",
+      "type": "object"
+    },
+    "FormulaInput": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Description",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 50,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "FormulaInput",
+      "type": "object"
+    },
+    "FormulaOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "title": "Description",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 50,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "FormulaOutput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Phase 6 versioned formula registry. Every formula pins id + version, expression, inputs/outputs and an explicit unknown policy.",
+  "properties": {
+    "registry_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Registry Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "registry_version": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,127}$",
+      "title": "Registry Version",
+      "type": "string"
+    },
+    "formulas": {
+      "items": {
+        "$ref": "#/$defs/FormulaDefinition"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Formulas",
+      "type": "array"
+    }
+  },
+  "required": [
+    "registry_id",
+    "registry_version",
+    "formulas"
+  ],
+  "title": "FormulaRegistry",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rag-planner.local/contracts/formula_registry.schema.json",
+  "x-schema-version": "1.0.0",
+  "x-builtin-registry": {
+    "registry_id": "stage6_formulas",
+    "registry_version": "1.0.0",
+    "formulas": [
+      {
+        "formula_id": "preference_weighted_score",
+        "formula_version": "1.0.0"
+      },
+      {
+        "formula_id": "hardware_depreciation",
+        "formula_version": "1.0.0"
+      },
+      {
+        "formula_id": "energy_cost",
+        "formula_version": "1.0.0"
+      },
+      {
+        "formula_id": "currency_conversion",
+        "formula_version": "1.0.0"
+      },
+      {
+        "formula_id": "annual_cost_aggregation",
+        "formula_version": "1.0.0"
+      },
+      {
+        "formula_id": "unit_task_cost",
+        "formula_version": "1.0.0"
+      }
+    ]
+  },
+  "x-semantics": {
+    "unknown_policy": "Every formula declares an unknown policy; unknown inputs produce unknown outputs and are never treated as zero.",
+    "deterministic": "All formulas are deterministic and version pinned."
+  }
+}

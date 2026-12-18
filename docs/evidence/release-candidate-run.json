@@ -1,0 +1,1219 @@
+{
+  "schema": "rag-planner-release-verification/1.0",
+  "generated_at": "2026-12-16T08:03:51.838239+00:00",
+  "offline": true,
+  "source": {
+    "git_head": "521e548d53f7534feff1dd6735c9807420f2b3b2",
+    "git_dirty": true,
+    "git_status_entries": 116,
+    "release_input_digest": "sha256:53ce0fdb96689f65e1135f872c94eb5dfb3efae8a7b72d25d945dd27cec8a8b0",
+    "tree_digests": {
+      "app": "sha256:e7abc3ed9f490b6094d286bba256882cc02358a594c98844109acfe0968da332",
+      "architectures": "sha256:01f4be2671e78f1de67cb45045347438dbfa9dc4e96867ae8c8c278f16c2cde7",
+      "catalogs": "sha256:8e1b26625ebecbb445f659fcab12bfef2d6daa83fe217e8be39cc2011c27c8ec",
+      "cases": "sha256:e34e0c5a55c1ef9614bde8664e2308de8a59979415641583580adffe72cfa406",
+      "contracts": "sha256:68ab75ea3c5106b5855505139e0e6d6c83413826bb5f35b3a2ab6d9b3478af07",
+      "examples": "sha256:3feb974a4522d814b760bf40a7eb840439f225b2523143ef8b77563067423a79",
+      "rules": "sha256:ae31238cfd4a53d0deaf70e4f8f8c390474dc7d693247ca93dcdbef5fdaff477",
+      "scripts": "sha256:c0b63829a33cf10f3c23227b7905690150a68f08c6f830bb0768b834e6b59453",
+      "tests": "sha256:22572c7420fd609f8544c4219e66698b9d226e9a3fb9ef0420f071d6aa83723f",
+      "tools": "sha256:663ad05fca7983875651d0004944f1c96295e5fd5d6b2f3ab9f2b5612abf191f"
+    },
+    "catalog_snapshot": {
+      "snapshot_id": "catalog-snapshot-initial",
+      "schema_version": "1.0.0",
+      "content_digest": "sha256:d9288421fe4a10674e548f8b358545a83e9d084db3dbf2afd95a450665f47eaa",
+      "file_sha256": "f851bc7f7f36a57724b4eb11e5dfde1e490ce7b8e2400e7fc87700af093c9f40",
+      "catalog_versions": {
+        "hardware": "1.0.0",
+        "models": "1.0.0",
+        "pricing": "1.0.0"
+      }
+    },
+    "versions": {
+      "app_version": "0.1.0",
+      "schema_version": "1.0.0",
+      "db_schema_version": "1.0.0"
+    }
+  },
+  "dependencies": {
+    "requirements_pins": [
+      {
+        "name": "fastapi",
+        "version": "0.115.6",
+        "installed": "0.115.6",
+        "matches": true
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.34.0",
+        "installed": "0.34.0",
+        "matches": true
+      },
+      {
+        "name": "pydantic",
+        "version": "2.10.4",
+        "installed": "2.10.4",
+        "matches": true
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.2",
+        "installed": "6.0.2",
+        "matches": true
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.23.0",
+        "installed": "4.23.0",
+        "matches": true
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.4",
+        "installed": "3.1.4",
+        "matches": true
+      }
+    ],
+    "requirements_dev_pins": [
+      {
+        "name": "pytest",
+        "version": "8.3.4",
+        "installed": "8.3.4",
+        "matches": true
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1",
+        "installed": "0.28.1",
+        "matches": true
+      }
+    ],
+    "all_pins_match_installed": true
+  },
+  "clean_copy": {
+    "includes": [
+      "app",
+      "architectures",
+      "catalogs",
+      "cases",
+      "contracts",
+      "docs",
+      "examples",
+      "rules",
+      "scripts",
+      "tests",
+      "tools",
+      ".gitattributes",
+      ".gitignore",
+      "README.md",
+      "RAG_Planner开发计划.md",
+      "pyproject.toml",
+      "requirements-dev.txt",
+      "requirements.txt",
+      "data/.gitkeep"
+    ],
+    "ignored": [
+      "__pycache__",
+      "*.pyc",
+      "*.pyo",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "*.sqlite",
+      "*.sqlite3",
+      "*.sqlite3-*",
+      "*.db",
+      "*.log",
+      "*.tmp",
+      "~$*",
+      ".env",
+      ".env.*",
+      "Thumbs.db",
+      ".DS_Store"
+    ],
+    "file_count": 279,
+    "forbidden_local_files_present": [],
+    "data_entries_before": [
+      ".gitkeep"
+    ],
+    "workspace_root_copy": false
+  },
+  "environment": {
+    "os": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.1",
+    "source_python": "E:\\AI项目汇总\\RAG_Planner\\.venv\\Scripts\\python.exe",
+    "fresh_venv": {
+      "mode": "offline transplant of installed site-packages into a brand-new venv",
+      "venv_created": true,
+      "pip_install_from_index": false,
+      "pip_install_note": "Not attempted: offline policy. No local wheel exists for the pinned versions (pip HTTP cache has none), so a from-scratch 'pip install -r requirements-dev.txt' needs PyPI and is a tracked blocked item for release approval.",
+      "site_packages_entries_copied": 60
+    },
+    "fresh_venv_python_relocated": true,
+    "stripped_env_kept": "OS basics only: SystemRoot/SYSTEMROOT/windir/ComSpec/PATHEXT/NUMBER_OF_PROCESSORS/PROCESSOR_ARCHITECTURE/OS, USERPROFILE/HOME/HOMEDRIVE/HOMEPATH/USERNAME/APPDATA/LOCALAPPDATA, PATH(venv Scripts + System32 + Windows), TEMP/TMP, PYTHONUTF8/PYTHONIOENCODING/PYTHONNOUSERSITE; plus explicit RAG_PLANNER_DB_PATH only where stated. Not passed: PYTHONPATH, VIRTUAL_ENV, PIP_*, HTTP(S)_PROXY, RAG_PLANNER_LOG_LEVEL, RAG_PLANNER_ENV, or any project variable.",
+    "pip_check": {
+      "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m pip check",
+      "returncode": 0,
+      "duration_s": 1.14,
+      "stdout_tail": "No broken requirements found.",
+      "stderr_tail": ""
+    },
+    "pip_freeze": [
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "attrs==26.1.0",
+      "certifi==2026.11.20",
+      "click==8.5.1",
+      "colorama==0.4.6",
+      "fastapi==0.115.6",
+      "h11==0.16.0",
+      "httpcore==1.0.9",
+      "httpx==0.28.1",
+      "idna==3.22",
+      "iniconfig==2.3.1",
+      "Jinja2==3.1.4",
+      "jsonschema==4.23.0",
+      "jsonschema-specifications==2025.9.1",
+      "MarkupSafe==3.0.4",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "pydantic==2.10.4",
+      "pydantic_core==2.27.2",
+      "pytest==8.3.4",
+      "PyYAML==6.0.2",
+      "referencing==0.37.0",
+      "rpds-py==2026.9.1",
+      "starlette==0.41.3",
+      "typing_extensions==4.16.0",
+      "uvicorn==0.34.0"
+    ],
+    "import_probe": {
+      "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -c import fastapi, uvicorn, pydantic, yaml, jsonschema, jinja2, pytest, httpx;print(fastapi.__version__, uvicorn.__version__, pydantic.VERSION, yaml.__version__, jsonschema.__version__, jinja2.__version__, pytest.__version__, httpx.__version__)",
+      "returncode": 0,
+      "duration_s": 1.27,
+      "stdout_tail": "0.115.6 0.34.0 2.10.4 6.0.2 4.23.0 3.1.4 8.3.4 0.28.1",
+      "stderr_tail": "<string>:1: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version."
+    },
+    "fresh_venv_freeze_matches_tested_venv": true
+  },
+  "steps": {
+    "init_db": {
+      "first": {
+        "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m app.db.init_db",
+        "returncode": 0,
+        "duration_s": 0.65,
+        "stdout_tail": "C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\data\\rag_planner.sqlite3",
+        "stderr_tail": ""
+      },
+      "second": {
+        "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m app.db.init_db",
+        "returncode": 0,
+        "duration_s": 0.36,
+        "stdout_tail": "C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\data\\rag_planner.sqlite3",
+        "stderr_tail": ""
+      },
+      "resolved_path_matches_default": true,
+      "schema_digest_first": "sha256:2332f977d7d4f495316d3544cb8c55749319064a6fda2f871aa37f2b65ee946a",
+      "schema_digest_second": "sha256:2332f977d7d4f495316d3544cb8c55749319064a6fda2f871aa37f2b65ee946a",
+      "tables": [
+        "benchmark_invalid_samples",
+        "benchmark_observations",
+        "benchmark_run_aggregates",
+        "benchmark_run_events",
+        "benchmark_runs",
+        "company_profiles",
+        "document_analysis_records",
+        "recommendations",
+        "report_snapshots",
+        "reports",
+        "wizard_drafts",
+        "wizard_snapshots"
+      ],
+      "row_counts": {
+        "benchmark_invalid_samples": 0,
+        "benchmark_observations": 0,
+        "benchmark_run_aggregates": 0,
+        "benchmark_run_events": 0,
+        "benchmark_runs": 0,
+        "company_profiles": 0,
+        "document_analysis_records": 0,
+        "recommendations": 0,
+        "report_snapshots": 0,
+        "reports": 0,
+        "wizard_drafts": 0,
+        "wizard_snapshots": 0
+      },
+      "idempotent": true
+    },
+    "contract_check": {
+      "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe scripts/export_contracts.py --contract all --check",
+      "returncode": 0,
+      "duration_s": 0.76,
+      "stdout_tail": "...[truncated]...\nic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\recommendation.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\report.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\document_profile.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\scoring.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\cost_snapshot.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\formula_registry.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\report_export.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\recompute.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\benchmark_provenance.schema.json: matches runtime Pydantic models",
+      "stderr_tail": ""
+    },
+    "pytest": {
+      "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m pytest -q",
+      "returncode": 0,
+      "duration_s": 168.49,
+      "stdout_tail": "........................................................................ [  3%]\n........................................................................ [  6%]\n........................................................................ [ 10%]\n........................................................................ [ 13%]\n........................................................................ [ 16%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 27%]\n........................................................................ [ 30%]\n........................................................................ [ 33%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 44%]\n........................................................................ [ 47%]\n........................................................................ [ 50%]\n........................................................................ [ 54%]\n........................................................................ [ 57%]\n........................................................................ [ 61%]\n........................................................................ [ 64%]\n........................................................................ [ 67%]\n........................................................................ [ 71%]\n........................................................................ [ 74%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 88%]\n........................................................................ [ 91%]\n........................................................................ [ 95%]\n........................................................................ [ 98%]\n..............................                                           [100%]\n============================== warnings summary ===============================\n..\\venv\\Lib\\site-packages\\starlette\\testclient.py:40\n  C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Lib\\site-packages\\starlette\\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2118 passed, 1 warning in 167.66s (0:02:47)",
+      "stderr_tail": "",
+      "summary_line": "2118 passed, 1 warning in 167.66s (0:02:47)",
+      "passed_count": 2118
+    },
+    "demo_stage6": {
+      "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -X utf8 docs/demo_stage6.py",
+      "returncode": 0,
+      "duration_s": 6.31,
+      "stdout_tail": "...[truncated]...\not_generated'), ('balanced', 'not_generated'), ('high_quality', 'not_generated')]\n[B4] case_10 severe_missing_information（预算与外部服务授权 unknown）\n  report.status=no_solution no_solution_present=True confirmations=5 missing_information=3\n  预算待确认：预算边界存在 unknown：budget_preferences.one_time_budget、budget_preferences.monthly_budget、budget_preferences.budget_is_hard_cap。未知预算只能给出条件化方案，不得当作 0 或无限预算。\n  预算判定：no_solution 无成本估算，不显示“预算内”；unknown 预算仅作待确认。\n[B5] case_01 + 已知工作量/测试价；一次性预算 100–200、月度预算 unknown\n  成本 status=estimated；预算判定：one_time_budget[硬上限/one_time] 预算 100.0–200.0 CNY vs 成本 0.0–0.0 CNY → status=within satisfied=True overspend_risk=False；monthly_budget[硬上限/monthly] 预算 unknown（未估算/未知，不按 0） vs 成本 502.9–1006.012775 CNY → status=budget_unknown satisfied=False overspend_risk=True\n  待确认：True\n\n== 路径 C：旧报告 stale 语义（列表 / download / manifest）==\n  GET /reports 默认：['report_b09078677a7c00d2df59fd449b0ef08c'] （只含最新报告）\n  GET /reports include_stale=true：[('report_b09078677a7c00d2df59fd449b0ef08c', False, None), ('report_071012ae3834ff77ee8ed5bae7ac7a29', True, 'superseded_by_newer_input')]\n  过期报告 report_071012ae3834ff77ee8ed5bae7ac7a29：download 无 allow_stale=409/report_stale；manifest 无 allow_stale=409/report_stale\n  allow_stale=true：download=200 manifest=200 headers={'X-Report-Stale': 'true', 'X-Report-Freshness': 'stale', 'X-Report-Stale-Reason': 'superseded_by_newer_input', 'Cache-Control': 'no-store'}\n\nDEMO OK（临时目录：C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-stage6-demo-g5_8oldr）",
+      "stderr_tail": ""
+    },
+    "demo_stage7": {
+      "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -X utf8 docs/demo_stage7.py",
+      "returncode": 0,
+      "duration_s": 2.4,
+      "stdout_tail": "...[truncated]...\nmatched differences=0\n新报告 provenance: run_ids=['run-demo-real'] trace_ids=['trace-demo-1'] calibration_version_id=calver-demo-real baseline_report_id=report_52f6123059e8f6258fde0645d225b763 metric_changes=['candidate.lightweight_api.full_answer_latency_p95', 'candidate.lightweight_api.recall_at_k']\n新报告固定复算: status=matched\n旧报告/旧推荐字节未变（基线报告 digest 与复算结果保持一致）。\n\n==============================================================================\n路径 C：被拒校准案例（partial 导入、未达标合成透传夹具）\n==============================================================================\nC1 部分覆盖导入: status=partial limit_reasons=('incomplete_measurement',)\nC1 校准被拒: status=needs_new_test reasons=['run_partial/run_eligibility ×2 [candidate.lightweight_api.full_answer_latency_p95, candidate.lightweight_api.recall_at_k]'] new_report=None\nC2 未达标合成透传夹具运行: status=complete outcome=fail (recall@2=0.5 < 0.9)\nC2 校准被拒: status=needs_new_test reasons=['verdict_not_pass/run_eligibility ×2 [candidate.lightweight_api.full_answer_latency_p95, candidate.lightweight_api.recall_at_k]'] new_report=None\nC1/C2 均未生成新报告/新推荐，估算字段原样保留，绝不写成 0。\n\n==============================================================================\n安全边界小结\n==============================================================================\n限额运行(max_requests=1): status=partial limit_reasons=('max_requests_reached', 'incomplete_measurement') simulated=True\n未授权外部适配器被拒: code=adapter_not_authorized，未创建 run\n全程零外网、零付费调用；simulated 结果只存在于模拟运行记录中。\n\n阶段 7 体验路径演示全部通过（A 模拟 / B 合格实测校准 / C 被拒校准）。",
+      "stderr_tail": ""
+    },
+    "default_db_after_tests_and_demos": {
+      "row_counts": {
+        "benchmark_invalid_samples": 0,
+        "benchmark_observations": 0,
+        "benchmark_run_aggregates": 0,
+        "benchmark_run_events": 0,
+        "benchmark_runs": 0,
+        "company_profiles": 0,
+        "document_analysis_records": 0,
+        "recommendations": 0,
+        "report_snapshots": 0,
+        "reports": 0,
+        "wizard_drafts": 0,
+        "wizard_snapshots": 0
+      },
+      "non_gitkeep_data_entries": [
+        "rag_planner.sqlite3"
+      ],
+      "all_zero": true
+    }
+  },
+  "http_flow": {
+    "run1": {
+      "label": "run1",
+      "requests": {
+        "healthz": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "79df64fd3db22aea9463e6515f715c41ada3c170b11368b1a7c5ebe977d9fcec",
+          "body_bytes": 62
+        },
+        "docs_disabled": {
+          "status": 404,
+          "content_type": "application/json",
+          "body_sha256": "733ec0b16a9b29f4d0b046963b234a70dc5c0c5ddc2e2c604f9349a292a6d308",
+          "body_bytes": 113
+        },
+        "wizard_page": {
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "body_sha256": "e4c2029e5c70acd2cf07f4b6b57025901f5f23a1f23c76848572f76609a4d498",
+          "body_bytes": 182049
+        },
+        "profile_post": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "26d38224b6eb8d6f789652f111ee2ee3873ffae950998ed7e9755cd0191e9dff",
+          "body_bytes": 4843
+        },
+        "recommendation_post": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+          "body_bytes": 15947
+        },
+        "recommendation_post_repeat": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+          "body_bytes": 15947
+        },
+        "recommendation_get": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+          "body_bytes": 15947
+        },
+        "recommendation_trace": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "0a325a13e149b55131023552d71f753d91b0072b3574031da94fbedde3cd4065",
+          "body_bytes": 43466
+        },
+        "report_post": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "ba8c096661a9feb6261915c13e1391079b321caf01501decc4b2cb3b46aab33a",
+          "body_bytes": 187611
+        },
+        "report_post_repeat": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "ba8c096661a9feb6261915c13e1391079b321caf01501decc4b2cb3b46aab33a",
+          "body_bytes": 187611
+        },
+        "report_get": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "ba8c096661a9feb6261915c13e1391079b321caf01501decc4b2cb3b46aab33a",
+          "body_bytes": 187611
+        },
+        "report_download_json": {
+          "status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "body_sha256": "3c4a9b018eb7aa2e282bd1d2ea29ac2a93e84c89bb741d467cf050d1ba00a915",
+          "body_bytes": 186884
+        },
+        "report_manifest_json": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "ed25ecac96fb383f172b50d202fe52ad9e6b9a32081e948625b089e3f0eb5946",
+          "body_bytes": 1130
+        },
+        "report_download_html": {
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "body_sha256": "b2d232136c3e193e6e1123317409ab857b9b08fa5c89e4eab128090a0b408311",
+          "body_bytes": 258754
+        },
+        "report_manifest_html": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "a05476118a464c663a8db58bac8ef20120f479ad6c17ed9fb58feb5f5b476d9e",
+          "body_bytes": 1123
+        },
+        "unknown_report": {
+          "status": 404,
+          "content_type": "application/json",
+          "body_sha256": "64665117b0eb09e4435685036c2a553cf71a73313469d90a2220b2682f8794b2",
+          "body_bytes": 168
+        }
+      },
+      "health": {
+        "status": "ok",
+        "app_version": "0.1.0",
+        "schema_version": "1.0.0"
+      },
+      "health_ok": true,
+      "docs_disabled_ok": true,
+      "wizard_page_ok": true,
+      "profile_status": "ready",
+      "profile_post_ok": true,
+      "profile_saved_at": "2026-12-16T08:06:57.701Z",
+      "recommendation_id": "rec_79e2b0eafcd1de0c2e91475fceabe8ef",
+      "recommendation_status": "no_suitable_solution",
+      "recommendation_body_sha256": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+      "recommendation_post_ok": "rec_79e2b0eafcd1de0c2e91475fceabe8ef",
+      "recommendation_tier_status": {
+        "balanced": "not_generated",
+        "high_quality": "not_generated",
+        "economic": "not_generated"
+      },
+      "recommendation_idempotent_body": true,
+      "recommendation_get_ok": true,
+      "recommendation_trace_sha256": "0a325a13e149b55131023552d71f753d91b0072b3574031da94fbedde3cd4065",
+      "report_id": "report_3f0a94055026c56113540e8f030956aa",
+      "report_status": "no_solution",
+      "report_digest": "sha256:3c4a9b018eb7aa2e282bd1d2ea29ac2a93e84c89bb741d467cf050d1ba00a915",
+      "report_freshness": {
+        "stale": false,
+        "stale_reason": null,
+        "stale_at": null,
+        "is_latest_for_input": true,
+        "current_input_trace_id": null
+      },
+      "report_sections": 13,
+      "report_post_ok": true,
+      "report_created_at": "2026-12-16T08:06:57Z",
+      "report_core_sha256": "a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb",
+      "report_idempotent": true,
+      "report_get_ok": true,
+      "json_export_sha256": "3c4a9b018eb7aa2e282bd1d2ea29ac2a93e84c89bb741d467cf050d1ba00a915",
+      "json_export_bytes": 186884,
+      "json_export_core_sha256": "a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb",
+      "json_export_matches_view_report": true,
+      "manifest_json": {
+        "format": "json",
+        "filename": "report_3f0a94055026c56113540e8f030956aa.json",
+        "report_digest": "sha256:3c4a9b018eb7aa2e282bd1d2ea29ac2a93e84c89bb741d467cf050d1ba00a915",
+        "artifact_digest": "sha256:3c4a9b018eb7aa2e282bd1d2ea29ac2a93e84c89bb741d467cf050d1ba00a915",
+        "byte_size": 186884,
+        "test_only": false
+      },
+      "manifest_json_ok": true,
+      "html_export_sha256": "b2d232136c3e193e6e1123317409ab857b9b08fa5c89e4eab128090a0b408311",
+      "html_export_bytes": 258754,
+      "html_created_at_occurrences": 2,
+      "html_export_normalized_sha256": "d542b9937f4d6fe2f82f6b1af4bd31888594a54f0481a7aa1e9193be88e08ebb",
+      "html_export_ok": true,
+      "html_has_csp_meta_or_header": true,
+      "manifest_html_ok": true,
+      "unified_404_ok": true,
+      "recompute": {
+        "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m app.cli.recompute --report-id report_3f0a94055026c56113540e8f030956aa --db-path C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\runs\\run1.sqlite3",
+        "returncode": 0,
+        "duration_s": 1.18,
+        "stdout_sha256": "ddc9308cc8566a100e56fc4f095462af2434c19e645ca365c5a894d6331d4a21",
+        "status": "matched",
+        "report_id": "report_3f0a94055026c56113540e8f030956aa",
+        "compared_field_count": 3300,
+        "ignored_fields": [
+          {
+            "path": "$.created_at",
+            "reason": "报告生成时间戳；复算沿用原报告的 created_at 作为输入，不重新读取当前时钟，该字段不参与字段比较并在摘要中以钉住值参与，故不会掩盖其他差异。"
+          }
+        ],
+        "difference_count": 0,
+        "stderr_tail": ""
+      },
+      "recompute_ok": true,
+      "server": {
+        "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 63383 --no-access-log",
+        "loopback_bind_line_in_log": true,
+        "log_is_utf8_text": true,
+        "log_has_project_name": false,
+        "log_has_profile_trace_id": false,
+        "log_has_authorization_value": false,
+        "log_line_count": 21,
+        "log_tail": "...[truncated]...\n1\n2026-12-16T16:06:58 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa status=200 duration_ms=6.43 trace_id=37a2ac03bf6747d897341e3f5b00ad50\n2026-12-16T16:06:58 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa/download status=200 duration_ms=48.48 trace_id=820e460e13ab4d18b24a99090096d8ef\n2026-12-16T16:06:58 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa/manifest status=200 duration_ms=16.51 trace_id=0e5c8c1e80f149f4a7eb717ede6539b6\n2026-12-16T16:06:58 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa/download status=200 duration_ms=16.23 trace_id=e4b610ad678740c8ae1f17d6187a0d69\n2026-12-16T16:06:58 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa/manifest status=200 duration_ms=16.01 trace_id=919f2c91925946eea86fb7305dfae46b\n2026-12-16T16:06:58 INFO rag_planner.request request method=GET path=/api/v1/reports/report_missing_release_check status=404 duration_ms=1.06 trace_id=800058c43354442798b4e2402733b282"
+      },
+      "db_counts": {
+        "benchmark_invalid_samples": 0,
+        "benchmark_observations": 0,
+        "benchmark_run_aggregates": 0,
+        "benchmark_run_events": 0,
+        "benchmark_runs": 0,
+        "company_profiles": 1,
+        "document_analysis_records": 0,
+        "recommendations": 1,
+        "report_snapshots": 6,
+        "reports": 1,
+        "wizard_drafts": 0,
+        "wizard_snapshots": 0
+      }
+    },
+    "run2": {
+      "label": "run2",
+      "requests": {
+        "healthz": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "79df64fd3db22aea9463e6515f715c41ada3c170b11368b1a7c5ebe977d9fcec",
+          "body_bytes": 62
+        },
+        "docs_disabled": {
+          "status": 404,
+          "content_type": "application/json",
+          "body_sha256": "cce228124af54e84a49e936d0adcc690abffb99e7723dc3856a03e1f4749fbd8",
+          "body_bytes": 113
+        },
+        "wizard_page": {
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "body_sha256": "e4c2029e5c70acd2cf07f4b6b57025901f5f23a1f23c76848572f76609a4d498",
+          "body_bytes": 182049
+        },
+        "profile_post": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "78e2497f946467a44865666b34147eb051fe6607d52bc04800905c125c87fea8",
+          "body_bytes": 4843
+        },
+        "recommendation_post": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+          "body_bytes": 15947
+        },
+        "recommendation_post_repeat": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+          "body_bytes": 15947
+        },
+        "recommendation_get": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+          "body_bytes": 15947
+        },
+        "recommendation_trace": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "0a325a13e149b55131023552d71f753d91b0072b3574031da94fbedde3cd4065",
+          "body_bytes": 43466
+        },
+        "report_post": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "57063c4a8c24d82d08f55b2e320636867a04fa4a792a421f707161180d42d172",
+          "body_bytes": 187611
+        },
+        "report_post_repeat": {
+          "status": 201,
+          "content_type": "application/json",
+          "body_sha256": "57063c4a8c24d82d08f55b2e320636867a04fa4a792a421f707161180d42d172",
+          "body_bytes": 187611
+        },
+        "report_get": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "57063c4a8c24d82d08f55b2e320636867a04fa4a792a421f707161180d42d172",
+          "body_bytes": 187611
+        },
+        "report_download_json": {
+          "status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "body_sha256": "2a87bc6019851b2b346f14c9f5845bbf9e483c12271889537ff3e6814b8fc634",
+          "body_bytes": 186884
+        },
+        "report_manifest_json": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "ddb6568d682cd10de027b5dc8b43775d75585a73ea9ea60b36ad2dcaa1838627",
+          "body_bytes": 1130
+        },
+        "report_download_html": {
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "body_sha256": "c24f54ac811e1b00a97c76dd9dc3b287d2d7223a600ab4af97f9965fb590063e",
+          "body_bytes": 258754
+        },
+        "report_manifest_html": {
+          "status": 200,
+          "content_type": "application/json",
+          "body_sha256": "5e6b3a3eca64de7180626e96aaaf82ab74ad370452a6e054b8accb914bb07fa9",
+          "body_bytes": 1123
+        },
+        "unknown_report": {
+          "status": 404,
+          "content_type": "application/json",
+          "body_sha256": "17b97290c687c43a353fd1c995b07c3c1cd31ea895b202c34c5fcecd1667c057",
+          "body_bytes": 168
+        }
+      },
+      "health": {
+        "status": "ok",
+        "app_version": "0.1.0",
+        "schema_version": "1.0.0"
+      },
+      "health_ok": true,
+      "docs_disabled_ok": true,
+      "wizard_page_ok": true,
+      "profile_status": "ready",
+      "profile_post_ok": true,
+      "profile_saved_at": "2026-12-16T08:07:01.579Z",
+      "recommendation_id": "rec_79e2b0eafcd1de0c2e91475fceabe8ef",
+      "recommendation_status": "no_suitable_solution",
+      "recommendation_body_sha256": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+      "recommendation_post_ok": "rec_79e2b0eafcd1de0c2e91475fceabe8ef",
+      "recommendation_tier_status": {
+        "balanced": "not_generated",
+        "high_quality": "not_generated",
+        "economic": "not_generated"
+      },
+      "recommendation_idempotent_body": true,
+      "recommendation_get_ok": true,
+      "recommendation_trace_sha256": "0a325a13e149b55131023552d71f753d91b0072b3574031da94fbedde3cd4065",
+      "report_id": "report_3f0a94055026c56113540e8f030956aa",
+      "report_status": "no_solution",
+      "report_digest": "sha256:2a87bc6019851b2b346f14c9f5845bbf9e483c12271889537ff3e6814b8fc634",
+      "report_freshness": {
+        "stale": false,
+        "stale_reason": null,
+        "stale_at": null,
+        "is_latest_for_input": true,
+        "current_input_trace_id": null
+      },
+      "report_sections": 13,
+      "report_post_ok": true,
+      "report_created_at": "2026-12-16T08:07:01Z",
+      "report_core_sha256": "a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb",
+      "report_idempotent": true,
+      "report_get_ok": true,
+      "json_export_sha256": "2a87bc6019851b2b346f14c9f5845bbf9e483c12271889537ff3e6814b8fc634",
+      "json_export_bytes": 186884,
+      "json_export_core_sha256": "a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb",
+      "json_export_matches_view_report": true,
+      "manifest_json": {
+        "format": "json",
+        "filename": "report_3f0a94055026c56113540e8f030956aa.json",
+        "report_digest": "sha256:2a87bc6019851b2b346f14c9f5845bbf9e483c12271889537ff3e6814b8fc634",
+        "artifact_digest": "sha256:2a87bc6019851b2b346f14c9f5845bbf9e483c12271889537ff3e6814b8fc634",
+        "byte_size": 186884,
+        "test_only": false
+      },
+      "manifest_json_ok": true,
+      "html_export_sha256": "c24f54ac811e1b00a97c76dd9dc3b287d2d7223a600ab4af97f9965fb590063e",
+      "html_export_bytes": 258754,
+      "html_created_at_occurrences": 2,
+      "html_export_normalized_sha256": "d542b9937f4d6fe2f82f6b1af4bd31888594a54f0481a7aa1e9193be88e08ebb",
+      "html_export_ok": true,
+      "html_has_csp_meta_or_header": true,
+      "manifest_html_ok": true,
+      "unified_404_ok": true,
+      "recompute": {
+        "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m app.cli.recompute --report-id report_3f0a94055026c56113540e8f030956aa --db-path C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\runs\\run2.sqlite3",
+        "returncode": 0,
+        "duration_s": 0.97,
+        "stdout_sha256": "b0445d7cf10315c31d64fd4fb24ed042991f6a36b3cfc73333590d819e607d20",
+        "status": "matched",
+        "report_id": "report_3f0a94055026c56113540e8f030956aa",
+        "compared_field_count": 3300,
+        "ignored_fields": [
+          {
+            "path": "$.created_at",
+            "reason": "报告生成时间戳；复算沿用原报告的 created_at 作为输入，不重新读取当前时钟，该字段不参与字段比较并在摘要中以钉住值参与，故不会掩盖其他差异。"
+          }
+        ],
+        "difference_count": 0,
+        "stderr_tail": ""
+      },
+      "recompute_ok": true,
+      "server": {
+        "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 61137 --no-access-log",
+        "loopback_bind_line_in_log": true,
+        "log_is_utf8_text": true,
+        "log_has_project_name": false,
+        "log_has_profile_trace_id": false,
+        "log_has_authorization_value": false,
+        "log_line_count": 21,
+        "log_tail": "...[truncated]...\n9\n2026-12-16T16:07:01 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa status=200 duration_ms=7.46 trace_id=3d91c067f2de422ca9d681ddfd5347a9\n2026-12-16T16:07:01 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa/download status=200 duration_ms=50.34 trace_id=b33df17608344652b1b8e7cf1eac7639\n2026-12-16T16:07:01 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa/manifest status=200 duration_ms=16.51 trace_id=e5b941520fa648f2a9777962969a7fc4\n2026-12-16T16:07:02 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa/download status=200 duration_ms=15.81 trace_id=9b0b5efb728344019b7a4d3d4ca3d923\n2026-12-16T16:07:02 INFO rag_planner.request request method=GET path=/api/v1/reports/report_3f0a94055026c56113540e8f030956aa/manifest status=200 duration_ms=16.31 trace_id=9e7ed84ebc1b4e8392ece9b7addcf298\n2026-12-16T16:07:02 INFO rag_planner.request request method=GET path=/api/v1/reports/report_missing_release_check status=404 duration_ms=1.04 trace_id=85e9e9302f114a9397c1a3cb29e7e081"
+      },
+      "db_counts": {
+        "benchmark_invalid_samples": 0,
+        "benchmark_observations": 0,
+        "benchmark_run_aggregates": 0,
+        "benchmark_run_events": 0,
+        "benchmark_runs": 0,
+        "company_profiles": 1,
+        "document_analysis_records": 0,
+        "recommendations": 1,
+        "report_snapshots": 6,
+        "reports": 1,
+        "wizard_drafts": 0,
+        "wizard_snapshots": 0
+      }
+    }
+  },
+  "reproducibility": {
+    "fields": {
+      "recommendation_id": {
+        "run1": "rec_79e2b0eafcd1de0c2e91475fceabe8ef",
+        "run2": "rec_79e2b0eafcd1de0c2e91475fceabe8ef",
+        "equal": true
+      },
+      "recommendation_body_sha256": {
+        "run1": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+        "run2": "4e8c74b47e8e7711fb5fe0ffa4420ba846ac7568770073252c40713ee634cfc0",
+        "equal": true
+      },
+      "recommendation_trace_sha256": {
+        "run1": "0a325a13e149b55131023552d71f753d91b0072b3574031da94fbedde3cd4065",
+        "run2": "0a325a13e149b55131023552d71f753d91b0072b3574031da94fbedde3cd4065",
+        "equal": true
+      },
+      "report_id": {
+        "run1": "report_3f0a94055026c56113540e8f030956aa",
+        "run2": "report_3f0a94055026c56113540e8f030956aa",
+        "equal": true
+      },
+      "report_core_sha256": {
+        "run1": "a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb",
+        "run2": "a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb",
+        "equal": true
+      },
+      "json_export_core_sha256": {
+        "run1": "a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb",
+        "run2": "a4ccecf23738f4e8bf75c14874054121ed1558aa88679e14caf6376f0bc89adb",
+        "equal": true
+      },
+      "html_export_normalized_sha256": {
+        "run1": "d542b9937f4d6fe2f82f6b1af4bd31888594a54f0481a7aa1e9193be88e08ebb",
+        "run2": "d542b9937f4d6fe2f82f6b1af4bd31888594a54f0481a7aa1e9193be88e08ebb",
+        "equal": true
+      }
+    },
+    "all_equal": true,
+    "report_created_at": {
+      "run1": "2026-12-16T08:06:57Z",
+      "run2": "2026-12-16T08:07:01Z",
+      "note": "Report generated-at wall-clock timestamp (report_engine.py:716) is the only differing input-across-runs; it is embedded in report_digest / raw exports / manifests by contract, so raw digests differ while the normalized report body is identical."
+    },
+    "raw_hashes": {
+      "report_digest": [
+        "sha256:3c4a9b018eb7aa2e282bd1d2ea29ac2a93e84c89bb741d467cf050d1ba00a915",
+        "sha256:2a87bc6019851b2b346f14c9f5845bbf9e483c12271889537ff3e6814b8fc634"
+      ],
+      "json_export_sha256": [
+        "3c4a9b018eb7aa2e282bd1d2ea29ac2a93e84c89bb741d467cf050d1ba00a915",
+        "2a87bc6019851b2b346f14c9f5845bbf9e483c12271889537ff3e6814b8fc634"
+      ],
+      "html_export_sha256": [
+        "b2d232136c3e193e6e1123317409ab857b9b08fa5c89e4eab128090a0b408311",
+        "c24f54ac811e1b00a97c76dd9dc3b287d2d7223a600ab4af97f9965fb590063e"
+      ]
+    },
+    "note": "Two independent runs with fresh DBs and a fresh server process; profile saved_at differs by design; report created_at is the only report field normalized before comparison."
+  },
+  "isolation": {
+    "default_db_counts_after_everything": {
+      "benchmark_invalid_samples": 0,
+      "benchmark_observations": 0,
+      "benchmark_run_aggregates": 0,
+      "benchmark_run_events": 0,
+      "benchmark_runs": 0,
+      "company_profiles": 0,
+      "document_analysis_records": 0,
+      "recommendations": 0,
+      "report_snapshots": 0,
+      "reports": 0,
+      "wizard_drafts": 0,
+      "wizard_snapshots": 0
+    },
+    "default_db_all_zero": true,
+    "data_entries_after_everything": [
+      ".gitkeep",
+      "rag_planner.sqlite3"
+    ],
+    "unexpected_sqlite_or_log_files": [],
+    "source_digest_unchanged": true,
+    "default_db_explicit_init_path": "data/rag_planner.sqlite3",
+    "verification_flow_db_location": "temporary directory outside the clean copy"
+  },
+  "static_audit": {
+    "env_var_reads_in_product_and_scripts": [
+      "app/core/config.py:119: \"\"\"Load settings from ``environ`` (defaults to ``os.environ``).",
+      "app/core/config.py:124: source: Mapping[str, str] = os.environ if environ is None else environ"
+    ],
+    "declared_env_vars": [
+      "RAG_PLANNER_DB_PATH",
+      "RAG_PLANNER_ENV",
+      "RAG_PLANNER_LOG_LEVEL"
+    ],
+    "network_imports_in_product_and_scripts": [
+      "<none>"
+    ],
+    "wildcard_bind_references": [
+      "<none>"
+    ],
+    "subprocess_imports_in_app_and_tools": [
+      "<none>"
+    ],
+    "app_file_write_call_sites": [
+      "app/db/init_db.py:173: path.parent.mkdir(parents=True, exist_ok=True)",
+      "app/services/catalog_loader.py:433: target.parent.mkdir(parents=True, exist_ok=True)",
+      "app/services/catalog_loader.py:434: target.write_bytes(snapshot_to_json(snapshot).encode(\"utf-8\"))"
+    ],
+    "log_handlers": "stdlib logging StreamHandler to stderr (see app/core/logging.py); no FileHandler"
+  },
+  "blocked_items": [
+    {
+      "id": "RC-BLOCK-01",
+      "item": "fresh `pip install -r requirements-dev.txt` from a package index",
+      "status": "blocked_by_offline_policy",
+      "detail": "Creating a brand-new venv succeeded, but installing the pinned dependencies requires PyPI (no local wheel exists for fastapi==0.115.6, uvicorn==0.34.0, pydantic==2.10.4, PyYAML==6.0.2, jsonschema==4.23.0, Jinja2==3.1.4, pytest==8.3.4, httpx==0.28.1). The pip HTTP cache holds 46 unrelated wheels only. Offline equivalent performed: transplant the installed site-packages into a fresh venv.",
+      "needs": "user/captain approval for one-time PyPI access or an approved offline wheelhouse",
+      "impact": "release gate for from-scratch reproducibility; does not affect offline runtime verification"
+    },
+    {
+      "id": "RC-BLOCK-02",
+      "item": "committed full transitive dependency lock / wheelhouse with hashes",
+      "status": "blocked_by_offline_policy",
+      "detail": "requirements.txt pins direct dependencies only; transitive pins exist only in the local environment. Generating/verifying a hash-pinned lock or wheelhouse requires package-index access. The exact tested freeze is recorded in the evidence JSON.",
+      "needs": "approval for PyPI access (pip download / pip-compile) or an approved offline wheelhouse",
+      "impact": "release hardening follow-up; exact tested versions are recorded"
+    }
+  ],
+  "known_limitations": [
+    "Formal catalogs are empty (hardware/models/pricing items=[]); costs stay unknown; test-only price fixtures are marked test_only.",
+    "No authentication/authorization layer; service is single-user localhost-only per README.",
+    "SQLite single-file storage, no backup automation; back up the DB file before upgrades.",
+    "Optional LLM interpreter is not implemented (not_applicable / pending confirmation).",
+    "Report export `cost_snapshot_digest` is null by existing contract; traceability relies on snapshot ids and persisted snapshots.",
+    "No real-browser DOM verification of wizard pages; HTTP-level checks only."
+  ],
+  "checks": [
+    {
+      "name": "declared direct dependency pins match installed versions",
+      "passed": true,
+      "detail": "all match"
+    },
+    {
+      "name": "clean copy contains no local-only/hidden files",
+      "passed": true,
+      "detail": [
+        ".gitkeep"
+      ]
+    },
+    {
+      "name": "fresh venv: pip check clean and packages importable",
+      "passed": true,
+      "detail": {
+        "pip_check_rc": 0,
+        "import_probe_rc": 0,
+        "imports": "0.115.6 0.34.0 2.10.4 6.0.2 4.23.0 3.1.4 8.3.4 0.28.1"
+      }
+    },
+    {
+      "name": "fresh venv: package set equals tested .venv",
+      "passed": true,
+      "detail": "compared `pip freeze` output of both environments"
+    },
+    {
+      "name": "explicit init_db creates the default DB at the documented root-relative path",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "init_db is idempotent (schema + row counts unchanged on repeat)",
+      "passed": true,
+      "detail": {
+        "schema_equal": true,
+        "counts": {
+          "benchmark_invalid_samples": 0,
+          "benchmark_observations": 0,
+          "benchmark_run_aggregates": 0,
+          "benchmark_run_events": 0,
+          "benchmark_runs": 0,
+          "company_profiles": 0,
+          "document_analysis_records": 0,
+          "recommendations": 0,
+          "report_snapshots": 0,
+          "reports": 0,
+          "wizard_drafts": 0,
+          "wizard_snapshots": 0
+        }
+      }
+    },
+    {
+      "name": "exported contracts match runtime models (--check)",
+      "passed": true,
+      "detail": "tracts\\report_export.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\recompute.schema.json: matches runtime Pydantic models\nOK C:\\Users\\DAIDAIpotato\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\clean\\contracts\\benchmark_provenance.schema.json: matches runtime Pydantic models"
+    },
+    {
+      "name": "full pytest passes in clean copy + fresh venv + stripped env",
+      "passed": true,
+      "detail": "2118 passed, 1 warning in 167.66s (0:02:47)"
+    },
+    {
+      "name": "demo_stage6 exits 0 in the clean copy",
+      "passed": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "demo_stage7 exits 0 in the clean copy",
+      "passed": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "tests and demos do not write to the default project database",
+      "passed": true,
+      "detail": {
+        "benchmark_invalid_samples": 0,
+        "benchmark_observations": 0,
+        "benchmark_run_aggregates": 0,
+        "benchmark_run_events": 0,
+        "benchmark_runs": 0,
+        "company_profiles": 0,
+        "document_analysis_records": 0,
+        "recommendations": 0,
+        "report_snapshots": 0,
+        "reports": 0,
+        "wizard_drafts": 0,
+        "wizard_snapshots": 0
+      }
+    },
+    {
+      "name": "clean copy source/config/fixtures unchanged after tests and demos",
+      "passed": true,
+      "detail": {
+        "before": "sha256:53ce0fdb96689f65e1135f872c94eb5dfb3efae8a7b72d25d945dd27cec8a8b0",
+        "after": "sha256:53ce0fdb96689f65e1135f872c94eb5dfb3efae8a7b72d25d945dd27cec8a8b0"
+      }
+    },
+    {
+      "name": "run1: healthz reports app 0.1.0 / schema 1.0.0",
+      "passed": true,
+      "detail": {
+        "status": "ok",
+        "app_version": "0.1.0",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "run1: docs disabled, wizard page served",
+      "passed": true,
+      "detail": {
+        "docs_disabled": true,
+        "wizard_page": true
+      }
+    },
+    {
+      "name": "run1: example profile accepted (201, ready)",
+      "passed": true,
+      "detail": "ready"
+    },
+    {
+      "name": "run1: recommendation generated and idempotent",
+      "passed": true,
+      "detail": {
+        "id": "rec_79e2b0eafcd1de0c2e91475fceabe8ef",
+        "status": "no_suitable_solution",
+        "tiers": {
+          "balanced": "not_generated",
+          "high_quality": "not_generated",
+          "economic": "not_generated"
+        }
+      }
+    },
+    {
+      "name": "run1: report generated, idempotent, fresh, JSON/HTML + manifests consistent",
+      "passed": true,
+      "detail": {
+        "report_id": "report_3f0a94055026c56113540e8f030956aa",
+        "report_digest": "sha256:3c4a9b018eb7aa2e282bd1d2ea29ac2a93e84c89bb741d467cf050d1ba00a915",
+        "sections": 13,
+        "json_bytes": 186884,
+        "html_bytes": 258754
+      }
+    },
+    {
+      "name": "run1: fixed CLI recompute matches from saved snapshots",
+      "passed": true,
+      "detail": {
+        "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m app.cli.recompute --report-id report_3f0a94055026c56113540e8f030956aa --db-path C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\runs\\run1.sqlite3",
+        "returncode": 0,
+        "duration_s": 1.18,
+        "stdout_sha256": "ddc9308cc8566a100e56fc4f095462af2434c19e645ca365c5a894d6331d4a21",
+        "status": "matched",
+        "report_id": "report_3f0a94055026c56113540e8f030956aa",
+        "compared_field_count": 3300,
+        "ignored_fields": [
+          {
+            "path": "$.created_at",
+            "reason": "报告生成时间戳；复算沿用原报告的 created_at 作为输入，不重新读取当前时钟，该字段不参与字段比较并在摘要中以钉住值参与，故不会掩盖其他差异。"
+          }
+        ],
+        "difference_count": 0,
+        "stderr_tail": ""
+      }
+    },
+    {
+      "name": "run1: unified JSON 404 for unknown report",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "run1: server binds 127.0.0.1 only (uvicorn log line)",
+      "passed": true,
+      "detail": "command uses --host 127.0.0.1; log line checked"
+    },
+    {
+      "name": "run1: request log does not contain profile project name/trace id",
+      "passed": true,
+      "detail": {
+        "project_name": false,
+        "profile_trace_id": false,
+        "line_count": 21
+      }
+    },
+    {
+      "name": "run1: flow-written DB has expected row counts",
+      "passed": true,
+      "detail": {
+        "benchmark_invalid_samples": 0,
+        "benchmark_observations": 0,
+        "benchmark_run_aggregates": 0,
+        "benchmark_run_events": 0,
+        "benchmark_runs": 0,
+        "company_profiles": 1,
+        "document_analysis_records": 0,
+        "recommendations": 1,
+        "report_snapshots": 6,
+        "reports": 1,
+        "wizard_drafts": 0,
+        "wizard_snapshots": 0
+      }
+    },
+    {
+      "name": "run2: healthz reports app 0.1.0 / schema 1.0.0",
+      "passed": true,
+      "detail": {
+        "status": "ok",
+        "app_version": "0.1.0",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "name": "run2: docs disabled, wizard page served",
+      "passed": true,
+      "detail": {
+        "docs_disabled": true,
+        "wizard_page": true
+      }
+    },
+    {
+      "name": "run2: example profile accepted (201, ready)",
+      "passed": true,
+      "detail": "ready"
+    },
+    {
+      "name": "run2: recommendation generated and idempotent",
+      "passed": true,
+      "detail": {
+        "id": "rec_79e2b0eafcd1de0c2e91475fceabe8ef",
+        "status": "no_suitable_solution",
+        "tiers": {
+          "balanced": "not_generated",
+          "high_quality": "not_generated",
+          "economic": "not_generated"
+        }
+      }
+    },
+    {
+      "name": "run2: report generated, idempotent, fresh, JSON/HTML + manifests consistent",
+      "passed": true,
+      "detail": {
+        "report_id": "report_3f0a94055026c56113540e8f030956aa",
+        "report_digest": "sha256:2a87bc6019851b2b346f14c9f5845bbf9e483c12271889537ff3e6814b8fc634",
+        "sections": 13,
+        "json_bytes": 186884,
+        "html_bytes": 258754
+      }
+    },
+    {
+      "name": "run2: fixed CLI recompute matches from saved snapshots",
+      "passed": true,
+      "detail": {
+        "command": "C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\venv\\Scripts\\python.exe -m app.cli.recompute --report-id report_3f0a94055026c56113540e8f030956aa --db-path C:\\Users\\DAIDAI~1\\AppData\\Local\\Temp\\dsh-xXTQT0\\rag-planner-release-verify-nbgn6a4_\\runs\\run2.sqlite3",
+        "returncode": 0,
+        "duration_s": 0.97,
+        "stdout_sha256": "b0445d7cf10315c31d64fd4fb24ed042991f6a36b3cfc73333590d819e607d20",
+        "status": "matched",
+        "report_id": "report_3f0a94055026c56113540e8f030956aa",
+        "compared_field_count": 3300,
+        "ignored_fields": [
+          {
+            "path": "$.created_at",
+            "reason": "报告生成时间戳；复算沿用原报告的 created_at 作为输入，不重新读取当前时钟，该字段不参与字段比较并在摘要中以钉住值参与，故不会掩盖其他差异。"
+          }
+        ],
+        "difference_count": 0,
+        "stderr_tail": ""
+      }
+    },
+    {
+      "name": "run2: unified JSON 404 for unknown report",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "run2: server binds 127.0.0.1 only (uvicorn log line)",
+      "passed": true,
+      "detail": "command uses --host 127.0.0.1; log line checked"
+    },
+    {
+      "name": "run2: request log does not contain profile project name/trace id",
+      "passed": true,
+      "detail": {
+        "project_name": false,
+        "profile_trace_id": false,
+        "line_count": 21
+      }
+    },
+    {
+      "name": "run2: flow-written DB has expected row counts",
+      "passed": true,
+      "detail": {
+        "benchmark_invalid_samples": 0,
+        "benchmark_observations": 0,
+        "benchmark_run_aggregates": 0,
+        "benchmark_run_events": 0,
+        "benchmark_runs": 0,
+        "company_profiles": 1,
+        "document_analysis_records": 0,
+        "recommendations": 1,
+        "report_snapshots": 6,
+        "reports": 1,
+        "wizard_drafts": 0,
+        "wizard_snapshots": 0
+      }
+    },
+    {
+      "name": "two independent runs produce identical recommendation and report artifacts (after normalizing the report generated-at timestamp)",
+      "passed": true,
+      "detail": {
+        "recommendation_id": true,
+        "recommendation_body_sha256": true,
+        "recommendation_trace_sha256": true,
+        "report_id": true,
+        "report_core_sha256": true,
+        "json_export_core_sha256": true,
+        "html_export_normalized_sha256": true
+      }
+    },
+    {
+      "name": "default project DB stays empty after tests, demos and API flows",
+      "passed": true,
+      "detail": {
+        "benchmark_invalid_samples": 0,
+        "benchmark_observations": 0,
+        "benchmark_run_aggregates": 0,
+        "benchmark_run_events": 0,
+        "benchmark_runs": 0,
+        "company_profiles": 0,
+        "document_analysis_records": 0,
+        "recommendations": 0,
+        "report_snapshots": 0,
+        "reports": 0,
+        "wizard_drafts": 0,
+        "wizard_snapshots": 0
+      }
+    },
+    {
+      "name": "no stray sqlite/log files in clean copy",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "product code reads only its declared env vars (RAG_PLANNER_*)",
+      "passed": true,
+      "detail": {
+        "env_reads": [
+          "app/core/config.py:119: \"\"\"Load settings from ``environ`` (defaults to ``os.environ``).",
+          "app/core/config.py:124: source: Mapping[str, str] = os.environ if environ is None else environ"
+        ],
+        "declared": [
+          "RAG_PLANNER_DB_PATH",
+          "RAG_PLANNER_ENV",
+          "RAG_PLANNER_LOG_LEVEL"
+        ]
+      }
+    },
+    {
+      "name": "product code imports no network client and binds no wildcard address",
+      "passed": true,
+      "detail": {
+        "network_imports": [
+          "<none>"
+        ],
+        "wildcard_binds": [
+          "<none>"
+        ]
+      }
+    }
+  ],
+  "failed_checks": [],
+  "verdict": "pass",
+  "temp_workspace_cleaned": true
+}
